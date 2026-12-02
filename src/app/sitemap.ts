@@ -1,0 +1,65 @@
+import type { MetadataRoute } from "next";
+import { GLOSSARY_TERMS } from "@/data/glossary";
+import { OWASP_API_2023_RISKS } from "@/data/owasp-api-2023";
+import { OWASP_LLM_2025_RISKS } from "@/data/owasp-llm-2025";
+import { OWASP_MOBILE_2024_RISKS } from "@/data/owasp-mobile-2024";
+import { OWASP_WEB_2025_RISKS } from "@/data/owasp-web-2025";
+
+export const dynamic = "force-static";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = "https://cyberwallah.in";
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${baseUrl}/dictionary`, changeFrequency: "weekly", priority: 0.98 },
+    { url: `${baseUrl}/owasp`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/owasp/web`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/owasp/api`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/owasp/llm`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/owasp/mobile`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/diagrams`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/roadmap`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/feedback`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/login`, changeFrequency: "monthly", priority: 0.5 },
+  ];
+
+  const owaspWebRoutes: MetadataRoute.Sitemap = OWASP_WEB_2025_RISKS.map((risk) => ({
+    url: `${baseUrl}/owasp/web/${risk.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  const owaspApiRoutes: MetadataRoute.Sitemap = OWASP_API_2023_RISKS.map((risk) => ({
+    url: `${baseUrl}/owasp/api/${risk.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  const owaspLlmRoutes: MetadataRoute.Sitemap = OWASP_LLM_2025_RISKS.map((risk) => ({
+    url: `${baseUrl}/owasp/llm/${risk.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  const owaspMobileRoutes: MetadataRoute.Sitemap = OWASP_MOBILE_2024_RISKS.map((risk) => ({
+    url: `${baseUrl}/owasp/mobile/${risk.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  const termRoutes: MetadataRoute.Sitemap = GLOSSARY_TERMS.map((item) => ({
+    url: `${baseUrl}/glossary/${item.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...owaspWebRoutes,
+    ...owaspApiRoutes,
+    ...owaspLlmRoutes,
+    ...owaspMobileRoutes,
+    ...termRoutes,
+  ];
+}

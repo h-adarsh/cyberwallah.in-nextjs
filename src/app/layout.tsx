@@ -1,0 +1,58 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "./globals.css";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  themeColor: "#040506",
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://cyberwallah.in"),
+  title: {
+    default: "Cyberwallah — Your One-Stop Cybersecurity Learning Hub",
+    template: "%s | Cyberwallah (cyberwallah.in)",
+  },
+  description:
+    "Your one-stop cybersecurity learning hub: A–Z glossary, OWASP Top 10 guides, plain-English explanations, real-world use cases, interactive diagrams, and flashcards.",
+  keywords: [
+    "cybersecurity dictionary",
+    "networking glossary",
+    "cyberwallah",
+    "cybersecurity terms A to Z",
+    "college cybersecurity notes",
+    "OWASP LLM",
+    "API security",
+  ],
+  openGraph: {
+    title: "Cyberwallah — Your One-Stop Cybersecurity Learning Hub",
+    description:
+      "Searchable A–Z cybersecurity & OWASP Top 10 learning hub built for students, exam prep, and aspiring security engineers.",
+    url: "https://cyberwallah.in",
+    siteName: "Cyberwallah",
+    type: "website",
+  },
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className="h-full antialiased">
+      <body className="min-h-full flex flex-col">
+        <a
+          href="#main-content"
+          className="visually-hidden ray-btn-mist focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2"
+        >
+          Skip to main content
+        </a>
+        <SiteHeader />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}

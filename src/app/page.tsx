@@ -1,0 +1,191 @@
+import Link from "next/link";
+import { ArrowRight, BookOpen, Compass, GraduationCap, Layers, ShieldCheck, Target } from "lucide-react";
+import { DIAGRAM_LIST } from "@/data/diagrams";
+import { GLOSSARY_TERMS } from "@/data/glossary";
+
+export default function HomePage() {
+  return (
+    <div>
+      {/* Clean Minimal Purpose Hero */}
+      <section className="ray-cyber-hero border-b border-[#1b1c1e]">
+        <div className="relative z-10 mx-auto w-full px-4 pt-28 pb-14 sm:px-6 sm:pt-32 sm:pb-16 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <h1 className="text-4xl font-normal tracking-[0.004em] leading-[1.12] text-white sm:text-5xl lg:text-[56px]">
+              Your One-Stop Cybersecurity Learning Hub.
+            </h1>
+
+            <p className="mx-auto mt-5 max-w-2xl text-base font-normal leading-[1.7] text-[#d4d4d8] sm:text-lg">
+              Built to help students and beginners learn cybersecurity &amp; networking
+              from first principles—with clear A–Z explanations, visual architecture
+              diagrams, and real-world OWASP Top 10 guides.
+            </p>
+
+            <div className="mt-8 flex justify-center">
+              <Link
+                href="/dictionary"
+                className="ray-btn-mist inline-flex min-h-[44px] items-center gap-2 px-6 py-2.5 text-sm font-medium"
+              >
+                <BookOpen className="h-4 w-4" aria-hidden="true" />
+                <span>Open A–Z Dictionary</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto w-full space-y-14 px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        {/* About Cyberwallah */}
+        <section aria-labelledby="purpose-heading" className="space-y-5">
+          <div className="max-w-2xl">
+            <h2
+              id="purpose-heading"
+              className="text-2xl font-medium tracking-tight text-white sm:text-3xl"
+            >
+              About Cyberwallah
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-[#9c9c9d]">
+              A straightforward cybersecurity and networking reference built to
+              make core concepts easy to understand.
+            </p>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            <article className="ray-card p-6">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111214] ring-1 ring-[#242527]">
+                <Target className="h-4 w-4 text-[#ff3d8b]" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-lg font-medium text-white">
+                What is Cyberwallah?
+              </h3>
+              <p className="mt-2 text-[15px] leading-[1.68] text-[#d4d4d8]">
+                A structured knowledge base where technical security and networking
+                terms are explained in simple language alongside real examples
+                and defenses.
+              </p>
+            </article>
+
+            <article className="ray-card p-6">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111214] ring-1 ring-[#242527]">
+                <GraduationCap className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-lg font-medium text-white">
+                Who is it for?
+              </h3>
+              <p className="mt-2 text-[15px] leading-[1.68] text-[#d4d4d8]">
+                Made for beginners starting from zero, college students preparing
+                for exams or interviews, and aspiring security engineers.
+              </p>
+            </article>
+
+            <article className="ray-card p-6">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111214] ring-1 ring-[#242527]">
+                <ShieldCheck className="h-4 w-4 text-[#59d499]" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-lg font-medium text-white">
+                Open access in Phase 0
+              </h3>
+              <p className="mt-2 text-[15px] leading-[1.68] text-[#d4d4d8]">
+                All glossary terms, diagrams, flashcards, and OWASP guides are
+                free and open without requiring an account or login.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        {/* How to Use Cyberwallah */}
+        <section aria-labelledby="how-to-use-heading" className="space-y-5">
+          <div className="max-w-2xl">
+            <h2
+              id="how-to-use-heading"
+              className="text-2xl font-medium tracking-tight text-white sm:text-3xl"
+            >
+              How to use Cyberwallah
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-[#9c9c9d]">
+              Follow these three sections in order to build strong fundamentals
+              in networking and application security.
+            </p>
+          </div>
+
+          <div className="grid gap-4 lg:grid-cols-3">
+            <Link
+              href="/dictionary"
+              className="ray-card group flex flex-col justify-between p-6 transition-all hover:-translate-y-0.5 hover:border-[#22d3ee]/45"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-[#9c9c9d]">
+                    1 · Vocabulary
+                  </span>
+                  <BookOpen className="h-4 w-4 text-[#9c9c9d]" aria-hidden="true" />
+                </div>
+                <h3 className="mt-3 text-lg font-medium text-white transition-colors group-hover:text-[#22d3ee]">
+                  Browse {GLOSSARY_TERMS.length} A–Z Terms
+                </h3>
+                <p className="mt-2 text-[15px] leading-[1.68] text-[#d4d4d8]">
+                  Filter concepts by Application Type (Web, API, LLM, Mobile, Network),
+                  Topic, or A–Z, and practice with built-in Flashcards and Exam Traps.
+                </p>
+              </div>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-white group-hover:text-[#22d3ee]">
+                <span>Go to Dictionary</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </Link>
+
+            <Link
+              href="/diagrams"
+              className="ray-card group flex flex-col justify-between p-6 transition-all hover:-translate-y-0.5 hover:border-[#22d3ee]/45"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-[#9c9c9d]">
+                    2 · Visual Flows
+                  </span>
+                  <Layers className="h-4 w-4 text-[#9c9c9d]" aria-hidden="true" />
+                </div>
+                <h3 className="mt-3 text-lg font-medium text-white transition-colors group-hover:text-[#22d3ee]">
+                  Step Through {DIAGRAM_LIST.length} Diagrams
+                </h3>
+                <p className="mt-2 text-[15px] leading-[1.68] text-[#d4d4d8]">
+                  Follow interactive architecture diagrams for TLS handshakes, JWT
+                  verification, OAuth 2.0, SSRF, and Prompt Injection.
+                </p>
+              </div>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-white group-hover:text-[#22d3ee]">
+                <span>Explore Diagrams</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </Link>
+
+            <Link
+              href="/owasp"
+              className="ray-card group flex flex-col justify-between p-6 transition-all hover:-translate-y-0.5 hover:border-[#22d3ee]/45"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-[#9c9c9d]">
+                    3 · Application Risks
+                  </span>
+                  <Compass className="h-4 w-4 text-[#9c9c9d]" aria-hidden="true" />
+                </div>
+                <h3 className="mt-3 text-lg font-medium text-white transition-colors group-hover:text-[#22d3ee]">
+                  Study OWASP Top 10 Guides
+                </h3>
+                <p className="mt-2 text-[15px] leading-[1.68] text-[#d4d4d8]">
+                  Learn how companies run VAPT audits across Web, API, LLM, and
+                  Mobile apps with real attack scenarios and fixes.
+                </p>
+              </div>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-white group-hover:text-[#22d3ee]">
+                <span>Open OWASP Hub</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </Link>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
