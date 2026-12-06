@@ -28,6 +28,7 @@ import { CompareTraps } from "@/components/CompareTraps";
 import { FlashcardDeck } from "@/components/FlashcardDeck";
 import { FormattedText } from "@/components/FormattedText";
 import { TermDetailContent } from "@/components/TermDetailContent";
+import CopyLinkButton from "@/components/CopyLinkButton";
 import {
   ALPHABET,
   GLOSSARY_CATEGORIES,
@@ -879,13 +880,26 @@ export function DictionaryExplorer() {
           <p className="mt-1 text-sm text-[#9c9c9d]">
             Try another keyword (like &quot;RSA&quot;, &quot;IDOR&quot;, &quot;Passkeys&quot;, &quot;CIDR&quot;) or reset your filters.
           </p>
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="ray-btn-mist mt-5 inline-flex min-h-[38px] items-center px-4 text-[13px]"
-          >
-            Reset all filters
-          </button>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="ray-btn-mist inline-flex min-h-[38px] items-center px-4 text-[13px]"
+            >
+              Reset all filters
+            </button>
+            <Link
+              href={
+                query.trim()
+                  ? `/feedback?topic=${encodeURIComponent(query.trim())}`
+                  : "/feedback"
+              }
+              className="ray-btn-dark inline-flex min-h-[38px] items-center gap-1.5 px-4 text-[13px] font-medium"
+            >
+              <span>Request this term</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       ) : (
         /* Bento Card Matrix */
@@ -1113,6 +1127,10 @@ export function DictionaryExplorer() {
               </div>
 
               <div className="flex items-center gap-2">
+                <CopyLinkButton
+                  url={`/glossary/${activeTerm.slug}`}
+                  className="min-h-[34px] px-3 text-xs"
+                />
                 <Link
                   href={`/glossary/${activeTerm.slug}`}
                   target="_blank"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -18,10 +18,25 @@ interface FeedbackFormProps {
   source?: string;
 }
 
+const FEEDBACK_WEBHOOK_URL =
+  process.env.NEXT_PUBLIC_FEEDBACK_WEBHOOK_URL?.trim() || "";
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const WEB3FORMS_ACCESS_KEY =
   process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ??
   "9ac05b39-2702-4022-b8e2-6fd1ebbbb479";
+
+function subscribeSearch(callback: () => void): () => void {
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+}
+
+function getSearchSnapshot(): string {
+  return window.location.search;
+}
+
+function getServerSearchSnapshot(): string {
+  return "";
+}
 
 export function FeedbackForm({
   idPrefix = "feedback",
@@ -29,15 +44,32 @@ export function FeedbackForm({
   showPhaseNotice = false,
   source,
 }: FeedbackFormProps) {
+  const urlSearch = useSyncExternalStore(
+    subscribeSearch,
+    getSearchSnapshot,
+    getServerSearchSnapshot,
+  );
+  const initialTopic = useMemo(() => {
+    const raw = new URLSearchParams(urlSearch).get("topic");
+    return raw ? raw.trim().slice(0, 120) : "";
+  }, [urlSearch]);
+
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
   const [location, setLocation] = useState("");
-  const [message, setMessage] = useState("");
+  const [draftMessage, setDraftMessage] = useState<string | null>(null);
+  const [website, setWebsite] = useState("");
   const [botcheck, setBotcheck] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [lastSubmittedAt, setLastSubmittedAt] = useState(0);
+
+  const message =
+    draftMessage ??
+    (initialTopic
+      ? `Please add or expand a cybersecurity guide on: ${initialTopic}`
+      : "");
 
   const nameId = `${idPrefix}-name`;
   const ageId = `${idPrefix}-age`;
@@ -79,38 +111,53 @@ export function FeedbackForm({
       );
       return;
     }
-    if (botcheck) {
+    if (botcheck || website.trim().length > 0) {
       return;
     }
 
     setSubmitting(true);
     try {
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
+      const endpoint = FEEDBACK_WEBHOOK_URL || WEB3FORMS_ENDPOINT;
+      const payload = FEEDBACK_WEBHOOK_URL
+        ? {
+            name: trimmedName,
+            age: parsedAge,
+            location: trimmedLocation,
+            message: trimmedMessage,
+            source: source ?? (compact ? "footer" : "feedback-page"),
+            topic: initialTopic || undefined,
+            website: "",
+          }
+        : {
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `Cyberwallah Feedback from ${trimmedName} (${trimmedLocation})`,
+            from_name: "cyberwallah.in Feedback",
+            name: trimmedName,
+            age: parsedAge,
+            location: trimmedLocation,
+            message: trimmedMessage,
+            source: source ?? (compact ? "footer" : "feedback-page"),
+            botcheck: false,
+          };
+
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `Cyberwallah Feedback from ${trimmedName} (${trimmedLocation})`,
-          from_name: "cyberwallah.in Feedback",
-          name: trimmedName,
-          age: parsedAge,
-          location: trimmedLocation,
-          message: trimmedMessage,
-          source: source ?? (compact ? "footer" : "feedback-page"),
-          botcheck: false,
-        }),
+        body: JSON.stringify(payload),
       });
 
-      const data = (await response.json()) as {
-        success?: boolean;
-        message?: string;
-      };
+      let data: { success?: boolean; message?: string } | null = null;
+      try {
+        data = (await response.json()) as { success?: boolean; message?: string };
+      } catch {
+        data = null;
+      }
 
-      if (!response.ok || !data.success) {
-        setErrorMessage(data.message ?? "Could not submit feedback right now. Please try again.");
+      if (!response.ok || (data && data.success === false)) {
+        setErrorMessage(data?.message ?? "Could not submit feedback right now. Please try again.");
         return;
       }
 
@@ -121,7 +168,8 @@ export function FeedbackForm({
       setName("");
       setAge("");
       setLocation("");
-      setMessage("");
+      setDraftMessage("");
+      setWebsite("");
     } catch {
       setErrorMessage("Network error while sending feedback. Please try again.");
     } finally {
@@ -171,6 +219,16 @@ export function FeedbackForm({
         className="space-y-4"
       >
         {/* Hidden Web3Forms botcheck honeypot */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          className="hidden"
+          aria-hidden="true"
+        />
         <input
           type="checkbox"
           name="botcheck"
@@ -227,7 +285,7 @@ export function FeedbackForm({
 
         <div>
           <label htmlFor={locationId} className="block text-[13px] font-medium text-white">
-            Location / State <span aria-hidden="true" className="text-[#ff3d8b]">*</span>
+            State / Country <span aria-hidden="true" className="text-[#ff3d8b]">*</span>
           </label>
           <div className="relative mt-1.5">
             <MapPin
@@ -260,7 +318,7 @@ export function FeedbackForm({
             rows={compact ? 3 : 4}
             maxLength={2000}
             value={message}
-            onChange={(e) => setMessage(e.target.value)}
+            onChange={(e) => setDraftMessage(e.target.value)}
             placeholder="Share improvements, topics or cybersecurity case studies you want next, confusing terms, or any bugs..."
             className="ray-input mt-1.5 w-full resize-y px-3.5 py-2.5 text-sm leading-relaxed"
           />

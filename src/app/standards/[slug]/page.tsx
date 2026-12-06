@@ -12,6 +12,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import StandardChecklist from "@/components/StandardChecklist";
+import CopyLinkButton from "@/components/CopyLinkButton";
 import { getTermBySlug } from "@/data/glossary";
 import { SECURITY_STANDARDS, getStandardBySlug } from "@/data/standards";
 
@@ -156,6 +157,10 @@ export default async function StandardProfilePage({
             <Scale className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
             <span>Compare Against Another Standard</span>
           </Link>
+          <CopyLinkButton
+            url={`/standards/${standard.slug}`}
+            className="min-h-[40px] px-4 text-xs font-medium"
+          />
           {standard.owaspHubHref && (
             <Link
               href={standard.owaspHubHref}
