@@ -66,6 +66,27 @@ function getLetterFromUrl(): AlphabetLetter | null {
   return null;
 }
 
+function getQueryFromUrl(): string {
+  return new URLSearchParams(window.location.search).get("q") ?? "";
+}
+
+function syncSearchParamsInUrl(updates: {
+  q?: string;
+  letter?: AlphabetLetter | "ALL";
+}) {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  if (updates.q !== undefined) {
+    if (updates.q.trim()) url.searchParams.set("q", updates.q);
+    else url.searchParams.delete("q");
+  }
+  if (updates.letter !== undefined) {
+    if (updates.letter === "ALL") url.searchParams.delete("letter");
+    else url.searchParams.set("letter", updates.letter);
+  }
+  window.history.replaceState(null, "", url.toString());
+}
+
 function subscribeToStorage(callback: () => void) {
   window.addEventListener("storage", callback);
   window.addEventListener(STORAGE_EVENT, callback);
@@ -102,6 +123,11 @@ export function DictionaryExplorer() {
     getLetterFromUrl,
     () => null,
   );
+  const urlQuery = useSyncExternalStore(
+    subscribeToPopState,
+    getQueryFromUrl,
+    () => "",
+  );
 
   const masteredRaw = useSyncExternalStore(
     subscribeToStorage,
@@ -124,7 +150,8 @@ export function DictionaryExplorer() {
   );
 
   const [mode, setMode] = useState<StudioMode>("dictionary");
-  const [query, setQuery] = useState("");
+  const [overrideQuery, setOverrideQuery] = useState<string | null>(null);
+  const query = overrideQuery ?? urlQuery;
   const [overrideLetter, setOverrideLetter] = useState<
     AlphabetLetter | "ALL" | null
   >(null);
@@ -148,9 +175,15 @@ export function DictionaryExplorer() {
   });
 
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const firstCardButtonRef = useRef<HTMLButtonElement>(null);
   const detailPaneRef = useRef<HTMLDivElement>(null);
   const modalDialogRef = useRef<HTMLDivElement>(null);
   const lastFocusedTriggerRef = useRef<HTMLElement | null>(null);
+
+  const updateQuery = useCallback((nextQuery: string) => {
+    setOverrideQuery(nextQuery);
+    syncSearchParamsInUrl({ q: nextQuery });
+  }, []);
 
   const filteredTerms = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -170,6 +203,11 @@ export function DictionaryExplorer() {
     onlySaved,
     savedSlugs,
   ]);
+
+  const exactEnterTarget = useMemo(
+    () => findSearchEnterTarget(filteredTerms, query),
+    [filteredTerms, query],
+  );
 
   const draftMatchCount = useMemo(() => {
     if (!isFilterOpen) return filteredTerms.length;
@@ -296,6 +334,58 @@ export function DictionaryExplorer() {
         return;
       }
 
+      if (
+        !isInspectorOpen &&
+        event.key === "ArrowDown" &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        document.activeElement === searchInputRef.current &&
+        mode === "dictionary" &&
+        filteredTerms.length > 0
+      ) {
+        event.preventDefault();
+        event.stopPropagation();
+        const firstCard = firstCardButtonRef.current;
+        if (firstCard) {
+          firstCard.focus();
+          firstCard.scrollIntoView({ block: "nearest" });
+        }
+        return;
+      }
+
+      if (isInspectorOpen && event.key === "Tab" && modalDialogRef.current) {
+        const focusables = Array.from(
+          modalDialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusables.length === 0) {
+          event.preventDefault();
+          return;
+        }
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (event.shiftKey) {
+          if (
+            active === first ||
+            active === modalDialogRef.current ||
+            !modalDialogRef.current.contains(active)
+          ) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !modalDialogRef.current.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
+        return;
+      }
+
       if (isInspectorOpen && !event.metaKey && !event.ctrlKey && !event.altKey) {
         if (event.key === "ArrowLeft" && prevFilteredTerm) {
           event.preventDefault();
@@ -343,6 +433,7 @@ export function DictionaryExplorer() {
     nextFilteredTerm,
     closeInspector,
     handleSelectTerm,
+    filteredTerms.length,
   ]);
 
   useEffect(() => {
@@ -365,8 +456,9 @@ export function DictionaryExplorer() {
   }, []);
 
   const resetFilters = () => {
-    setQuery("");
+    setOverrideQuery("");
     setOverrideLetter("ALL");
+    syncSearchParamsInUrl({ q: "", letter: "ALL" });
     setSelectedCategory("ALL");
     setSelectedTech("ALL");
     setDraftLetter("ALL");
@@ -378,8 +470,9 @@ export function DictionaryExplorer() {
   };
 
   const handleOpenTermFromCompare = (slug: string) => {
-    setQuery("");
+    setOverrideQuery("");
     setOverrideLetter("ALL");
+    syncSearchParamsInUrl({ q: "", letter: "ALL" });
     setSelectedCategory("ALL");
     setSelectedTech("ALL");
     setDraftLetter("ALL");
@@ -473,9 +566,12 @@ export function DictionaryExplorer() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                const target = findSearchEnterTarget(filteredTerms, query);
-                if (target) {
-                  handleSelectTerm(target.slug, true, searchInputRef.current);
+                if (exactEnterTarget) {
+                  handleSelectTerm(
+                    exactEnterTarget.slug,
+                    true,
+                    searchInputRef.current,
+                  );
                 }
               }}
               className="flex flex-col gap-3 lg:flex-row lg:items-center"
@@ -494,7 +590,7 @@ export function DictionaryExplorer() {
                   name="q"
                   type="search"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => updateQuery(e.target.value)}
                   placeholder={`Search ${GLOSSARY_TERMS.length} terms (e.g. Shift-Left, Prompt Injection, IDOR, PAM, CIDR)`}
                   autoComplete="off"
                   autoCorrect="off"
@@ -506,7 +602,10 @@ export function DictionaryExplorer() {
                 {query && (
                   <button
                     type="button"
-                    onClick={() => setQuery("")}
+                    onClick={() => {
+                      updateQuery("");
+                      searchInputRef.current?.focus();
+                    }}
                     aria-label="Clear search text"
                     className="absolute top-1/2 right-2.5 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-[#9c9c9d] hover:bg-[#1b1c1e] hover:text-white"
                   >
@@ -796,11 +895,26 @@ export function DictionaryExplorer() {
               Showing <strong className="font-medium text-white">{displayedTerms.length}</strong> of{" "}
               <strong className="font-medium text-white">{filteredTerms.length}</strong> matching terms
             </span>
-            <span>Click any card to open a quick study popup</span>
+            <span>
+              {exactEnterTarget ? (
+                <>
+                  Press{" "}
+                  <kbd className="rounded border border-[#2f3031] bg-[#111214] px-1.5 py-0.5 font-mono text-[11px] text-white">
+                    Enter
+                  </kbd>{" "}
+                  to open{" "}
+                  <strong className="font-medium text-[#22d3ee]">
+                    {exactEnterTarget.term}
+                  </strong>
+                </>
+              ) : (
+                "Click any card to open a quick study popup"
+              )}
+            </span>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {displayedTerms.map((item) => {
+            {displayedTerms.map((item, index) => {
               const isSelected = activeTerm?.slug === item.slug && isInspectorOpen;
               const isMastered = masteredSlugs.has(item.slug);
               const isSaved = savedSlugs.has(item.slug);
@@ -819,6 +933,7 @@ export function DictionaryExplorer() {
                   }
                 >
                   <button
+                    ref={index === 0 ? firstCardButtonRef : undefined}
                     type="button"
                     onClick={(e) => handleSelectTerm(item.slug, true, e.currentTarget)}
                     aria-label={`Inspect ${item.term}`}
