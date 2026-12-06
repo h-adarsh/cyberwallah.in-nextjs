@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -27,53 +34,16 @@ import {
   GLOSSARY_TERMS,
   TECH_TAGS,
 } from "@/data/glossary";
+import {
+  filterAndRankTerms,
+  findSearchEnterTarget,
+  matchesFilterCriteria,
+} from "@/lib/dictionary-search";
 import type {
   AlphabetLetter,
   GlossaryCategory,
-  GlossaryTerm,
   TechTag,
 } from "@/types/glossary";
-
-function matchesFilterCriteria(
-  item: GlossaryTerm,
-  criteria: {
-    normalizedQuery: string;
-    letter: AlphabetLetter | "ALL";
-    category: GlossaryCategory | "ALL";
-    tech: TechTag | "ALL";
-    onlySaved: boolean;
-    savedSlugs: Set<string>;
-  },
-): boolean {
-  if (criteria.letter !== "ALL" && item.letter !== criteria.letter) {
-    return false;
-  }
-  if (criteria.category !== "ALL" && item.category !== criteria.category) {
-    return false;
-  }
-  if (
-    criteria.tech !== "ALL" &&
-    !(item.techTags?.includes(criteria.tech) ?? false)
-  ) {
-    return false;
-  }
-  if (criteria.onlySaved && !criteria.savedSlugs.has(item.slug)) {
-    return false;
-  }
-  if (!criteria.normalizedQuery) return true;
-
-  return (
-    item.term.toLowerCase().includes(criteria.normalizedQuery) ||
-    (item.acronym?.toLowerCase().includes(criteria.normalizedQuery) ?? false) ||
-    item.plainEnglish.toLowerCase().includes(criteria.normalizedQuery) ||
-    item.technicalDefinition.toLowerCase().includes(criteria.normalizedQuery) ||
-    item.realWorldUseCase.toLowerCase().includes(criteria.normalizedQuery) ||
-    item.category.toLowerCase().includes(criteria.normalizedQuery) ||
-    (item.techTags?.some((tag) =>
-      tag.toLowerCase().includes(criteria.normalizedQuery),
-    ) ?? false)
-  );
-}
 
 type StudioMode = "dictionary" | "flashcards" | "compare";
 
@@ -179,73 +149,19 @@ export function DictionaryExplorer() {
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const detailPaneRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && isInspectorOpen) {
-        event.preventDefault();
-        setIsInspectorOpen(false);
-        return;
-      }
-      const isSlash =
-        event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey;
-
-      if (isSlash) {
-        const target = event.target as HTMLElement | null;
-        const tag = target?.tagName;
-        if (
-          tag !== "INPUT" &&
-          tag !== "TEXTAREA" &&
-          tag !== "SELECT" &&
-          !target?.isContentEditable
-        ) {
-          event.preventDefault();
-          if (isInspectorOpen) {
-            setIsInspectorOpen(false);
-          }
-          if (mode === "compare") {
-            setMode("dictionary");
-            window.requestAnimationFrame(() => searchInputRef.current?.focus());
-          } else {
-            searchInputRef.current?.focus();
-          }
-        }
-      }
-    };
-    window.addEventListener("keydown", onKeyDown, true);
-    return () => window.removeEventListener("keydown", onKeyDown, true);
-  }, [isInspectorOpen, mode]);
-
-  useEffect(() => {
-    if (!isInspectorOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prevOverflow;
-    };
-  }, [isInspectorOpen]);
-
-  const letterCounts = useMemo(() => {
-    const counts = new Map<AlphabetLetter, number>();
-    for (const letter of ALPHABET) counts.set(letter, 0);
-    for (const term of GLOSSARY_TERMS) {
-      counts.set(term.letter, (counts.get(term.letter) ?? 0) + 1);
-    }
-    return counts;
-  }, []);
+  const modalDialogRef = useRef<HTMLDivElement>(null);
+  const lastFocusedTriggerRef = useRef<HTMLElement | null>(null);
 
   const filteredTerms = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
-    return GLOSSARY_TERMS.filter((item) =>
-      matchesFilterCriteria(item, {
-        normalizedQuery,
-        letter: selectedLetter,
-        category: selectedCategory,
-        tech: selectedTech,
-        onlySaved,
-        savedSlugs,
-      }),
-    );
+    return filterAndRankTerms(GLOSSARY_TERMS, {
+      normalizedQuery,
+      letter: selectedLetter,
+      category: selectedCategory,
+      tech: selectedTech,
+      onlySaved,
+      savedSlugs,
+    });
   }, [
     query,
     selectedLetter,
@@ -339,6 +255,115 @@ export function DictionaryExplorer() {
       ? filteredTerms[activeFilteredIndex + 1]
       : null;
 
+  const closeInspector = useCallback((restoreFocus = true) => {
+    setIsInspectorOpen(false);
+    if (restoreFocus) {
+      const trigger = lastFocusedTriggerRef.current;
+      window.requestAnimationFrame(() => {
+        if (trigger && document.contains(trigger)) {
+          trigger.focus({ preventScroll: true });
+        }
+      });
+    }
+  }, []);
+
+  const handleSelectTerm = useCallback(
+    (slug: string, openDrawer = true, triggerEl?: HTMLElement | null) => {
+      if (openDrawer && !isInspectorOpen) {
+        lastFocusedTriggerRef.current =
+          triggerEl ??
+          (document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null);
+      }
+      setSelectedSlug(slug);
+      setMode("dictionary");
+      if (openDrawer) {
+        setIsInspectorOpen(true);
+      }
+      window.requestAnimationFrame(() => {
+        detailPaneRef.current?.scrollTo({ top: 0, behavior: "instant" });
+      });
+    },
+    [isInspectorOpen],
+  );
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && isInspectorOpen) {
+        event.preventDefault();
+        closeInspector(true);
+        return;
+      }
+
+      if (isInspectorOpen && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        if (event.key === "ArrowLeft" && prevFilteredTerm) {
+          event.preventDefault();
+          handleSelectTerm(prevFilteredTerm.slug, true);
+          return;
+        }
+        if (event.key === "ArrowRight" && nextFilteredTerm) {
+          event.preventDefault();
+          handleSelectTerm(nextFilteredTerm.slug, true);
+          return;
+        }
+      }
+
+      const isSlash =
+        event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey;
+
+      if (isSlash) {
+        const target = event.target as HTMLElement | null;
+        const tag = target?.tagName;
+        if (
+          tag !== "INPUT" &&
+          tag !== "TEXTAREA" &&
+          tag !== "SELECT" &&
+          !target?.isContentEditable
+        ) {
+          event.preventDefault();
+          if (isInspectorOpen) {
+            closeInspector(false);
+          }
+          if (mode === "compare") {
+            setMode("dictionary");
+            window.requestAnimationFrame(() => searchInputRef.current?.focus());
+          } else {
+            searchInputRef.current?.focus();
+          }
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [
+    isInspectorOpen,
+    mode,
+    prevFilteredTerm,
+    nextFilteredTerm,
+    closeInspector,
+    handleSelectTerm,
+  ]);
+
+  useEffect(() => {
+    if (!isInspectorOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    modalDialogRef.current?.focus({ preventScroll: true });
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isInspectorOpen]);
+
+  const letterCounts = useMemo(() => {
+    const counts = new Map<AlphabetLetter, number>();
+    for (const letter of ALPHABET) counts.set(letter, 0);
+    for (const term of GLOSSARY_TERMS) {
+      counts.set(term.letter, (counts.get(term.letter) ?? 0) + 1);
+    }
+    return counts;
+  }, []);
+
   const resetFilters = () => {
     setQuery("");
     setOverrideLetter("ALL");
@@ -350,17 +375,6 @@ export function DictionaryExplorer() {
     setOnlySaved(false);
     setIsFilterOpen(false);
     searchInputRef.current?.focus();
-  };
-
-  const handleSelectTerm = (slug: string, openDrawer = true) => {
-    setSelectedSlug(slug);
-    setMode("dictionary");
-    if (openDrawer) {
-      setIsInspectorOpen(true);
-    }
-    window.requestAnimationFrame(() => {
-      detailPaneRef.current?.scrollTo({ top: 0, behavior: "instant" });
-    });
   };
 
   const handleOpenTermFromCompare = (slug: string) => {
@@ -457,7 +471,13 @@ export function DictionaryExplorer() {
         <div className="ray-card mb-6 p-4 sm:p-5">
           <search>
             <form
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={(e) => {
+                e.preventDefault();
+                const target = findSearchEnterTarget(filteredTerms, query);
+                if (target) {
+                  handleSelectTerm(target.slug, true, searchInputRef.current);
+                }
+              }}
               className="flex flex-col gap-3 lg:flex-row lg:items-center"
             >
               <div className="relative flex-1">
@@ -788,17 +808,7 @@ export function DictionaryExplorer() {
               return (
                 <article
                   key={item.slug}
-                  onClick={() => handleSelectTerm(item.slug, true)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      handleSelectTerm(item.slug, true);
-                    }
-                  }}
-                  aria-label={`Inspect ${item.term}`}
-                  className="ray-card group flex cursor-pointer flex-col justify-between p-5 transition-all hover:-translate-y-0.5 hover:border-[#22d3ee]/45 focus-visible:outline-2 focus-visible:outline-[#22d3ee]"
+                  className="ray-card group relative flex flex-col justify-between p-5 transition-all hover:-translate-y-0.5 hover:border-[#22d3ee]/45 has-[>button:focus-visible]:outline-2 has-[>button:focus-visible]:outline-[#22d3ee]"
                   style={
                     isSelected
                       ? {
@@ -808,7 +818,14 @@ export function DictionaryExplorer() {
                       : undefined
                   }
                 >
-                  <div>
+                  <button
+                    type="button"
+                    onClick={(e) => handleSelectTerm(item.slug, true, e.currentTarget)}
+                    aria-label={`Inspect ${item.term}`}
+                    className="absolute inset-0 z-0 cursor-pointer rounded-[inherit] focus:outline-none"
+                  />
+
+                  <div className="pointer-events-none relative">
                     {/* Top Metadata & Quick Actions */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -825,10 +842,7 @@ export function DictionaryExplorer() {
                         )}
                       </div>
 
-                      <div
-                        className="flex shrink-0 items-center gap-1"
-                        onClick={(e) => e.stopPropagation()}
-                      >
+                      <div className="pointer-events-auto relative z-10 flex shrink-0 items-center gap-1">
                         <button
                           type="button"
                           onClick={() => toggleSlugInStorage(SAVED_KEY, item.slug)}
@@ -879,7 +893,7 @@ export function DictionaryExplorer() {
                   </div>
 
                   {/* Card Footer Pills + Open Trigger */}
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#1b1c1e] pt-3.5">
+                  <div className="pointer-events-none relative mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#1b1c1e] pt-3.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {item.diagramId && (
                         <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-2 py-0.5 font-mono text-[11px] text-[#22d3ee]">
@@ -937,15 +951,17 @@ export function DictionaryExplorer() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
           <div
             className="fixed inset-0 bg-black/75 backdrop-blur-sm"
-            onClick={() => setIsInspectorOpen(false)}
+            onClick={() => closeInspector(true)}
             aria-hidden="true"
           />
 
           <div
+            ref={modalDialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label={`${activeTerm.term} quick view`}
-            className="relative z-10 flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#2f3031] bg-[#090a0c] shadow-2xl"
+            className="relative z-10 flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#2f3031] bg-[#090a0c] shadow-2xl outline-none"
           >
             {/* Sticky Popup Header */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1b1c1e] bg-[#0b0c0e]/95 px-4 py-3 backdrop-blur-md sm:px-5">
@@ -993,7 +1009,7 @@ export function DictionaryExplorer() {
                 </Link>
                 <button
                   type="button"
-                  onClick={() => setIsInspectorOpen(false)}
+                  onClick={() => closeInspector(true)}
                   aria-label="Close popup"
                   className="ray-btn-mist inline-flex min-h-[34px] items-center gap-1 px-3 text-xs font-medium"
                 >
