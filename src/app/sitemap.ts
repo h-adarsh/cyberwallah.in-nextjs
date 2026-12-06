@@ -4,6 +4,7 @@ import { OWASP_API_2023_RISKS } from "@/data/owasp-api-2023";
 import { OWASP_LLM_2025_RISKS } from "@/data/owasp-llm-2025";
 import { OWASP_MOBILE_2024_RISKS } from "@/data/owasp-mobile-2024";
 import { OWASP_WEB_2025_RISKS } from "@/data/owasp-web-2025";
+import { SECURITY_STANDARDS } from "@/data/standards";
 
 export const dynamic = "force-static";
 
@@ -18,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/owasp/api`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/owasp/llm`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/owasp/mobile`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/standards`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/diagrams`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/roadmap`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/feedback`, changeFrequency: "monthly", priority: 0.6 },
@@ -54,12 +56,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const standardRoutes: MetadataRoute.Sitemap = SECURITY_STANDARDS.map((standard) => ({
+    url: `${baseUrl}/standards/${standard.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   return [
     ...staticRoutes,
     ...owaspWebRoutes,
     ...owaspApiRoutes,
     ...owaspLlmRoutes,
     ...owaspMobileRoutes,
+    ...standardRoutes,
     ...termRoutes,
   ];
 }

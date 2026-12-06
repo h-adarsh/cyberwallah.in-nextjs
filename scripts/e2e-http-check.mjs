@@ -3,6 +3,7 @@ import { OWASP_API_2023_RISKS } from "../src/data/owasp-api-2023.ts";
 import { OWASP_LLM_2025_RISKS } from "../src/data/owasp-llm-2025.ts";
 import { OWASP_MOBILE_2024_RISKS } from "../src/data/owasp-mobile-2024.ts";
 import { OWASP_WEB_2025_RISKS } from "../src/data/owasp-web-2025.ts";
+import { SECURITY_STANDARDS } from "../src/data/standards.ts";
 
 const BASE_URL = "http://127.0.0.1:3100";
 
@@ -76,6 +77,21 @@ async function main() {
       risk.code,
       risk.title,
       "In Plain English",
+    ]);
+  }
+  await checkRoute("/standards", 200, [
+    "Information Security Standards",
+    "Compare Two Security Standards",
+    "ISO/IEC 27001",
+    "ISO 14000 / ISO 14001",
+    "DPDP Act 2023",
+    "OWASP ASVS v5.0",
+  ]);
+  for (const standard of SECURITY_STANDARDS) {
+    await checkRoute(`/standards/${standard.slug}`, 200, [
+      standard.shortName,
+      "Overview & Purpose",
+      "Interactive Readiness Checklist",
     ]);
   }
   await checkRoute("/diagrams", 200, ["Visual Cybersecurity", "CIA Triad", "TCP 3-Way Handshake"]);

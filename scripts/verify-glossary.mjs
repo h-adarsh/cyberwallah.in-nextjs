@@ -9,6 +9,7 @@ import { OWASP_API_2023_RISKS } from "../src/data/owasp-api-2023.ts";
 import { OWASP_LLM_2025_RISKS } from "../src/data/owasp-llm-2025.ts";
 import { OWASP_MOBILE_2024_RISKS } from "../src/data/owasp-mobile-2024.ts";
 import { OWASP_WEB_2025_RISKS } from "../src/data/owasp-web-2025.ts";
+import { SECURITY_STANDARDS } from "../src/data/standards.ts";
 
 const errors = [];
 const slugs = new Set();
@@ -141,6 +142,22 @@ for (const risk of OWASP_MOBILE_2024_RISKS) {
   for (const rel of risk.relatedGlossarySlugs) {
     if (!slugs.has(rel)) {
       errors.push(`Broken relatedGlossarySlug "${rel}" on OWASP Mobile 2024 ${risk.code}`);
+    }
+  }
+}
+
+const standardSlugs = new Set();
+for (const standard of SECURITY_STANDARDS) {
+  if (standardSlugs.has(standard.slug)) {
+    errors.push(`Duplicate security standard slug: ${standard.slug}`);
+  }
+  standardSlugs.add(standard.slug);
+  if (standard.readinessChecklist.length < 4) {
+    errors.push(`Security standard ${standard.slug} needs at least 4 checklist steps`);
+  }
+  for (const rel of standard.relatedGlossarySlugs) {
+    if (!slugs.has(rel)) {
+      errors.push(`Broken relatedGlossarySlug "${rel}" on security standard ${standard.slug}`);
     }
   }
 }

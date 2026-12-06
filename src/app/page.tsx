@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Compass, GraduationCap, Layers, ShieldCheck, Target } from "lucide-react";
+import { ArrowRight, BookOpen, Compass, GraduationCap, Layers, Scale, ShieldCheck, Target } from "lucide-react";
 import { DIAGRAM_LIST } from "@/data/diagrams";
 import { GLOSSARY_TERMS } from "@/data/glossary";
+import { SECURITY_STANDARDS } from "@/data/standards";
 
 export default function HomePage() {
   return (
@@ -103,12 +104,12 @@ export default function HomePage() {
               How to use Cyberwallah
             </h2>
             <p className="mt-2 text-base leading-relaxed text-[#9c9c9d]">
-              Follow these three sections in order to build strong fundamentals
-              in networking and application security.
+              Follow these four sections in order to build strong fundamentals
+              in networking, application security, and compliance frameworks.
             </p>
           </div>
 
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Link
               href="/dictionary"
               className="ray-card group flex flex-col justify-between p-6 transition-all hover:-translate-y-0.5 hover:border-[#22d3ee]/45"
@@ -180,6 +181,31 @@ export default function HomePage() {
               </div>
               <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-white group-hover:text-[#22d3ee]">
                 <span>Open OWASP Hub</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </Link>
+
+            <Link
+              href="/standards"
+              className="ray-card group flex flex-col justify-between p-6 transition-all hover:-translate-y-0.5 hover:border-[#22d3ee]/45"
+            >
+              <div>
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-[#9c9c9d]">
+                    4 · Standards &amp; Compliance
+                  </span>
+                  <Scale className="h-4 w-4 text-[#9c9c9d]" aria-hidden="true" />
+                </div>
+                <h3 className="mt-3 text-lg font-medium text-white transition-colors group-hover:text-[#22d3ee]">
+                  Compare {SECURITY_STANDARDS.length} Security Standards
+                </h3>
+                <p className="mt-2 text-[15px] leading-[1.68] text-[#d4d4d8]">
+                  Study ISO 27001, ISO 14001:2026, SOC 2, DPDP Act, GDPR, and
+                  OWASP ASVS v5.0 with checklists and side-by-side comparison.
+                </p>
+              </div>
+              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-white group-hover:text-[#22d3ee]">
+                <span>Explore Standards Hub</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>

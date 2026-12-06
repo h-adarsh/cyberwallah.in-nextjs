@@ -9,9 +9,9 @@ import { CyberwallahLogo } from "@/components/CyberwallahLogo";
 const NAV_ITEMS = [
   { href: "/dictionary", label: "Dictionary" },
   { href: "/owasp", label: "OWASP Hub" },
+  { href: "/standards", label: "Standards" },
   { href: "/diagrams", label: "Diagrams" },
   { href: "/roadmap", label: "Roadmap" },
-  { href: "/feedback", label: "Feedback" },
 ];
 
 export function SiteHeader() {
