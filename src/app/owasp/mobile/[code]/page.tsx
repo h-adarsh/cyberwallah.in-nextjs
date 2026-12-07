@@ -253,7 +253,7 @@ async function OwaspMobileRiskBody({
             {relatedGlossaryTerms.map((term) => (
               <Link
                 key={term.slug}
-                href={`/glossary/${term.slug}`}
+                href={`/dictionary/${term.slug}`}
                 className="ray-card-edge block p-5 transition-colors hover:border-[#22d3ee]/50"
               >
                 <p className="font-mono text-xs text-[#ff3d8b]">

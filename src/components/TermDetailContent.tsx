@@ -111,7 +111,7 @@ export function TermDetailContent({
 
             {showPermalink && (
               <Link
-                href={`/glossary/${term.slug}`}
+                href={`/dictionary/${term.slug}`}
                 className="ray-btn-dark inline-flex min-h-[34px] items-center gap-1.5 px-3 text-[12px]"
                 title="Open standalone SEO page"
               >
@@ -277,7 +277,7 @@ export function TermDetailContent({
               ) : (
                 <Link
                   key={rel.slug}
-                  href={`/glossary/${rel.slug}`}
+                  href={`/dictionary/${rel.slug}`}
                   className="ray-btn-dark inline-flex min-h-[34px] items-center px-3 py-1.5 text-[13px]"
                 >
                   {rel.term}

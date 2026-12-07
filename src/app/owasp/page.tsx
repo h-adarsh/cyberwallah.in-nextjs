@@ -4,7 +4,9 @@ import {
   ArrowRight,
   Briefcase,
   CheckCircle2,
+  Container,
   Cpu,
+  GitBranch,
   Globe,
   ShieldCheck,
   Smartphone,
@@ -23,6 +25,8 @@ const TRACK_ICONS: Record<OwaspTrackId, typeof Globe> = {
   api: Webhook,
   llm: Cpu,
   mobile: Smartphone,
+  cicd: GitBranch,
+  docker: Container,
 };
 
 export const metadata: Metadata = {
@@ -57,20 +61,22 @@ export default function OwaspHubPage() {
           the ten most critical real-world vulnerabilities—customized by
           application type across <strong className="font-medium text-white">Web</strong>,{" "}
           <strong className="font-medium text-white">API</strong>,{" "}
-          <strong className="font-medium text-white">LLM / GenAI</strong>, and{" "}
-          <strong className="font-medium text-white">Mobile</strong>.
+          <strong className="font-medium text-white">LLM / GenAI</strong>,{" "}
+          <strong className="font-medium text-white">Mobile</strong>,{" "}
+          <strong className="font-medium text-white">CI/CD</strong>, and{" "}
+          <strong className="font-medium text-white">Docker</strong>.
         </p>
 
         <div className="mt-5 flex flex-wrap gap-3">
           <Link
-            href="/glossary/vapt"
+            href="/dictionary/vapt"
             className="ray-btn-dark inline-flex min-h-[42px] items-center gap-2 px-4 text-sm font-medium"
           >
             <ShieldCheck className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
             <span>What is VAPT?</span>
           </Link>
           <Link
-            href="/glossary/owasp-asvs"
+            href="/dictionary/owasp-asvs"
             className="ray-btn-dark inline-flex min-h-[42px] items-center gap-2 px-4 text-sm font-medium"
           >
             <span>OWASP ASVS vs Top 10</span>
@@ -170,7 +176,7 @@ export default function OwaspHubPage() {
           </p>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {OWASP_TRACKS.map((track) => {
             const Icon = TRACK_ICONS[track.id];
             const href = track.dedicatedPageHref ?? "/owasp";

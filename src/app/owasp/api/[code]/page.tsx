@@ -282,7 +282,7 @@ async function OwaspApiRiskBody({
             {relatedGlossaryTerms.map((term) => (
               <Link
                 key={term.slug}
-                href={`/glossary/${term.slug}`}
+                href={`/dictionary/${term.slug}`}
                 className="ray-card-edge block p-4 transition-colors hover:border-[#22d3ee]/50 sm:p-5"
               >
                 <p className="font-mono text-xs text-[#ff3d8b]">

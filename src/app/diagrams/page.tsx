@@ -33,7 +33,7 @@ export default function DiagramsPage() {
             <TermDiagram diagramId={diag.id} />
             <div className="flex justify-end">
               <Link
-                href={`/glossary/${diag.primaryTermSlug}`}
+                href={`/dictionary/${diag.primaryTermSlug}`}
                 className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#9c9c9d] transition-colors hover:text-white"
               >
                 <span>Open full entry for {diag.title}</span>

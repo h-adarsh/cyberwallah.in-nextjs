@@ -323,7 +323,7 @@ export default async function StandardProfilePage({
             {relatedTerms.map((term) => (
               <Link
                 key={term.slug}
-                href={`/glossary/${term.slug}`}
+                href={`/dictionary/${term.slug}`}
                 className="group rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] p-3.5 transition hover:border-[#22d3ee]/50"
               >
                 <div className="flex items-center justify-between gap-2">

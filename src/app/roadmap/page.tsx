@@ -19,7 +19,7 @@ const PHASES = [
     deliverables: [
       "Complete A–Z coverage across Web, API, LLM/AI, Mobile, Thick & Thin Clients, Network & Cloud",
       "15 interactive step-by-step protocol & security architecture diagrams",
-      "Flashcard revision deck, Compare Exam Traps, and SEO term pages (/glossary/[slug])",
+      "Flashcard revision deck, Compare Exam Traps, and SEO term pages (/dictionary/[slug])",
       "Accessible Sign-In UI preview ready for Phase 2 authentication",
     ],
   },

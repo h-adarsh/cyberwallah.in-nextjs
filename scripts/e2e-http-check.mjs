@@ -3,6 +3,8 @@ import { OWASP_API_2023_RISKS } from "../src/data/owasp-api-2023.ts";
 import { OWASP_LLM_2025_RISKS } from "../src/data/owasp-llm-2025.ts";
 import { OWASP_MOBILE_2024_RISKS } from "../src/data/owasp-mobile-2024.ts";
 import { OWASP_WEB_2025_RISKS } from "../src/data/owasp-web-2025.ts";
+import { OWASP_CICD_RISKS } from "../src/data/owasp-cicd.ts";
+import { OWASP_DOCKER_CONTROLS } from "../src/data/owasp-docker.ts";
 import { SECURITY_STANDARDS } from "../src/data/standards.ts";
 
 const BASE_URL = "http://127.0.0.1:3100";
@@ -79,6 +81,25 @@ async function main() {
       "In Plain English",
     ]);
   }
+  await checkRoute("/owasp/cicd", 200, [
+    "OWASP Top 10 CI/CD Security Risks",
+    "CICD-SEC-1",
+    "Poisoned Pipeline Execution",
+  ]);
+  for (const risk of OWASP_CICD_RISKS) {
+    await checkRoute(`/owasp/cicd/${risk.slug}`, 200, [risk.code, risk.title]);
+  }
+  await checkRoute("/owasp/docker", 200, [
+    "OWASP Docker Top 10",
+    "Secure User Mapping",
+    "D01",
+  ]);
+  for (const control of OWASP_DOCKER_CONTROLS) {
+    await checkRoute(`/owasp/docker/${control.slug}`, 200, [
+      control.code,
+      control.title,
+    ]);
+  }
   await checkRoute("/standards", 200, [
     "Information Security Standards",
     "Compare Two Security Standards",
@@ -111,10 +132,10 @@ async function main() {
     "page-message",
   ]);
   await checkRoute("/robots.txt", 200, ["https://cyberwallah.in/sitemap.xml"]);
-  await checkRoute("/sitemap.xml", 200, ["https://cyberwallah.in/glossary/cia-triad"]);
+  await checkRoute("/sitemap.xml", 200, ["https://cyberwallah.in/dictionary/cia-triad"]);
 
   for (const item of GLOSSARY_TERMS) {
-    await checkRoute(`/glossary/${item.slug}`, 200, [
+    await checkRoute(`/dictionary/${item.slug}`, 200, [
       item.term,
       "In Plain English",
       "Real-World Example",
@@ -122,22 +143,33 @@ async function main() {
     ]);
   }
 
-  await checkRoute("/glossary/session-hijacking", 200, ["Session & Cookie Hijacking"]);
+  await checkRoute("/dictionary/session-hijacking", 200, ["Session & Cookie Hijacking"]);
+
+  const redirectRes = await fetch(`${BASE_URL}/glossary/cia-triad`, { redirect: "manual" });
+  if (
+    redirectRes.status !== 301 ||
+    redirectRes.headers.get("location") !== "/dictionary/cia-triad"
+  ) {
+    throw new Error(
+      `Expected 301 redirect from /glossary/cia-triad -> /dictionary/cia-triad, got ${redirectRes.status} (${redirectRes.headers.get("location")})`,
+    );
+  }
+
   await checkRoute("/nonexistent-page-xyz", 404);
 
-  const missingSlugRes = await fetch(`${BASE_URL}/glossary/does-not-exist-xyz-123`);
+  const missingSlugRes = await fetch(`${BASE_URL}/dictionary/does-not-exist-xyz-123`);
   const missingSlugBody = await missingSlugRes.text();
   if (
     missingSlugRes.status !== 404 &&
     !missingSlugBody.includes("NEXT_HTTP_ERROR_FALLBACK;404")
   ) {
     throw new Error(
-      `Expected 404 or Next.js 404 fallback for /glossary/does-not-exist-xyz-123, got ${missingSlugRes.status}`,
+      `Expected 404 or Next.js 404 fallback for /dictionary/does-not-exist-xyz-123, got ${missingSlugRes.status}`,
     );
   }
 
   console.log(
-    `HTTP E2E check passed: 6 core routes + ${GLOSSARY_TERMS.length} glossary pages + 404 handling verified against ${BASE_URL}.`,
+    `HTTP E2E check passed: 6 core routes + ${GLOSSARY_TERMS.length} dictionary pages + /glossary 301 redirect + 404 handling verified against ${BASE_URL}.`,
   );
 }
 

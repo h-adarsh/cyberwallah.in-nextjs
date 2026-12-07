@@ -6,7 +6,9 @@ import {
   ArrowRight,
   Building2,
   CheckCircle2,
+  Container,
   Cpu,
+  GitBranch,
   Globe,
   GraduationCap,
   ShieldAlert,
@@ -22,6 +24,8 @@ const TRACK_ICONS: Record<OwaspTrackId, typeof Globe> = {
   api: Webhook,
   llm: Cpu,
   mobile: Smartphone,
+  cicd: GitBranch,
+  docker: Container,
 };
 
 export function OwaspHubExplorer() {
@@ -123,7 +127,7 @@ export function OwaspHubExplorer() {
       {/* Underneath: #1 through #10 Ranked Vulnerabilities */}
       <div className="grid gap-4 lg:grid-cols-2">
         {activeTrack.items.map((item) => {
-          const primaryHref = item.detailHref ?? `/glossary/${item.termSlug}`;
+          const primaryHref = item.detailHref ?? `/dictionary/${item.termSlug}`;
           return (
             <article
               key={`${activeTrack.id}-${item.number}`}
@@ -184,7 +188,7 @@ export function OwaspHubExplorer() {
               <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#1b1c1e] pt-4">
                 {item.detailHref ? (
                   <Link
-                    href={`/glossary/${item.termSlug}`}
+                    href={`/dictionary/${item.termSlug}`}
                     className="inline-flex items-center gap-1.5 text-xs text-[#9c9c9d] transition-colors hover:text-[#22d3ee]"
                   >
                     <CheckCircle2 className="h-4 w-4 text-[#59d499]" aria-hidden="true" />

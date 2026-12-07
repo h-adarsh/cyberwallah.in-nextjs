@@ -4,6 +4,8 @@ import { OWASP_API_2023_RISKS } from "@/data/owasp-api-2023";
 import { OWASP_LLM_2025_RISKS } from "@/data/owasp-llm-2025";
 import { OWASP_MOBILE_2024_RISKS } from "@/data/owasp-mobile-2024";
 import { OWASP_WEB_2025_RISKS } from "@/data/owasp-web-2025";
+import { OWASP_CICD_RISKS } from "@/data/owasp-cicd";
+import { OWASP_DOCKER_CONTROLS } from "@/data/owasp-docker";
 import { SECURITY_STANDARDS } from "@/data/standards";
 
 export const dynamic = "force-static";
@@ -19,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/owasp/api`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/owasp/llm`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/owasp/mobile`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/owasp/cicd`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/owasp/docker`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/standards`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/diagrams`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/roadmap`, changeFrequency: "monthly", priority: 0.7 },
@@ -50,8 +54,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const owaspCicdRoutes: MetadataRoute.Sitemap = OWASP_CICD_RISKS.map((risk) => ({
+    url: `${baseUrl}/owasp/cicd/${risk.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  const owaspDockerRoutes: MetadataRoute.Sitemap = OWASP_DOCKER_CONTROLS.map((control) => ({
+    url: `${baseUrl}/owasp/docker/${control.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   const termRoutes: MetadataRoute.Sitemap = GLOSSARY_TERMS.map((item) => ({
-    url: `${baseUrl}/glossary/${item.slug}`,
+    url: `${baseUrl}/dictionary/${item.slug}`,
     changeFrequency: "monthly",
     priority: 0.8,
   }));
@@ -68,6 +84,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...owaspApiRoutes,
     ...owaspLlmRoutes,
     ...owaspMobileRoutes,
+    ...owaspCicdRoutes,
+    ...owaspDockerRoutes,
     ...standardRoutes,
     ...termRoutes,
   ];

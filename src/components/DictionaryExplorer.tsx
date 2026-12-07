@@ -1128,11 +1128,11 @@ export function DictionaryExplorer() {
 
               <div className="flex items-center gap-2">
                 <CopyLinkButton
-                  url={`/glossary/${activeTerm.slug}`}
+                  url={`/dictionary/${activeTerm.slug}`}
                   className="min-h-[34px] px-3 text-xs"
                 />
                 <Link
-                  href={`/glossary/${activeTerm.slug}`}
+                  href={`/dictionary/${activeTerm.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="ray-btn-dark inline-flex min-h-[34px] items-center gap-1.5 px-3 text-xs"

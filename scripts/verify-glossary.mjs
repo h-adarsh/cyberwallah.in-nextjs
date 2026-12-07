@@ -9,6 +9,8 @@ import { OWASP_API_2023_RISKS } from "../src/data/owasp-api-2023.ts";
 import { OWASP_LLM_2025_RISKS } from "../src/data/owasp-llm-2025.ts";
 import { OWASP_MOBILE_2024_RISKS } from "../src/data/owasp-mobile-2024.ts";
 import { OWASP_WEB_2025_RISKS } from "../src/data/owasp-web-2025.ts";
+import { OWASP_CICD_RISKS } from "../src/data/owasp-cicd.ts";
+import { OWASP_DOCKER_CONTROLS } from "../src/data/owasp-docker.ts";
 import { SECURITY_STANDARDS } from "../src/data/standards.ts";
 
 const errors = [];
@@ -146,6 +148,38 @@ for (const risk of OWASP_MOBILE_2024_RISKS) {
   }
 }
 
+if (OWASP_CICD_RISKS.length !== 10) {
+  errors.push(`OWASP_CICD_RISKS has ${OWASP_CICD_RISKS.length} risks instead of 10`);
+}
+const cicdCodes = new Set();
+for (const risk of OWASP_CICD_RISKS) {
+  if (cicdCodes.has(risk.code)) {
+    errors.push(`Duplicate OWASP CI/CD code: ${risk.code}`);
+  }
+  cicdCodes.add(risk.code);
+  for (const rel of risk.relatedGlossarySlugs) {
+    if (!slugs.has(rel)) {
+      errors.push(`Broken relatedGlossarySlug "${rel}" on OWASP CI/CD ${risk.code}`);
+    }
+  }
+}
+
+if (OWASP_DOCKER_CONTROLS.length !== 10) {
+  errors.push(`OWASP_DOCKER_CONTROLS has ${OWASP_DOCKER_CONTROLS.length} controls instead of 10`);
+}
+const dockerCodes = new Set();
+for (const control of OWASP_DOCKER_CONTROLS) {
+  if (dockerCodes.has(control.code)) {
+    errors.push(`Duplicate OWASP Docker code: ${control.code}`);
+  }
+  dockerCodes.add(control.code);
+  for (const rel of control.relatedGlossarySlugs) {
+    if (!slugs.has(rel)) {
+      errors.push(`Broken relatedGlossarySlug "${rel}" on OWASP Docker ${control.code}`);
+    }
+  }
+}
+
 const standardSlugs = new Set();
 for (const standard of SECURITY_STANDARDS) {
   if (standardSlugs.has(standard.slug)) {
@@ -163,6 +197,10 @@ for (const standard of SECURITY_STANDARDS) {
 }
 
 const pkg = JSON.parse(readFileSync(resolve(process.cwd(), "package.json"), "utf8"));
+const redirectsFile = readFileSync(resolve(process.cwd(), "public/_redirects"), "utf8");
+if (!redirectsFile.includes("/glossary/* /dictionary/:splat 301")) {
+  errors.push("Missing /glossary/* /dictionary/:splat 301 rule in public/_redirects");
+}
 
 if (errors.length > 0) {
   console.error("Glossary validation failed:");
