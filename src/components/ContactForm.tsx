@@ -4,8 +4,8 @@ import { useState } from "react";
 import {
   AlertCircle,
   CheckCircle2,
-  Loader2,
   Mail,
+  MessageSquarePlus,
   Send,
   User,
 } from "lucide-react";
@@ -17,30 +17,22 @@ const WEB3FORMS_ACCESS_KEY =
   process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ??
   "9ac05b39-2702-4022-b8e2-6fd1ebbbb479";
 
-const INQUIRY_TOPICS = [
-  "General Inquiry",
-  "Collaboration / Sponsorship",
-  "Technical Correction",
-  "Platform Feedback",
-] as const;
-
-type InquiryTopic = (typeof INQUIRY_TOPICS)[number];
-
 export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [topic, setTopic] = useState<InquiryTopic>("General Inquiry");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const [botcheck, setBotcheck] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [submittedName, setSubmittedName] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
   const [lastSubmittedAt, setLastSubmittedAt] = useState(0);
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
     setErrorMessage(null);
+    setSuccessMessage(null);
 
     if (lastSubmittedAt && Date.now() - lastSubmittedAt < 10_000) {
       setErrorMessage("Please wait a few seconds before sending another message.");
@@ -65,10 +57,7 @@ export function ContactForm() {
       setErrorMessage("Please write a message between 5 and 2500 characters.");
       return;
     }
-
-    // Silently ignore honeypot bot submissions
-    if (website.trim().length > 0) {
-      setSubmittedName(trimmedName);
+    if (botcheck || website.trim().length > 0) {
       return;
     }
 
@@ -77,21 +66,21 @@ export function ContactForm() {
       const endpoint = FEEDBACK_WEBHOOK_URL || WEB3FORMS_ENDPOINT;
       const payload = FEEDBACK_WEBHOOK_URL
         ? {
+            type: "contact",
             name: trimmedName,
             email: trimmedEmail,
-            topic,
             message: trimmedMessage,
             source: "contact-page",
             website: "",
           }
         : {
             access_key: WEB3FORMS_ACCESS_KEY,
-            subject: `[Cyberwallah Contact · ${topic}] from ${trimmedName}`,
+            subject: `[Cyberwallah Contact] from ${trimmedName}`,
             from_name: "cyberwallah.in Contact",
             replyto: trimmedEmail,
+            type: "contact",
             name: trimmedName,
             email: trimmedEmail,
-            topic,
             message: trimmedMessage,
             source: "contact-page",
             botcheck: false,
@@ -115,70 +104,48 @@ export function ContactForm() {
 
       if (!response.ok || (data && data.success === false)) {
         setErrorMessage(
-          data?.message ?? "Could not send your message right now. Please try email directly.",
+          data?.message ?? "Could not send your message right now. Please try again.",
         );
         return;
       }
 
       setLastSubmittedAt(Date.now());
-      setSubmittedName(trimmedName);
+      setSuccessMessage(
+        `Thank you, ${trimmedName}! Your message has been sent to Cyberwallah.`,
+      );
       setName("");
       setEmail("");
-      setTopic("General Inquiry");
       setMessage("");
       setWebsite("");
     } catch {
-      setErrorMessage("Network error while sending your message. Please try again.");
+      setErrorMessage("Network error while sending message. Please try again.");
     } finally {
       setSubmitting(false);
     }
-  }
-
-  if (submittedName) {
-    return (
-      <div className="rounded-2xl border border-[#2a2c30] bg-[#121212] p-6 sm:p-8">
-        <div className="rounded-xl border border-[#59d499]/35 bg-[#59d499]/[0.07] p-6">
-          <div className="flex items-start gap-3">
-            <CheckCircle2
-              className="mt-0.5 h-6 w-6 shrink-0 text-[#59d499]"
-              aria-hidden="true"
-            />
-            <div>
-              <h2 className="text-lg font-semibold text-white">Message received</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#d4d4d8]">
-                Thanks, <strong className="text-white">{submittedName}</strong>! Your note has
-                been delivered to the Cyberwallah team. We typically reply within 24–48 hours.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSubmittedName(null)}
-                className="mt-5 inline-flex min-h-[38px] items-center rounded-lg border border-[#2f3031] bg-[#1E1E1E] px-4 text-xs font-medium text-white transition hover:border-[#22d3ee]/50"
-              >
-                Send another message
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
+  };
 
   return (
-    <div className="rounded-2xl border border-[#2a2c30] bg-[#121212] p-6 sm:p-8">
-      <div className="mb-6 border-b border-[#1f2023] pb-5">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-[#22d3ee]">
-          Send a Direct Message
-        </p>
-        <h2 className="mt-1.5 text-xl font-medium text-white sm:text-2xl">
-          Start a conversation
-        </h2>
-        <p className="mt-1 text-sm text-[#9c9c9d]">
-          Fill out the form below and we&apos;ll get back to your inbox.
-        </p>
+    <div className="rounded-2xl border border-white/10 bg-[#121212] p-6 sm:p-7">
+      <div className="mb-6 flex items-center gap-3.5">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#18181b] ring-1 ring-white/10">
+          <MessageSquarePlus className="h-5 w-5 text-[#ff3d8b]" aria-hidden="true" />
+        </span>
+        <div>
+          <h2 id="contact-form-heading" className="text-lg font-medium text-white">
+            Send a Message
+          </h2>
+          <p className="text-xs text-[#9c9c9d]">
+            We&apos;ll reply directly to your email address.
+          </p>
+        </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-        {/* Honeypot field */}
+      <form
+        onSubmit={handleSubmit}
+        aria-labelledby="contact-form-heading"
+        className="space-y-4"
+        noValidate
+      >
         <input
           type="text"
           name="website"
@@ -189,13 +156,20 @@ export function ContactForm() {
           className="hidden"
           aria-hidden="true"
         />
+        <input
+          type="checkbox"
+          name="botcheck"
+          tabIndex={-1}
+          autoComplete="off"
+          checked={botcheck}
+          onChange={(e) => setBotcheck(e.target.checked)}
+          className="hidden"
+          aria-hidden="true"
+        />
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label
-              htmlFor="contact-name"
-              className="block text-[13px] font-medium text-white"
-            >
+            <label htmlFor="contact-name" className="block text-[13px] font-medium text-white">
               Name <span aria-hidden="true" className="text-[#ff3d8b]">*</span>
             </label>
             <div className="relative mt-1.5">
@@ -213,16 +187,13 @@ export function ContactForm() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
-                className="w-full min-h-[42px] rounded-lg border border-[#2a2c30] bg-[#1E1E1E] py-2 pr-3 pl-10 text-sm text-white placeholder-[#6a6b6c] outline-none transition focus:border-[#22d3ee]"
+                className="ray-input min-h-[42px] w-full py-2 pr-3 pl-10 text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label
-              htmlFor="contact-email"
-              className="block text-[13px] font-medium text-white"
-            >
+            <label htmlFor="contact-email" className="block text-[13px] font-medium text-white">
               Email <span aria-hidden="true" className="text-[#ff3d8b]">*</span>
             </label>
             <div className="relative mt-1.5">
@@ -240,51 +211,26 @@ export function ContactForm() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full min-h-[42px] rounded-lg border border-[#2a2c30] bg-[#1E1E1E] py-2 pr-3 pl-10 text-sm text-white placeholder-[#6a6b6c] outline-none transition focus:border-[#22d3ee]"
+                className="ray-input min-h-[42px] w-full py-2 pr-3 pl-10 text-sm"
               />
             </div>
           </div>
         </div>
 
         <div>
-          <label
-            htmlFor="contact-topic"
-            className="block text-[13px] font-medium text-white"
-          >
-            Inquiry Topic
-          </label>
-          <select
-            id="contact-topic"
-            name="topic"
-            value={topic}
-            onChange={(e) => setTopic(e.target.value as InquiryTopic)}
-            className="mt-1.5 min-h-[42px] w-full rounded-lg border border-[#2a2c30] bg-[#1E1E1E] px-3.5 py-2 text-sm text-white outline-none transition focus:border-[#22d3ee]"
-          >
-            {INQUIRY_TOPICS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label
-            htmlFor="contact-message"
-            className="block text-[13px] font-medium text-white"
-          >
+          <label htmlFor="contact-message" className="block text-[13px] font-medium text-white">
             Message <span aria-hidden="true" className="text-[#ff3d8b]">*</span>
           </label>
           <textarea
             id="contact-message"
             name="message"
             required
-            rows={5}
+            rows={4}
             maxLength={2500}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            placeholder="Tell us what you're working on, which guide needs a technical update, or how we can collaborate..."
-            className="mt-1.5 w-full resize-y rounded-lg border border-[#2a2c30] bg-[#1E1E1E] px-3.5 py-2.5 text-sm leading-relaxed text-white placeholder-[#6a6b6c] outline-none transition focus:border-[#22d3ee]"
+            placeholder="YouTube collaboration, sponsorship, or general inquiry..."
+            className="ray-input mt-1.5 w-full resize-y px-3.5 py-2.5 text-sm leading-relaxed"
           />
         </div>
 
@@ -298,22 +244,24 @@ export function ContactForm() {
           </div>
         )}
 
+        {successMessage && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex items-start gap-2 rounded-lg border border-[#59d499]/35 bg-[#10261b] p-3 text-[13px] text-[#bbf7d0]"
+          >
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#59d499]" aria-hidden="true" />
+            <span>{successMessage}</span>
+          </div>
+        )}
+
         <button
           type="submit"
           disabled={submitting}
-          className="ray-btn-mist inline-flex min-h-[44px] w-full items-center justify-center gap-2 px-6 text-sm font-medium disabled:opacity-60 sm:w-auto"
+          className="ray-btn-mist inline-flex min-h-[42px] w-full items-center justify-center gap-2 px-5 text-sm font-medium disabled:opacity-60 sm:w-auto"
         >
-          {submitting ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>Sending Message...</span>
-            </>
-          ) : (
-            <>
-              <Send className="h-4 w-4" aria-hidden="true" />
-              <span>Send Message</span>
-            </>
-          )}
+          <Send className="h-4 w-4" aria-hidden="true" />
+          <span>{submitting ? "Sending Message..." : "Send Message"}</span>
         </button>
       </form>
     </div>

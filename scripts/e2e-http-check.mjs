@@ -126,7 +126,7 @@ async function main() {
   ]);
   await checkRoute("/contact", 200, [
     "Get in touch with Cyberwallah.",
-    "adarsh@cyberwallah.in",
+    "adarsh042021@outlook.com",
     "contact-name",
     "contact-email",
     "contact-message",

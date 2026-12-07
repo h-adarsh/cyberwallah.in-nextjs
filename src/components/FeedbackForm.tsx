@@ -89,7 +89,8 @@ export function FeedbackForm({
     }
 
     const trimmedName = name.replace(/[\x00-\x1F\x7F]+/g, " ").trim().slice(0, 80);
-    const parsedAge = Number.parseInt(age.trim(), 10);
+    const trimmedAge = age.trim();
+    const parsedAge = trimmedAge ? Number.parseInt(trimmedAge, 10) : undefined;
     const trimmedLocation = location.replace(/[\x00-\x1F\x7F]+/g, " ").trim().slice(0, 120);
     const trimmedMessage = message.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "").trim();
 
@@ -97,12 +98,11 @@ export function FeedbackForm({
       setErrorMessage("Please enter your name.");
       return;
     }
-    if (!Number.isInteger(parsedAge) || parsedAge < 8 || parsedAge > 110) {
+    if (
+      trimmedAge &&
+      (!Number.isInteger(parsedAge) || (parsedAge as number) < 8 || (parsedAge as number) > 110)
+    ) {
       setErrorMessage("Please enter a valid age between 8 and 110.");
-      return;
-    }
-    if (!trimmedLocation) {
-      setErrorMessage("Please enter your state or location.");
       return;
     }
     if (trimmedMessage.length < 5 || trimmedMessage.length > 2000) {
@@ -122,7 +122,7 @@ export function FeedbackForm({
         ? {
             name: trimmedName,
             age: parsedAge,
-            location: trimmedLocation,
+            location: trimmedLocation || undefined,
             message: trimmedMessage,
             source: source ?? (compact ? "footer" : "feedback-page"),
             topic: initialTopic || undefined,
@@ -130,11 +130,11 @@ export function FeedbackForm({
           }
         : {
             access_key: WEB3FORMS_ACCESS_KEY,
-            subject: `Cyberwallah Feedback from ${trimmedName} (${trimmedLocation})`,
+            subject: `Cyberwallah Feedback from ${trimmedName}${trimmedLocation ? ` (${trimmedLocation})` : ""}`,
             from_name: "cyberwallah.in Feedback",
             name: trimmedName,
             age: parsedAge,
-            location: trimmedLocation,
+            location: trimmedLocation || undefined,
             message: trimmedMessage,
             source: source ?? (compact ? "footer" : "feedback-page"),
             botcheck: false,
@@ -178,9 +178,15 @@ export function FeedbackForm({
   };
 
   return (
-    <div className={compact ? "ray-card p-5 sm:p-6" : "ray-card p-6 sm:p-8"}>
+    <div
+      className={
+        compact
+          ? "rounded-2xl border border-white/10 bg-[#121212] p-5 sm:p-6"
+          : "rounded-2xl border border-white/10 bg-[#121212] p-6 sm:p-7"
+      }
+    >
       <div className={compact ? "mb-4 flex items-center gap-3" : "mb-6 flex items-center gap-3.5"}>
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#111214] ring-1 ring-[#2f3031]">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#18181b] ring-1 ring-white/10">
           <MessageSquarePlus className="h-5 w-5 text-[#ff3d8b]" aria-hidden="true" />
         </span>
         <div>
@@ -266,7 +272,7 @@ export function FeedbackForm({
 
           <div>
             <label htmlFor={ageId} className="block text-[13px] font-medium text-white">
-              Age <span aria-hidden="true" className="text-[#ff3d8b]">*</span>
+              Age <span className="text-xs font-normal text-[#9c9c9d]">(optional)</span>
             </label>
             <input
               id={ageId}
@@ -274,7 +280,6 @@ export function FeedbackForm({
               type="number"
               min={8}
               max={110}
-              required
               value={age}
               onChange={(e) => setAge(e.target.value)}
               placeholder="e.g. 20"
@@ -285,7 +290,7 @@ export function FeedbackForm({
 
         <div>
           <label htmlFor={locationId} className="block text-[13px] font-medium text-white">
-            State / Country <span aria-hidden="true" className="text-[#ff3d8b]">*</span>
+            State / Country <span className="text-xs font-normal text-[#9c9c9d]">(optional)</span>
           </label>
           <div className="relative mt-1.5">
             <MapPin
@@ -296,7 +301,6 @@ export function FeedbackForm({
               id={locationId}
               name="location"
               type="text"
-              required
               maxLength={120}
               value={location}
               onChange={(e) => setLocation(e.target.value)}
@@ -308,8 +312,7 @@ export function FeedbackForm({
 
         <div>
           <label htmlFor={messageId} className="block text-[13px] font-medium text-white">
-            Improvements &amp; Feedback on cyberwallah.in{" "}
-            <span aria-hidden="true" className="text-[#ff3d8b]">*</span>
+            Feedback <span aria-hidden="true" className="text-[#ff3d8b]">*</span>
           </label>
           <textarea
             id={messageId}
@@ -319,7 +322,7 @@ export function FeedbackForm({
             maxLength={2000}
             value={message}
             onChange={(e) => setDraftMessage(e.target.value)}
-            placeholder="Share improvements, topics or cybersecurity case studies you want next, confusing terms, or any bugs..."
+            placeholder="Request a missing term, diagram, OWASP correction, or UI improvement..."
             className="ray-input mt-1.5 w-full resize-y px-3.5 py-2.5 text-sm leading-relaxed"
           />
         </div>
