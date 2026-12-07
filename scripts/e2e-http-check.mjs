@@ -124,6 +124,13 @@ async function main() {
     "feedback-location",
     "feedback-message",
   ]);
+  await checkRoute("/contact", 200, [
+    "Get in touch with Cyberwallah.",
+    "adarsh@cyberwallah.in",
+    "contact-name",
+    "contact-email",
+    "contact-message",
+  ]);
   await checkRoute("/login", 200, [
     "Share Your Feedback for cyberwallah.in",
     "page-name",

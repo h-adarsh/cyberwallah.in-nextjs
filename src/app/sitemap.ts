@@ -27,6 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/diagrams`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/roadmap`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/feedback`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/license`, changeFrequency: "yearly", priority: 0.4 },
     { url: `${baseUrl}/login`, changeFrequency: "monthly", priority: 0.5 },
   ];
 

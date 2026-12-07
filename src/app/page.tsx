@@ -53,7 +53,7 @@ export default function HomePage() {
 
       <div className="mx-auto w-full space-y-12 px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
         {/* About Cyberwallah */}
-        <section aria-labelledby="purpose-heading" className="space-y-5">
+        <section id="about" aria-labelledby="purpose-heading" className="space-y-5 scroll-mt-24">
           <div className="max-w-2xl">
             <h2
               id="purpose-heading"
