@@ -16,9 +16,21 @@ import { DIAGRAM_LIST } from "@/data/diagrams";
 import { GLOSSARY_TERMS } from "@/data/glossary";
 import { SECURITY_STANDARDS } from "@/data/standards";
 
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Cyberwallah",
+  url: "https://cyberwallah.in",
+  logo: "https://cyberwallah.in/icon-96.png",
+};
+
 export default function HomePage() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+      />
       {/* Clean Minimal Purpose Hero */}
       <section className="ray-cyber-hero border-b border-[#1b1c1e]">
         <div className="relative z-10 mx-auto w-full px-4 pt-24 pb-10 sm:px-6 sm:pt-24 sm:pb-12 lg:px-8">
