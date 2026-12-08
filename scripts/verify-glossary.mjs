@@ -12,6 +12,7 @@ import { OWASP_WEB_2025_RISKS } from "../src/data/owasp-web-2025.ts";
 import { OWASP_CICD_RISKS } from "../src/data/owasp-cicd.ts";
 import { OWASP_DOCKER_CONTROLS } from "../src/data/owasp-docker.ts";
 import { SECURITY_STANDARDS } from "../src/data/standards.ts";
+import { CYBER_CASES } from "../src/data/cases.ts";
 
 const errors = [];
 const slugs = new Set();
@@ -192,6 +193,22 @@ for (const standard of SECURITY_STANDARDS) {
   for (const rel of standard.relatedGlossarySlugs) {
     if (!slugs.has(rel)) {
       errors.push(`Broken relatedGlossarySlug "${rel}" on security standard ${standard.slug}`);
+    }
+  }
+}
+
+const caseSlugs = new Set();
+for (const item of CYBER_CASES) {
+  if (caseSlugs.has(item.slug)) {
+    errors.push(`Duplicate cyber case slug: ${item.slug}`);
+  }
+  caseSlugs.add(item.slug);
+  if (!standardSlugs.has(item.standardSlug)) {
+    errors.push(`Broken standardSlug "${item.standardSlug}" on cyber case ${item.slug}`);
+  }
+  for (const rel of item.relatedGlossarySlugs) {
+    if (!slugs.has(rel)) {
+      errors.push(`Broken relatedGlossarySlug "${rel}" on cyber case ${item.slug}`);
     }
   }
 }

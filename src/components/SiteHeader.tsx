@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { href: "/dictionary", label: "Dictionary" },
   { href: "/owasp", label: "OWASP Hub" },
   { href: "/standards", label: "Standards" },
+  { href: "/cases", label: "Cases" },
   { href: "/diagrams", label: "Diagrams" },
   { href: "/roadmap", label: "Roadmap" },
 ];

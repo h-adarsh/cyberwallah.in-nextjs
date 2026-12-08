@@ -7,9 +7,11 @@ import {
   Layers,
   Map,
   Scale,
+  ShieldAlert,
   ShieldCheck,
   Target,
 } from "lucide-react";
+import { CYBER_CASES } from "@/data/cases";
 import { DIAGRAM_LIST } from "@/data/diagrams";
 import { GLOSSARY_TERMS } from "@/data/glossary";
 import { SECURITY_STANDARDS } from "@/data/standards";
@@ -236,6 +238,42 @@ export default function HomePage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>
+          </div>
+
+          {/* Real-World Breach Lab Spotlight */}
+          <div className="mt-8 ray-card ray-card-edge p-6 sm:p-7">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22d3ee]/25 bg-[#22d3ee]/10 px-2.5 py-0.5 text-xs font-medium text-[#22d3ee]">
+                  <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>New · Interactive Case Studies</span>
+                </span>
+                <h3 className="mt-3 text-xl font-medium tracking-tight text-white">
+                  Real-World Breach Lab: {CYBER_CASES.length} Incident
+                  Breakdowns
+                </h3>
+                <p className="mt-2 text-[15px] leading-[1.68] text-[#d4d4d8]">
+                  Study real 2025–2026 incidents—from LiteLLM PyPI supply chain
+                  attacks and Indian AI agent leaks to OAuth hijacks—test your
+                  intuition, and jump straight into the exact defenses.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/cases"
+                  className="ray-btn-mist inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium"
+                >
+                  <span>Open Breach Lab</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href="/cases?region=India"
+                  className="ray-btn-dark inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium"
+                >
+                  <span>India Focus Cases</span>
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
       </div>

@@ -7,6 +7,7 @@ import { OWASP_WEB_2025_RISKS } from "@/data/owasp-web-2025";
 import { OWASP_CICD_RISKS } from "@/data/owasp-cicd";
 import { OWASP_DOCKER_CONTROLS } from "@/data/owasp-docker";
 import { SECURITY_STANDARDS } from "@/data/standards";
+import { CYBER_CASES } from "@/data/cases";
 
 export const dynamic = "force-static";
 
@@ -25,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/owasp/docker`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/standards`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/diagrams`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/cases`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/roadmap`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/feedback`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.7 },
@@ -80,6 +82,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const caseRoutes: MetadataRoute.Sitemap = CYBER_CASES.map((item) => ({
+    url: `${baseUrl}/cases/${item.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   return [
     ...staticRoutes,
     ...owaspWebRoutes,
@@ -89,6 +97,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...owaspCicdRoutes,
     ...owaspDockerRoutes,
     ...standardRoutes,
+    ...caseRoutes,
     ...termRoutes,
   ];
 }

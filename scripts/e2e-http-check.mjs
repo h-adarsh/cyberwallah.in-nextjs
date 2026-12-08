@@ -115,6 +115,21 @@ async function main() {
       "Interactive Readiness Checklist",
     ]);
   }
+  await checkRoute("/cases", 200, [
+    "Real-World Breach Lab",
+    "LiteLLM PyPI",
+    "CSIS Significant Cyber Incidents",
+  ]);
+  await checkRoute("/cases/litellm-pypi-supply-chain", 200, [
+    "1. The Setup",
+    "2. How the Attack Unfolded",
+    "3. Technical Root Cause",
+    "4. How Defenders Stop It",
+  ]);
+  await checkRoute("/cases/indian-ai-agents-unauthorized-access", 200, [
+    "Indian Enterprises AI Agent Unauthorized Data Access",
+    "Excessive Agency in Enterprise AI Agents",
+  ]);
   await checkRoute("/diagrams", 200, ["Visual Cybersecurity", "CIA Triad", "TCP 3-Way Handshake"]);
   await checkRoute("/roadmap", 200, ["Phase 0", "Phase 1", "Phase 2", "Phase 3"]);
   await checkRoute("/feedback", 200, [
