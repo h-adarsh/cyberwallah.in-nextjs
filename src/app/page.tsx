@@ -1,5 +1,15 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Compass, GraduationCap, Layers, Map, Scale, ShieldCheck, Target } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Compass,
+  GraduationCap,
+  Layers,
+  Map,
+  Scale,
+  ShieldCheck,
+  Target,
+} from "lucide-react";
 import { DIAGRAM_LIST } from "@/data/diagrams";
 import { GLOSSARY_TERMS } from "@/data/glossary";
 import { SECURITY_STANDARDS } from "@/data/standards";
@@ -25,9 +35,10 @@ export default function HomePage() {
             </h1>
 
             <p className="mx-auto mt-4 max-w-2xl text-base font-normal leading-[1.7] text-[#d4d4d8] sm:text-lg">
-              Welcome to Cyberwallah—your plain-English learning space for cybersecurity
-              and networking. Start from zero with A–Z definitions, visual diagrams,
-              compliance frameworks, and OWASP Top 10 guides.
+              In India, a wallah is a craftsperson who knows their trade inside out.
+              Cyberwallah.in translates complex security, networking, OWASP risks, and
+              compliance standards into plain-English mental models—built for students
+              and future defenders.
             </p>
 
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -53,7 +64,7 @@ export default function HomePage() {
 
       <div className="mx-auto w-full space-y-12 px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
         {/* About Cyberwallah */}
-        <section id="about" aria-labelledby="purpose-heading" className="space-y-5 scroll-mt-24">
+        <section id="about" aria-labelledby="purpose-heading" className="scroll-mt-24 space-y-5">
           <div className="max-w-2xl">
             <h2
               id="purpose-heading"
@@ -191,8 +202,8 @@ export default function HomePage() {
                   Study OWASP Top 10 Guides
                 </h3>
                 <p className="mt-2 text-[15px] leading-[1.68] text-[#d4d4d8]">
-                  Learn how companies run VAPT audits across Web, API, LLM, and
-                  Mobile apps with real attack scenarios and fixes.
+                  Learn how companies run VAPT audits across Web, API, LLM, Mobile,
+                  CI/CD, and Docker apps with real attack scenarios and fixes.
                 </p>
               </div>
               <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-white group-hover:text-[#22d3ee]">
@@ -216,8 +227,8 @@ export default function HomePage() {
                   Compare {SECURITY_STANDARDS.length} Security Standards
                 </h3>
                 <p className="mt-2 text-[15px] leading-[1.68] text-[#d4d4d8]">
-                  Study ISO 27001, ISO 14001:2026, SOC 2, DPDP Act, GDPR, and
-                  OWASP ASVS v5.0 with checklists and side-by-side comparison.
+                  Study ISO/IEC 27001 &amp; 27002, SOC 2, DPDP Act, GDPR, and OWASP
+                  ASVS v5.0 with checklists and side-by-side comparison.
                 </p>
               </div>
               <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-white group-hover:text-[#22d3ee]">
