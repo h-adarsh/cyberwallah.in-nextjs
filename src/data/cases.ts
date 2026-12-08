@@ -1719,6 +1719,462 @@ vendor_default_password_changed: true
 manual_override_tested: true`,
     },
   },
+  {
+    slug: "brontoo-cedge-jenkins-ransomware",
+    title: "Brontoo / C-EDGE Banking Vendor Jenkins Compromise (CVE-2024-23897)",
+    date: "July 2024",
+    region: "India",
+    vector: "Injection & Zero-Days",
+    readTime: "4 min read",
+    impactMetric: "300+ cooperative & regional banks disrupted",
+    hook: "An unpatched file-read bug in an internet-facing Jenkins server leaked SSH keys and credentials, letting RansomEXX disrupt payments across hundreds of Indian banks.",
+    theSetup:
+      "C-EDGE Technologies (a TCS–SBI joint venture) provides core banking and payment-switch infrastructure to hundreds of regional rural and cooperative banks across India. A collaborating vendor, Brontoo Technology Solutions, operated a Jenkins automation server and SSH port 22 exposed to the public internet.",
+    timeline: [
+      {
+        step: 1,
+        title: "Exposed Jenkins CLI Probed",
+        narrative:
+          "Attackers scanned Brontoo's internet-facing Jenkins server and exploited `CVE-2024-23897`, a critical arbitrary file-read flaw in the built-in CLI argument parser.",
+      },
+      {
+        step: 2,
+        title: "Credentials & SSH Keys Extracted",
+        narrative:
+          "Using the `@` file-expansion quirk in Jenkins CLI commands, attackers read `/var/jenkins_home/credentials.xml`, encryption secrets, and private SSH keys straight off disk.",
+      },
+      {
+        step: 3,
+        title: "Lateral Pivot & RansomEXX v2.0",
+        narrative:
+          "Using stolen SSH keys over open port 22 plus Cobalt Strike and Mimikatz, attackers pivoted into payment infrastructure and deployed RansomEXX v2.0 (RSA-2048 & AES-256).",
+      },
+      {
+        step: 4,
+        title: "NPCI Temporary Isolation",
+        narrative:
+          "On July 31, 2024, NPCI temporarily disconnected C-EDGE from retail payment systems to contain risk while ~300 banks restored clean operations.",
+      },
+    ],
+    technicalBreakdown:
+      "Jenkins CLI uses the `args4j` library, which by default replaces `@/path/to/file` arguments with lines from local server files. Unauthenticated or low-privilege users could abuse CLI help/error messages to read sensitive secrets (`credentials.xml`, `master.key`, SSH keys) and pivot into banking payment hosts.",
+    preventionChecklist: [
+      "Never expose CI/CD servers like Jenkins directly to the public internet—require Zero-Trust VPN + MFA.",
+      "Patch critical CI/CD CVEs (`CVE-2024-23897`) immediately or disable the legacy Jenkins CLI subsystem.",
+      "Isolate payment-switch production networks from build/CI tooling using strict firewall segmentation.",
+      "Store signing and deployment secrets in an external HSM/Vault with short-lived leases rather than static XML files.",
+    ],
+    keyTakeaway:
+      "Your CI/CD server holds the keys to production—never expose Jenkins to the public internet.",
+    relatedGlossarySlugs: ["ransomware", "patch-management", "zero-trust"],
+    owaspTag: "OWASP CICD-SEC-1 · Insufficient Flow Control",
+    owaspHref: "/owasp/cicd/cicd-sec-1",
+    standardSlug: "iso-27001",
+    diagram: {
+      title: "Jenkins File-Read to Banking Payment Disruption",
+      nodes: [
+        { id: "cli", label: "Jenkins CLI", sublabel: "CVE-2024-23897" },
+        { id: "xml", label: "credentials.xml", sublabel: "SSH & keys read" },
+        { id: "pivot", label: "Vendor Network", sublabel: "Lateral move" },
+        { id: "ransom", label: "RansomEXX", sublabel: "300+ banks hit" },
+      ],
+      attackSteps: [
+        {
+          activeNodeId: "cli",
+          explanation: "Attackers target an internet-exposed Jenkins server via `CVE-2024-23897`.",
+        },
+        {
+          activeNodeId: "xml",
+          explanation: "Arbitrary file-read leaks `credentials.xml`, `master.key`, and SSH private keys.",
+        },
+        {
+          activeNodeId: "pivot",
+          explanation: "Stolen vendor credentials grant access to internal payment-switch servers.",
+        },
+        {
+          activeNodeId: "ransom",
+          explanation: "RansomEXX encrypts infrastructure, prompting NPCI to isolate C-EDGE temporarily.",
+        },
+      ],
+      defenseControl: {
+        blockedAtNodeId: "cli",
+        controlName: "Zero-Trust VPN Gate + Patched Jenkins",
+        explanation:
+          "Keeping Jenkins off public IPs and patching `args4j` file-expansion eliminates remote credential harvesting.",
+      },
+    },
+    artifact: {
+      title: "Spot the Flaw in the Jenkins Exposure Config",
+      fileName: "jenkins-ingress.yaml",
+      lines: [
+        {
+          code: "service: jenkins-ci",
+          isVulnerable: false,
+          explanation: "Service name declaration.",
+        },
+        {
+          code: "public_ingress: 0.0.0.0/0",
+          isVulnerable: true,
+          explanation:
+            "Vulnerable! Exposing Jenkins directly to `0.0.0.0/0` lets any internet scanner exploit unpatched CLI/plugin CVEs.",
+        },
+        {
+          code: "jenkins_cli_enabled: true",
+          isVulnerable: true,
+          explanation:
+            "Vulnerable! Leaving legacy Jenkins CLI enabled on unpatched builds exposes `CVE-2024-23897`.",
+        },
+      ],
+      fixedCode: `service: jenkins-ci
+public_ingress: disabled # Accessible only via WireGuard/Zero-Trust VPN + FIDO2 MFA
+jenkins_cli_enabled: false
+version: "2.442-lts-patched"`,
+    },
+  },
+  {
+    slug: "operation-flightnight-slack-c2",
+    title: "Operation FlightNight: ISO/LNK Smuggling & Slack C2 Exfiltration",
+    date: "March 2024",
+    region: "India",
+    vector: "Identity & OAuth",
+    readTime: "4 min read",
+    impactMetric: "8.81 GB exfiltrated via Slack API",
+    hook: "A fake Indian Air Force .iso decoy used Windows .lnk shortcuts, a modified HackBrowserData stealer, and Slack API tokens to silently exfiltrate 8.81 GB of sensitive documents.",
+    theSetup:
+      "Active since March 2024 against Indian government, defense, and energy organizations, Operation FlightNight targeted environments where popular SaaS collaboration tools like Slack were whitelisted on corporate firewalls.",
+    timeline: [
+      {
+        step: 1,
+        title: "Spear-Phishing with IAF Decoy",
+        narrative:
+          "Targeted employees received phishing emails carrying a weaponized `.iso` archive themed around Indian Air Force updates (such as `SU-30 Aircraft Procurement.iso` or event invites).",
+      },
+      {
+        step: 2,
+        title: "LNK Shortcut Launches HackBrowserData",
+        narrative:
+          "Mounting the `.iso` bypassed Mark-of-the-Web warnings and tricked users into clicking a malicious `.lnk` shortcut disguised as a PDF, launching a modified `HackBrowserData` info-stealer.",
+      },
+      {
+        step: 3,
+        title: "Slack Workspace Used as C2",
+        narrative:
+          "Instead of contacting a suspicious unknown IP, the stealer used hardcoded Slack API tokens to upload stolen files to attacker channels named `FlightNight`.",
+      },
+      {
+        step: 4,
+        title: "8.81 GB Quietly Exfiltrated",
+        narrative:
+          "Because `slack.com` traffic looked like normal workplace HTTPS, 8.81 GB of financial, defense, and energy documents left before detection.",
+      },
+    ],
+    technicalBreakdown:
+      "Living-off-Trusted-Sites (LoTS) command-and-control abuses legitimate SaaS APIs (`slack.com`, GitHub, Drive) so traditional domain-blocklists see normal TLS traffic. Combined with `.iso`/`.lnk` smuggling, attackers evade both email attachment filters and perimeter IP blocks.",
+    preventionChecklist: [
+      "Block or quarantine `.iso`, `.img`, and `.lnk` attachments at the email gateway and disable auto-mounting via Group Policy.",
+      "Inspect outbound SaaS traffic with CASB/DLP policies that block unauthorized Slack workspace IDs and external API tokens.",
+      "Show file extensions by default on Windows endpoints so `.lnk` shortcuts cannot masquerade as `.pdf` documents.",
+      "Deploy endpoint behavioral detection (EDR) alerting on `cmd.exe`/`powershell.exe` spawned from mounted ISO drives.",
+    ],
+    keyTakeaway:
+      "Allowing `slack.com` shouldn't mean allowing any rogue Slack workspace token—enforce workspace-level CASB controls.",
+    relatedGlossarySlugs: ["spear-phishing", "firewall", "malware"],
+    owaspTag: "OWASP A02 · Security Misconfiguration",
+    owaspHref: "/owasp/web/a02",
+    standardSlug: "cis-controls",
+    diagram: {
+      title: "ISO/LNK Smuggling & Slack C2 Channel",
+      nodes: [
+        { id: "phish", label: "Spear-Phish", sublabel: "IAF .iso decoy" },
+        { id: "lnk", label: "Hidden .lnk", sublabel: "Runs payload" },
+        { id: "slack", label: "Slack API C2", sublabel: "Blends with HTTPS" },
+        { id: "exfil", label: "8.81 GB Stolen", sublabel: "Docs uploaded" },
+      ],
+      attackSteps: [
+        {
+          activeNodeId: "phish",
+          explanation: "Victim receives a targeted email containing an Indian Air Force themed `.iso` file.",
+        },
+        {
+          activeNodeId: "lnk",
+          explanation: "Double-clicking the disguised `.lnk` shortcut launches the hidden info-stealer.",
+        },
+        {
+          activeNodeId: "slack",
+          explanation: "Malware authenticates to an attacker Slack workspace using embedded API tokens.",
+        },
+        {
+          activeNodeId: "exfil",
+          explanation: "8.81 GB of sensitive PDFs and documents are uploaded over trusted `slack.com` HTTPS.",
+        },
+      ],
+      defenseControl: {
+        blockedAtNodeId: "slack",
+        controlName: "CASB Tenant Restriction + Block .ISO/.LNK",
+        explanation:
+          "Blocking `.iso`/`.lnk` email attachments stops execution, while CASB tenant headers block unauthorized Slack workspaces.",
+      },
+    },
+    artifact: {
+      title: "Spot the Flaw in the Egress SaaS Policy",
+      fileName: "egress-casb.yaml",
+      lines: [
+        {
+          code: "saas_egress_rules:",
+          isVulnerable: false,
+          explanation: "Egress rule section.",
+        },
+        {
+          code: "  - domain: \"*.slack.com\"",
+          isVulnerable: false,
+          explanation: "Domain match for Slack.",
+        },
+        {
+          code: "    action: ALLOW_ALL_WORKSPACES",
+          isVulnerable: true,
+          explanation:
+            "Vulnerable! Allowing any Slack workspace lets malware exfiltrate gigabytes of data to an attacker's private Slack token.",
+        },
+        {
+          code: "    dlp_scan_uploads: false",
+          isVulnerable: true,
+          explanation:
+            "Vulnerable! Disabling DLP upload inspection lets bulk confidential files leave silently.",
+        },
+      ],
+      fixedCode: `saas_egress_rules:
+  - domain: "*.slack.com"
+    action: ALLOW_APPROVED_TENANTS_ONLY
+    allowed_workspace_ids: ["T01CORPINDIA"]
+    dlp_scan_uploads: true`,
+    },
+  },
+  {
+    slug: "whatsapp-parivahan-apk-scam",
+    title: "WhatsApp e-Challan & KYC APK Infostealer Campaign",
+    date: "2024–2025",
+    region: "India",
+    vector: "Identity & OAuth",
+    readTime: "3 min read",
+    impactMetric: "Widespread Android OTP & banking theft",
+    hook: "Fake Vahan Parivahan e-Challan and RewardSteal KYC .apk files sent over WhatsApp abused Android SMS permissions and Firebase/Telegram C2 to drain victim accounts.",
+    theSetup:
+      "Across India, scammers impersonated Pimpri-Chinchwad and Chandigarh Traffic Police (`Vahan Parivahan`), PM Kisan Yojana, electricity boards, and banks on WhatsApp, pressuring users to sideload an `.apk` outside the Google Play Store.",
+    timeline: [
+      {
+        step: 1,
+        title: "Urgent WhatsApp Lure",
+        narrative:
+          "Victims received a WhatsApp message claiming an unpaid traffic challan or KYC/subsidy update, attached with a fake `Vahan Parivahan` or `RewardSteal` APK.",
+      },
+      {
+        step: 2,
+        title: "Sideloaded APK Hides Icon",
+        narrative:
+          "Users bypassed 'Install unknown apps' warnings to open the fake app, which quickly hid its launcher icon from the home screen.",
+      },
+      {
+        step: 3,
+        title: "SMS & Contacts Exfiltrated to Firebase/Telegram",
+        narrative:
+          "The app requested `RECEIVE_SMS`, `READ_SMS`, and Accessibility Service permissions, forwarding banking OTPs, SIM details, and contacts to Firebase Realtime Database and Telegram bots.",
+      },
+      {
+        step: 4,
+        title: "Silent UPI / NetBanking Drain",
+        narrative:
+          "Attackers used intercepted OTPs and forwarded notifications to authorize fraudulent transfers.",
+      },
+    ],
+    technicalBreakdown:
+      "Sideloaded Android malware doesn't need a zero-day when social engineering convinces the user to grant `READ_SMS` and `BIND_ACCESSIBILITY_SERVICE`. Once granted, the app can read every incoming bank OTP, suppress notifications, and even tap UI buttons automatically.",
+    preventionChecklist: [
+      "Never install `.apk` files received via WhatsApp, Telegram, or SMS—verify challans only on official `parivahan.gov.in` portals.",
+      "Keep Google Play Protect enabled and disable 'Install unknown apps' for messaging browsers.",
+      "In corporate MDM/MAM policies, block sideloaded APKs and restrict Accessibility Service grants.",
+      "For mobile banking developers: enforce Play Integrity API and FIDO2/biometric transaction signing rather than SMS OTPs alone.",
+    ],
+    keyTakeaway:
+      "A `.apk` file in WhatsApp is never a traffic challan PDF—never grant SMS or Accessibility permissions to sideloaded apps.",
+    relatedGlossarySlugs: ["phishing", "masvs-owasp-mobile", "malware"],
+    owaspTag: "OWASP M1 · Improper Credential Usage",
+    owaspHref: "/owasp/mobile/m1",
+    standardSlug: "dpdp-act",
+    diagram: {
+      title: "WhatsApp APK OTP Interception Chain",
+      nodes: [
+        { id: "wa", label: "WhatsApp Lure", sublabel: "Fake e-Challan.apk" },
+        { id: "sideload", label: "Sideload APK", sublabel: "Unknown sources" },
+        { id: "perms", label: "SMS + Accessibility", sublabel: "Permissions granted" },
+        { id: "bank", label: "OTP Intercepted", sublabel: "Account drained" },
+      ],
+      attackSteps: [
+        {
+          activeNodeId: "wa",
+          explanation: "Scammer sends an urgent traffic fine or KYC alert with a `.apk` attachment on WhatsApp.",
+        },
+        {
+          activeNodeId: "sideload",
+          explanation: "Victim enables 'Install unknown apps' and installs the trojanized Android app.",
+        },
+        {
+          activeNodeId: "perms",
+          explanation: "Fake app requests `READ_SMS` and Accessibility Service access under the guise of verification.",
+        },
+        {
+          activeNodeId: "bank",
+          explanation: "Malware forwards incoming bank OTPs to attackers to authorize fraudulent transfers.",
+        },
+      ],
+      defenseControl: {
+        blockedAtNodeId: "sideload",
+        controlName: "Disable Sideloading + Play Protect + App Signing",
+        explanation:
+          "Blocking unknown-source APK installs and migrating banks away from SMS OTPs breaks the entire scam chain.",
+      },
+    },
+    artifact: {
+      title: "Spot the Flaw in the Android Manifest",
+      fileName: "AndroidManifest.xml",
+      lines: [
+        {
+          code: "<manifest package=\"in.fake.echallan\">",
+          isVulnerable: false,
+          explanation: "Package declaration (note fake lookalike package name!).",
+        },
+        {
+          code: "  <uses-permission android:name=\"android.permission.RECEIVE_SMS\" />",
+          isVulnerable: true,
+          explanation:
+            "Vulnerable! A traffic-challan viewer has zero legitimate reason to intercept incoming SMS OTPs.",
+        },
+        {
+          code: "  <uses-permission android:name=\"android.permission.BIND_ACCESSIBILITY_SERVICE\" />",
+          isVulnerable: true,
+          explanation:
+            "Vulnerable! Accessibility access lets malware read every banking screen and tap buttons silently.",
+        },
+      ],
+      fixedCode: `<!-- Legitimate utility apps use Play Store distribution & minimal permissions -->
+<manifest package="gov.in.parivahan.official">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <!-- Use SMS Retriever API for own-app OTPs instead of READ_SMS / RECEIVE_SMS -->
+</manifest>`,
+    },
+  },
+  {
+    slug: "conceptworld-trojanized-installers",
+    title: "Trojanized Windows Utility Installers (Notezilla, RecentX & Copywhiz)",
+    date: "June 2024",
+    region: "India",
+    vector: "Supply Chain",
+    readTime: "4 min read",
+    impactMetric: "3 utility installers trojanized on vendor site",
+    hook: "Attackers trojanized official installers for Conceptworld's Windows utilities Notezilla, RecentX, and Copywhiz, turning trusted downloads into dllFake credential and crypto wallet stealers.",
+    theSetup:
+      "Windows productivity tools Notezilla, RecentX, and Copywhiz (built by India-based Conceptworld Corporation) are widely downloaded by power users and small businesses directly from the vendor's website.",
+    timeline: [
+      {
+        step: 1,
+        title: "Official Website Installers Compromised",
+        narrative:
+          "Starting in early June 2024, threat actors tampered with the official Windows installer packages for `Notezilla`, `RecentX`, and `Copywhiz`.",
+      },
+      {
+        step: 2,
+        title: "dllFake Stealer Bundled with Real App",
+        narrative:
+          "Running the trojanized setup installed the expected utility while silently dropping `dllCrt32.exe` (`dllFake`) and creating a `schtasks.exe` task every 3 hours for persistence.",
+      },
+      {
+        step: 3,
+        title: "Browsers, Keystrokes & Wallets Exfiltrated",
+        narrative:
+          "The stealer harvested Chrome/Firefox credentials, clipboard data, keystrokes, and crypto wallets, exfiltrating data via `curl.exe`.",
+      },
+      {
+        step: 4,
+        title: "Rapid7 Disclosure & 12-Hour Cleanup",
+        narrative:
+          "After Rapid7 disclosed the breach on June 24, 2024, Conceptworld replaced the compromised packages with clean signed installers within 12 hours.",
+      },
+    ],
+    technicalBreakdown:
+      "When software download mirrors or build pipelines lack end-to-end cryptographic integrity checks, attackers can repackage `.exe`/`.msi` installers. Without strict Authenticode signature verification and published SHA-256 checksums, Windows users cannot tell a clean setup from a trojanized one.",
+    preventionChecklist: [
+      "Verify published SHA-256 checksums (`Get-FileHash`) and Authenticode publisher certificates before running downloaded installers.",
+      "Build and sign Windows installers inside isolated CI pipelines using hardware-backed EV/cloud HSM code-signing certificates.",
+      "Enforce Windows AppLocker / WDAC policies so endpoints only run binaries signed by approved publishers.",
+      "Store sensitive work credentials in a dedicated password manager with MFA rather than plain browser profiles.",
+    ],
+    keyTakeaway:
+      "Always verify SHA-256 hashes and Authenticode digital signatures—even for familiar utility software.",
+    relatedGlossarySlugs: ["supply-chain-attack", "digital-signature", "malware"],
+    owaspTag: "OWASP A03 · Software Supply Chain",
+    owaspHref: "/owasp/web/a03",
+    standardSlug: "nist-csf",
+    diagram: {
+      title: "Trojanized Windows Installer Execution",
+      nodes: [
+        { id: "mirror", label: "Download Mirror", sublabel: "Tampered .exe" },
+        { id: "setup", label: "Utility Setup", sublabel: "Looks normal" },
+        { id: "stealer", label: "Hidden Stealer", sublabel: "Drops silently" },
+        { id: "browser", label: "Browser Sessions", sublabel: "Cookies stolen" },
+      ],
+      attackSteps: [
+        {
+          activeNodeId: "mirror",
+          explanation: "Attackers replace or trojanize the downloadable Windows utility installer.",
+        },
+        {
+          activeNodeId: "setup",
+          explanation: "User runs the installer; the expected utility installs normally to avoid suspicion.",
+        },
+        {
+          activeNodeId: "stealer",
+          explanation: "Bundled malware executes silently in the background without a valid vendor signature.",
+        },
+        {
+          activeNodeId: "browser",
+          explanation: "Stealer harvests saved browser passwords, session cookies, and tokens.",
+        },
+      ],
+      defenseControl: {
+        blockedAtNodeId: "setup",
+        controlName: "SHA-256 Checksum + Authenticode WDAC Policy",
+        explanation:
+          "Checking SHA-256 hashes and enforcing Windows Defender Application Control (WDAC) blocks unsigned/tampered installers.",
+      },
+    },
+    artifact: {
+      title: "Spot the Flaw in the Software Deployment Script",
+      fileName: "install-utils.ps1",
+      lines: [
+        {
+          code: "$url = 'https://downloads.example.com/NotezillaSetup.exe'",
+          isVulnerable: false,
+          explanation: "Download URL variable.",
+        },
+        {
+          code: "Invoke-WebRequest -Uri $url -OutFile C:\\Temp\\setup.exe",
+          isVulnerable: false,
+          explanation: "Downloads the installer binary.",
+        },
+        {
+          code: "Start-Process C:\\Temp\\setup.exe -ArgumentList '/S' -Wait",
+          isVulnerable: true,
+          explanation:
+            "Vulnerable! Executes the downloaded `.exe` silently without checking its SHA-256 hash or Authenticode digital signature.",
+        },
+      ],
+      fixedCode: `$url = 'https://downloads.example.com/NotezillaSetup.exe'
+$expectedHash = 'A3F9C2...PUBLISHED_SHA256...'
+Invoke-WebRequest -Uri $url -OutFile C:\\Temp\\setup.exe
+if ((Get-FileHash C:\\Temp\\setup.exe -Algorithm SHA256).Hash -ne $expectedHash) { throw 'Hash mismatch!' }
+if ((Get-AuthenticodeSignature C:\\Temp\\setup.exe).Status -ne 'Valid') { throw 'Invalid signature!' }
+Start-Process C:\\Temp\\setup.exe -ArgumentList '/S' -Wait`,
+    },
+  },
 ];
 
 export function getCaseBySlug(slug: string): CyberCase | undefined {

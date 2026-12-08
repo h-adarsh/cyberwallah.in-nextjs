@@ -116,8 +116,12 @@ export default function CasesPage() {
                 CSIS Significant Cyber Incidents
                 <ExternalLink className="h-3 w-3" />
               </a>{" "}
-              tracker and mapped to Cyberwallah plain-English concepts, OWASP
-              categories, and compliance controls for educational study.
+              tracker and India incident trends from the{" "}
+              <strong className="font-medium text-white">
+                DSCI–Seqrite India Cyber Threat Report 2025
+              </strong>
+              , rewritten in plain English and mapped to Cyberwallah concepts,
+              OWASP categories, and compliance controls for educational study.
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">

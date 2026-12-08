@@ -16,7 +16,6 @@ import { CaseArtifactInspector } from "@/components/CaseArtifactInspector";
 import { CaseAttackDiagram } from "@/components/CaseAttackDiagram";
 import CopyLinkButton from "@/components/CopyLinkButton";
 import { InlineCodeText } from "@/components/InlineCodeText";
-import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { CYBER_CASES, getCaseBySlug } from "@/data/cases";
 import { getTermBySlug } from "@/data/glossary";
 import { getStandardBySlug } from "@/data/standards";
@@ -67,10 +66,7 @@ export default async function CaseStoryPage({
   const standard = getStandardBySlug(item.standardSlug);
 
   return (
-    <>
-      <ReadingProgressBar />
-
-      <article className="mx-auto w-full space-y-10 px-4 pt-24 pb-14 sm:px-6 lg:px-8">
+    <article className="mx-auto w-full space-y-10 px-4 pt-24 pb-14 sm:px-6 lg:px-8">
         {/* Breadcrumb — matches /standards/[slug] */}
         <nav
           aria-label="Breadcrumb"
@@ -323,6 +319,5 @@ export default async function CaseStoryPage({
           )}
         </nav>
       </article>
-    </>
   );
 }
