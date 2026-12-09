@@ -16,12 +16,21 @@ import { DIAGRAM_LIST } from "@/data/diagrams";
 import { GLOSSARY_TERMS } from "@/data/glossary";
 import { SECURITY_STANDARDS } from "@/data/standards";
 
-const ORGANIZATION_JSON_LD = {
+const HOME_JSON_LD = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Cyberwallah",
-  url: "https://cyberwallah.in",
-  logo: "https://cyberwallah.in/icon-96.png",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: "Cyberwallah",
+      url: "https://cyberwallah.in",
+      logo: "https://cyberwallah.in/icon-96.png",
+    },
+    {
+      "@type": "WebSite",
+      name: "Cyberwallah.in",
+      url: "https://cyberwallah.in",
+    },
+  ],
 };
 
 export default function HomePage() {
@@ -29,7 +38,7 @@ export default function HomePage() {
     <div>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_JSON_LD) }}
       />
       {/* Clean Minimal Purpose Hero */}
       <section className="ray-cyber-hero border-b border-[#1b1c1e]">
