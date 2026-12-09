@@ -14,13 +14,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://cyberwallah.in"),
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
-      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
-      { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
-      { url: "/icon-144.png", sizes: "144x144", type: "image/png" },
+      { url: "/icon.svg?v=3", type: "image/svg+xml", sizes: "any" },
+      { url: "/icon-48.png?v=3", sizes: "48x48", type: "image/png" },
+      { url: "/icon-96.png?v=3", sizes: "96x96", type: "image/png" },
+      { url: "/icon-144.png?v=3", sizes: "144x144", type: "image/png" },
+      { url: "/favicon.ico?v=3", sizes: "48x48" },
     ],
-    shortcut: ["/favicon.ico"],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/icon.svg?v=3"],
+    apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" }],
   },
   title: {
     default: "Cyberwallah — Cybersecurity Learning Hub",

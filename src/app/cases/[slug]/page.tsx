@@ -9,6 +9,7 @@ import {
   BookOpen,
   Clock,
   Globe2,
+  HelpCircle,
   Lightbulb,
   ShieldCheck,
 } from "lucide-react";
@@ -118,11 +119,61 @@ export default async function CaseStoryPage({
             </p>
           </div>
 
-          <div className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#22d3ee]/25 bg-[#22d3ee]/10 px-3.5 py-2 text-xs font-medium text-[#67e8f9]">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-[#22d3ee]" />
-            <span>Impact: {item.impactMetric}</span>
+          <div className="mt-6 rounded-2xl border border-[#22d3ee]/25 bg-[#22d3ee]/[0.07] p-5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#22d3ee]">
+              <AlertTriangle className="h-4 w-4 shrink-0" />
+              <span>Why It Mattered (Real-World Impact)</span>
+            </div>
+            <p className="mt-2 text-base font-semibold text-white sm:text-lg">
+              {item.impactExplained.headline}
+            </p>
+            <p className="mt-1.5 text-sm leading-[1.7] text-[#d4d4d8]">
+              {item.impactExplained.consequence}
+            </p>
           </div>
         </header>
+
+        {/* Beginner Primer: 30-Second Jargon Decoder + Everyday Analogy */}
+        <section
+          aria-labelledby="jargon-decoder-heading"
+          className="space-y-4"
+        >
+          <div className="ray-card p-6">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#22d3ee]">
+              <HelpCircle className="h-4 w-4 shrink-0" />
+              <span id="jargon-decoder-heading">30-Second Jargon Decoder</span>
+            </div>
+            <p className="mt-1 text-sm text-[#9c9c9d]">
+              New to these terms? Read these quick definitions before stepping through the attack diagram.
+            </p>
+
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              {item.jargonDecoder.map((entry) => (
+                <div
+                  key={entry.term}
+                  className="rounded-xl border border-[#1b1c1e] bg-[#0b0c0e] p-4"
+                >
+                  <h2 className="text-sm font-semibold text-white">
+                    {entry.term}
+                  </h2>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#b4b4b8]">
+                    {entry.plainEnglish}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-[#ff3d8b]/25 bg-[#ff3d8b]/[0.06] p-5 sm:p-6">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#ff86b7]">
+              <Lightbulb className="h-4 w-4 shrink-0" />
+              <span>Everyday Analogy</span>
+            </div>
+            <p className="mt-2 text-[15px] leading-[1.7] text-[#e4e4e7]">
+              {item.realWorldAnalogy}
+            </p>
+          </div>
+        </section>
 
         {/* Full-Width Interactive Kill-Chain Diagram */}
         <CaseAttackDiagram diagram={item.diagram} />

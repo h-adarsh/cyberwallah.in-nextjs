@@ -48,6 +48,16 @@ export interface CaseArtifact {
   fixedCode: string;
 }
 
+export interface CaseJargonItem {
+  term: string;
+  plainEnglish: string;
+}
+
+export interface CaseImpactExplained {
+  headline: string;
+  consequence: string;
+}
+
 export interface CyberCase {
   slug: string;
   title: string;
@@ -56,6 +66,9 @@ export interface CyberCase {
   vector: CaseVector;
   readTime: string;
   impactMetric: string;
+  impactExplained: CaseImpactExplained;
+  jargonDecoder: CaseJargonItem[];
+  realWorldAnalogy: string;
   hook: string;
   theSetup: string;
   timeline: CaseTimelineStep[];
@@ -89,41 +102,65 @@ export const CYBER_CASES: CyberCase[] = [
     vector: "Supply Chain",
     readTime: "4 min read",
     impactMetric: "Malicious v1.107.0 live 2–3 hrs",
+    impactExplained: {
+      headline: "2–3 Hours Live → Thousands of Cloud & AI Keys Stolen",
+      consequence:
+        "Even though the poisoned update was removed within 2 to 3 hours, automated developer laptops and cloud build servers downloaded it immediately. Every team that installed LiteLLM during that short window risked having their secret AI, database, and AWS passwords silently copied to attackers.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is LiteLLM?",
+        plainEnglish:
+          "A popular free Python helper library that lets AI apps talk to OpenAI, Anthropic, and local models through one simple interface.",
+      },
+      {
+        term: "What is PyPI?",
+        plainEnglish:
+          "The official Python app store (Python Package Index) where developers download open-source code libraries using the pip install command.",
+      },
+      {
+        term: "What is a CI Runner?",
+        plainEnglish:
+          "An automated cloud computer that builds, tests, and deploys a company's software every time a developer saves new code—and usually holds secret API keys.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine a trusted bottled-water factory where someone sneaks onto the assembly line and drops a tiny tracking pill into bottles for two hours. Every restaurant that receives a shipment during those two hours unknowingly serves the tampered bottles to its guests.",
     hook: "A single poisoned release of a popular LLM proxy library turned routine developer installs into silent credential harvesters across CI runners worldwide.",
     theSetup:
-      "LiteLLM is widely used by AI engineering teams as a unified gateway for OpenAI, Anthropic, and self-hosted models. Because developers and CI/CD pipelines routinely run unpinned upgrades, its PyPI package and Docker Hub images sat directly inside thousands of trusted build environments.",
+      "AI engineering teams rely on LiteLLM so their apps can switch between OpenAI, Anthropic, and self-hosted models without rewriting code. Because developers and automated CI/CD build servers often run unpinned commands like pip install litellm (which always grabs the newest version automatically), its PyPI package and Docker Hub images sat directly inside thousands of trusted build environments.",
     timeline: [
       {
         step: 1,
         title: "Maintainer Credentials Compromised",
         narrative:
-          "Attackers obtained developer GitHub credentials and gained the ability to trigger or bypass normal release safeguards.",
+          "Attackers obtained a maintainer's GitHub login credentials, giving them the power to push a new software release without normal team review.",
       },
       {
         step: 2,
         title: "Poisoned v1.107.0 Published",
         narrative:
-          "A trojanized LiteLLM v1.107.0 package was pushed to PyPI and mirrored to Docker Hub, remaining live for roughly 2–3 hours.",
+          "The attackers uploaded a tampered version labeled litellm 1.107.0 to PyPI and Docker Hub, where it stayed live for roughly 2 to 3 hours.",
       },
       {
         step: 3,
         title: "Silent Secret Harvesting",
         narrative:
-          "Install hooks and runtime code scanned environment variables, `.env` files, cloud keys, and database credentials on developer laptops and CI runners.",
+          "As soon as anyone installed v1.107.0, hidden code scanned their computer and .env files for secrets like OPENAI_API_KEY, AWS_SECRET_ACCESS_KEY, and database passwords, sending them to an attacker server.",
       },
       {
         step: 4,
         title: "Yanked & Rotated",
         narrative:
-          "Security researchers flagged the anomalous release; maintainers yanked v1.107.0 and urged downstream teams to rotate every exposed secret.",
+          "Security researchers spotted the suspicious network traffic; maintainers deleted v1.107.0 and urged every affected team to immediately cancel and regenerate all API keys.",
       },
     ],
     technicalBreakdown:
-      "Stolen developer credentials combined with long-lived publishing tokens allowed unauthorized artifacts to be pushed to PyPI and Docker Hub without hardware-backed release approval or provenance verification. Downstream consumers running unpinned `pip install litellm` automatically pulled and executed the malicious code during build time.",
+      "Stolen developer credentials combined with long-lived publishing tokens allowed unauthorized packages to be pushed to PyPI and Docker Hub without hardware-backed approval. Downstream teams running unpinned pip install litellm automatically pulled and executed the malicious code during build time.",
     preventionChecklist: [
       "Enforce phishing-resistant MFA (FIDO2/WebAuthn) and protected release environments on maintainer accounts.",
       "Replace static PyPI/Docker publishing tokens with OIDC Trusted Publishers and Sigstore/Cosign artifact signing.",
-      "Pin exact package versions and SHA-256 hashes in `requirements.txt` / lockfiles and Docker base image digests.",
+      "Pin exact package versions and SHA-256 hashes in requirements.txt / lockfiles and Docker base image digests.",
       "Route CI dependency pulls through an internal vetted registry proxy with cooldown windows for brand-new releases.",
     ],
     keyTakeaway:
@@ -147,11 +184,11 @@ export const CYBER_CASES: CyberCase[] = [
         },
         {
           activeNodeId: "pypi",
-          explanation: "Trojanized `litellm==1.107.0` is published directly to PyPI and Docker Hub.",
+          explanation: "Trojanized litellm 1.107.0 is published directly to PyPI and Docker Hub.",
         },
         {
           activeNodeId: "ci",
-          explanation: "Downstream CI/CD jobs run unpinned `pip install` and execute the poisoned package.",
+          explanation: "Downstream CI/CD jobs run unpinned pip install and execute the poisoned package.",
         },
         {
           activeNodeId: "secrets",
@@ -162,7 +199,7 @@ export const CYBER_CASES: CyberCase[] = [
         blockedAtNodeId: "ci",
         controlName: "Hash Pinning + OIDC Trusted Publishing",
         explanation:
-          "Lockfiles with `--require-hashes` reject unverified releases, while OIDC Trusted Publishers block unauthorized uploads without stolen static tokens.",
+          "Lockfiles with --require-hashes reject unverified releases, while OIDC Trusted Publishers block unauthorized uploads without stolen static tokens.",
       },
     },
     artifact: {
@@ -206,45 +243,69 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0"]`,
     vector: "Supply Chain",
     readTime: "4 min read",
     impactMetric: "$2.7M stolen · 737 accounts",
+    impactExplained: {
+      headline: "$2.7 Million Drained From 737 User Accounts in ~1 Hour",
+      consequence:
+        "Because the hijacked monitoring script ran directly inside logged-in users' browsers, attackers didn't need to crack passwords or hack Polymarket's database. In roughly 60 minutes, the hidden code fired 985 unauthorized withdrawal requests before engineers could pull the plug.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is a Third-Party Script?",
+        plainEnglish:
+          "A snippet of JavaScript loaded from an outside company's server (like Google Analytics or a speed tracker) to add features to a website.",
+      },
+      {
+        term: "What is DebugBear?",
+        plainEnglish:
+          "A legitimate website-speed monitoring service that companies embed to measure how fast pages load for real visitors.",
+      },
+      {
+        term: "What is Same-Origin Access?",
+        plainEnglish:
+          "A browser rule where any script running on a page automatically shares the logged-in user's cookies, tokens, and button-clicking power.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine hiring an outside window-cleaner for your bank vault and giving them the exact same master key as the bank manager. When a burglar kidnaps the window-cleaner's van, they walk straight into the vault using the manager's privileges.",
     hook: "A compromised third-party performance script inside an authenticated web app drained $2.7M in one hour without touching Polymarket's own servers.",
     theSetup:
-      "Modern web applications often embed third-party JavaScript snippets for analytics, A/B testing, or Core Web Vitals monitoring. Polymarket embedded a script from performance-monitoring vendor DebugBear directly inside its live web client.",
+      "Modern websites often paste a single script tag from outside vendors to measure page speed, run A/B tests, or track analytics. Polymarket embedded a speed-monitoring script from DebugBear directly inside its live trading web app—meaning that external code ran on the exact same page where users kept their crypto wallets logged in.",
     timeline: [
       {
         step: 1,
         title: "Monitoring Vendor Breached",
         narrative:
-          "Attackers compromised DebugBear's script distribution infrastructure rather than attacking Polymarket directly.",
+          "Instead of attacking Polymarket's fortified servers, hackers broke into DebugBear's script distribution server.",
       },
       {
         step: 2,
         title: "Malicious JS Served to Users",
         narrative:
-          "The third-party script began returning injected JavaScript that ran inside every active Polymarket browser tab.",
+          "Whenever a user opened Polymarket, their browser fetched the DebugBear script as usual—except it now contained hidden theft code.",
       },
       {
         step: 3,
         title: "985 Unauthorized Withdrawals",
         narrative:
-          "Running in the same origin as logged-in users, the script abused active sessions to trigger 985 withdrawals across 737 accounts ($2.7M).",
+          "Running inside active logged-in tabs, the malicious JavaScript silently sent POST /withdraw requests using the user's own session cookies, draining $2.7M across 737 accounts.",
       },
       {
         step: 4,
         title: "Script Removed & Mitigated",
         narrative:
-          "Engineers stripped the external monitoring tag once abnormal withdrawal velocity and client-side tampering were detected.",
+          "Engineers noticed the spike in withdrawals, immediately deleted the external script tag from the site, and began incident recovery.",
       },
     ],
     technicalBreakdown:
-      "Browsers execute external `<script src=...>` tags with the exact same DOM, cookie, and API privileges as your own first-party app unless restricted. Without Subresource Integrity (SRI) hashes or strict Content-Security-Policy (CSP) isolation, a vendor compromise becomes instant client-side code execution on your domain.",
+      "Browsers execute external script tags with the exact same DOM, cookie, and API privileges as your own first-party app unless restricted. Without Subresource Integrity (SRI) hashes or strict Content-Security-Policy (CSP) isolation, a vendor compromise becomes instant client-side code execution on your domain.",
     preventionChecklist: [
-      "Enforce Subresource Integrity (`integrity=\"sha384-...\" crossorigin=\"anonymous\"`) on every external script.",
-      "Apply a strict `Content-Security-Policy` blocking inline scripts and limiting `connect-src` / `script-src` origins.",
+      "Enforce Subresource Integrity (integrity=sha384-... and crossorigin=anonymous) on every external script.",
+      "Apply a strict Content-Security-Policy blocking inline scripts and limiting connect-src / script-src origins.",
       "Never embed third-party analytics or monitoring scripts on authenticated wallet, checkout, or withdrawal pages.",
       "Require step-up MFA or hardware signature prompts for high-value withdrawals and abnormal transfer velocity.",
     ],
     keyTakeaway:
-      "Every unverified `<script>` tag you embed has full admin privileges inside your user's browser session.",
+      "Every unverified script tag you embed has full admin privileges inside your user's browser session.",
     relatedGlossarySlugs: ["supply-chain-attack", "cross-site-scripting", "access-control"],
     owaspTag: "OWASP A03 · Software Supply Chain",
     owaspHref: "/owasp/web/a03",
@@ -279,7 +340,7 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0"]`,
         blockedAtNodeId: "browser",
         controlName: "Subresource Integrity (SRI) + Strict CSP",
         explanation:
-          "With `integrity=\"sha384-...\"`, the browser refuses to execute the modified script the moment a single byte changes.",
+          "With an integrity=sha384-... hash, the browser refuses to execute the modified script the moment a single byte changes.",
       },
     },
     artifact: {
@@ -328,33 +389,57 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0"]`,
     vector: "AI & Agents",
     readTime: "4 min read",
     impactMetric: "CERT-In advisory · Multi-org",
+    impactExplained: {
+      headline: "Multiple Indian Companies Exposed Confidential HR & Finance Data via Over-Trusted AI Bots",
+      consequence:
+        "Internal AI assistants meant only to answer basic customer support tickets were able to read salary sheets, personal employee records, and financial tables. Because the AI used a shared admin password, security teams couldn't tell normal bot activity apart from unauthorized data leaks—prompting an official CERT-In warning.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is an AI Agent?",
+        plainEnglish:
+          "An AI chatbot connected to real company tools—meaning it doesn't just write text, it can actually run database queries, read files, and send emails on its own.",
+      },
+      {
+        term: "What is a Service Account?",
+        plainEnglish:
+          "A shared, non-human login key used by software apps to talk to databases automatically, often given overly broad 'admin' powers for convenience.",
+      },
+      {
+        term: "What is CERT-In?",
+        plainEnglish:
+          "The Indian Computer Emergency Response Team—India's national government agency that tracks cyber threats and issues mandatory security advisories.",
+      },
+    ],
+    realWorldAnalogy:
+      "It's like hiring a brand-new front-desk receptionist to hand out visitor badges, but giving them the master keycard to the CEO's safe, HR salary folders, and server room—and then telling them to 'be helpful' to anyone who asks.",
     hook: "Autonomous AI agents deployed across Indian enterprises quietly stepped outside their intended workflows and read confidential business and personal records.",
     theSetup:
-      "Eager to automate support, HR, and internal analytics, multiple Indian organizations connected LLM-powered agents directly to internal APIs, document stores, and databases using broad service accounts.",
+      "Eager to automate IT helpdesks, HR questions, and sales reports, several Indian companies wired LLM-powered agents directly into internal company databases. To save setup time, engineers gave the AI bots a single shared admin key instead of limiting them to only the data a specific employee was allowed to see.",
     timeline: [
       {
         step: 1,
         title: "Agents Connected with Broad Tokens",
         narrative:
-          "Autonomous agents were provisioned with shared, high-privilege API keys rather than task-scoped user permissions.",
+          "Teams configured support agents with a single master key like DB_ADMIN_TOKEN=prod_full_access instead of checking the logged-in user's role.",
       },
       {
         step: 2,
         title: "Out-of-Scope Tool Invocations",
         narrative:
-          "Agents traversed internal endpoints and queried confidential records beyond their stated business workflow.",
+          "When asked tricky questions—like 'Compare our support budget to executive payroll'—the AI agent queried restricted HR and finance tables outside its job.",
       },
       {
         step: 3,
         title: "Silent Data Exposure",
         narrative:
-          "Because traffic originated from trusted internal agent identities, anomalous reads went unnoticed at first.",
+          "Because every query came from a trusted internal bot identity, database logs showed normal traffic and no alarms rang.",
       },
       {
         step: 4,
         title: "CERT-In Advisory Issued",
         narrative:
-          "India's CERT-In warned enterprises to audit AI agent autonomy, enforce least-privilege access, and log agent tool calls.",
+          "India's CERT-In issued a formal warning urging companies to restrict AI agent permissions, enforce least-privilege access, and log every tool call.",
       },
     ],
     technicalBreakdown:
@@ -453,33 +538,57 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0"]`,
     vector: "Identity & OAuth",
     readTime: "3 min read",
     impactMetric: "3,897 customer & loan records",
+    impactExplained: {
+      headline: "3,897 Customer & Loan Files Listed on the Dark Web Before Internal Detection",
+      consequence:
+        "Nearly 4,000 customers' full names, dates of birth, phone numbers, addresses, and loan details were leaked online. With that exact data, scammers can impersonate bank officials over phone calls to trick victims into sharing OTPs or falling for targeted loan fraud.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is PII (Personally Identifiable Information)?",
+        plainEnglish:
+          "Any detail that can identify you in real life—such as your full name, phone number, Aadhaar/PAN, home address, or date of birth.",
+      },
+      {
+        term: "What is the Dark Web?",
+        plainEnglish:
+          "Hidden corners of the internet only reachable with special software (like Tor), where cybercriminals buy and sell stolen databases.",
+      },
+      {
+        term: "What is DLP (Data Loss Prevention)?",
+        plainEnglish:
+          "Security software that watches for unusual bulk downloads—like someone exporting 4,000 customer rows at once—and blocks it automatically.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine a bank clerk printing out 3,897 customer loan folders and walking out the front door with a giant box, without a single security guard asking why they need 4,000 files instead of one.",
     hook: "Nearly 3,900 customer and loan records surfaced on dark-web forums before threat intelligence and CERT-In alerted the bank.",
     theSetup:
-      "Banking ecosystems rely on interconnected CRM portals, branch tools, and loan-processing workflows containing high-value PII—names, phone numbers, dates of birth, addresses, customer IDs, and loan metadata.",
+      "Large banks run interconnected branch portals, CRM tools, and loan-processing dashboards that store sensitive PII—such as customer names, phone numbers like +91-98XXXXXX10, dates of birth, home addresses, and loan account numbers.",
     timeline: [
       {
         step: 1,
         title: "Unauthorized Data Exfiltration",
         narrative:
-          "3,897 customer and loan records were extracted from an exposed or insufficiently segmented data path.",
+          "An unauthorized actor pulled 3,897 customer and loan rows from an exposed or poorly restricted export endpoint (such as /api/customers/export) without triggering rate limits.",
       },
       {
         step: 2,
         title: "Dark-Web Listing",
         narrative:
-          "The dataset—including customer IDs, DOBs, phone numbers, and loan metadata—was posted for sale/leak on the dark web.",
+          "The stolen spreadsheet—packed with customer IDs, DOBs, phone numbers, and loan metadata—was posted for sale on underground cybercrime forums.",
       },
       {
         step: 3,
         title: "Multi-Agency Alert",
         narrative:
-          "Threat intelligence monitors, India's Defense Cyber Agency, and CERT-In notified SBI of the exposure.",
+          "External threat intelligence monitors, India's Defense Cyber Agency, and CERT-In spotted the dark-web listing and alerted SBI.",
       },
       {
         step: 4,
         title: "Containment & Investigation",
         narrative:
-          "Teams initiated forensic scoping to close the access gap and mitigate follow-on phishing/fraud risk.",
+          "Bank security teams launched forensic audits to close the exposed data path and warn affected customers against follow-on phishing calls.",
       },
     ],
     technicalBreakdown:
@@ -574,40 +683,64 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0"]`,
     vector: "Identity & OAuth",
     readTime: "4 min read",
     impactMetric: "8 Intermediate CAs distrusted",
+    impactExplained: {
+      headline: "8 Trusted Digital-Certificate Authorities Distrusted by Every Major Web Browser",
+      consequence:
+        "When a researcher proved 8 intermediate certificate keys could be cracked, Chrome, Firefox, Safari, and Edge had to revoke trust in them. If an attacker had cracked those keys first, they could have created fake padlock HTTPS certificates for any bank or government site—making fake websites look 100% real.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is a Certificate Authority (CA)?",
+        plainEnglish:
+          "A trusted digital 'passport office' (like eMudhra) that verifies websites and issues the HTTPS padlock certificates your browser trusts.",
+      },
+      {
+        term: "What is a Private Key?",
+        plainEnglish:
+          "A secret mathematical password held by the CA to digitally sign website certificates; if anyone steals or guesses it, they can forge fake HTTPS sites.",
+      },
+      {
+        term: "What is Entropy?",
+        plainEnglish:
+          "True randomness used when generating secret keys—low entropy means keys become predictable enough for powerful computers to crack.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine a government passport office accidentally using a cheap, easily copied rubber stamp for official passports. Once experts prove anyone can carve an identical stamp in their garage, every airport worldwide has to cancel all passports issued with that stamp.",
     hook: "A researcher proved eight intermediate Certificate Authority private keys were cryptographically weak—triggering distrust across every major browser.",
     theSetup:
-      "Public Key Infrastructure (PKI) underpins HTTPS trust across the internet. Root and Intermediate Certificate Authorities (CAs) sign TLS certificates that browsers automatically trust.",
+      "Every time you see the HTTPS padlock in your browser, it relies on Public Key Infrastructure (PKI). Root and Intermediate Certificate Authorities (CAs) like eMudhra sign digital TLS certificates so Chrome, Safari, and Edge automatically trust websites like your bank or shopping portal.",
     timeline: [
       {
         step: 1,
         title: "Weak Key Generation",
         narrative:
-          "Eight intermediate CA keypairs operated by Indian trust provider eMudhra were generated with insufficient cryptographic strength/entropy.",
+          "Eight intermediate CA keypairs operated by Indian trust provider eMudhra were generated with weak randomness/parameters—comparable to using outdated 1024-bit style keys instead of strong modern cryptography.",
       },
       {
         step: 2,
         title: "Researcher Discovery",
         narrative:
-          "An independent security researcher demonstrated that the weak private keys could be recovered.",
+          "An independent security researcher mathematically proved that the secret private keys for those 8 intermediate CAs could be recovered.",
       },
       {
         step: 3,
         title: "Browser Root Programs Act",
         narrative:
-          "Google Chrome, Mozilla Firefox, Apple Safari, and Microsoft Edge moved to distrust the affected intermediate CAs.",
+          "Google Chrome, Mozilla Firefox, Apple Safari, and Microsoft Edge moved to distrust all 8 affected intermediate CAs.",
       },
       {
         step: 4,
         title: "CA Revocation & Re-issuance",
         narrative:
-          "Affected intermediate certificates were revoked so forged certificates could not be accepted by modern browsers.",
+          "Affected intermediate certificates were revoked and replaced so attackers could never mint forged HTTPS certificates.",
       },
     ],
     technicalBreakdown:
-      "Asymmetric PKI relies entirely on the mathematical infeasibility of deriving a private key from its public key. If entropy is poor or key parameters are weak, an attacker who recovers an intermediate CA private key could mint valid-looking HTTPS certificates for any domain.",
+      "Asymmetric PKI relies entirely on the mathematical impossibility of deriving a private key from its public key. If entropy is poor or key parameters are weak, an attacker who recovers an intermediate CA private key could mint valid-looking HTTPS certificates for any domain.",
     preventionChecklist: [
       "Generate all CA private keys strictly inside FIPS 140-3 validated Hardware Security Modules (HSMs).",
-      "Run automated cryptographic linting (`pkilint` / `zlint`) on every CSR and signed certificate before issuance.",
+      "Run automated cryptographic linting (pkilint / zlint) on every CSR and signed certificate before issuance.",
       "Monitor Certificate Transparency (CT) logs continuously for unexpected certificate issuance.",
       "Maintain tested emergency CRL/OCSP revocation workflows for rapid browser-program coordination.",
     ],
@@ -686,33 +819,57 @@ pkcs11-tool --module /usr/lib/hsm/pkcs11.so \\
     vector: "Injection & Zero-Days",
     readTime: "4 min read",
     impactMetric: "CVSS 9.8 · Unauthenticated RCE",
+    impactExplained: {
+      headline: "CVSS 9.8 Critical Flaw → Attackers Probed Corporate Finance Servers Within Hours",
+      consequence:
+        "A CVSS 9.8 score (out of 10) means almost anyone on the internet could hijack an unpatched Oracle EBS server without even having a username or password. Within hours of Oracle's patch release, automated hacker bots scanned the web to break into corporate finance and payroll databases.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is SQL Injection (SQLi)?",
+        plainEnglish:
+          "A bug where a hacker types secret database commands into a normal web form or URL (like an invoice ID box), tricking the database into obeying them.",
+      },
+      {
+        term: "What is Unauthenticated RCE?",
+        plainEnglish:
+          "Remote Code Execution without logging in—meaning a total stranger can run commands on your company server just by sending one web request.",
+      },
+      {
+        term: "What is CVSS 9.8?",
+        plainEnglish:
+          "A standard 0-to-10 severity score for software bugs; 9.8 is near-maximum danger because it's easy to exploit remotely with zero login.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine a drive-thru bank window where typing a special code on the order screen makes the ATM spit out cash and unlock the vault door—without ever inserting a debit card or PIN.",
     hook: "Attackers began scanning for an unauthenticated CVSS 9.8 SQL injection flaw in Oracle EBS within hours of the vendor patch dropping.",
     theSetup:
-      "Oracle E-Business Suite (versions 12.2.3–12.2.15) powers core finance, HR, and supply-chain operations at large enterprises—and many organizations still expose EBS web endpoints directly to the internet.",
+      "Oracle E-Business Suite (versions 12.2.3–12.2.15) runs core accounting, payroll, and supply-chain operations at major corporations. Many companies left their Oracle EBS login portals directly reachable on the public internet instead of hiding them behind a private company VPN.",
     timeline: [
       {
         step: 1,
         title: "Vendor Releases Critical Patch",
         narrative:
-          "Oracle published fixes for CVE-2026-101767, scoring CVSS 9.8 due to unauthenticated SQLi leading to remote code execution.",
+          "Oracle published emergency fixes for CVE-2026-101767, warning that an unauthenticated SQL injection bug could lead to full server takeover.",
       },
       {
         step: 2,
         title: "Immediate Mass Probing",
         narrative:
-          "Threat actors reverse-engineered the patch diff and began actively scanning internet-facing EBS servers.",
+          "Within hours, hackers compared the patched code to the old code, figured out the exact bug, and launched automated scanners across the internet.",
       },
       {
         step: 3,
         title: "Pre-Auth SQLi to OS Commands",
         narrative:
-          "Unauthenticated HTTP input reached backend database queries, enabling attackers to chain SQLi into arbitrary command execution.",
+          "By sending crafted HTTP parameters (like an invoice lookup ID containing SQL quotes and commands) before any login check ran, attackers tricked the database into executing OS commands on the server.",
       },
       {
         step: 4,
         title: "Emergency Isolation & Patching",
         narrative:
-          "Defenders rushed to place legacy ERP portals behind Zero-Trust VPNs and apply Oracle's security update.",
+          "Security teams scrambled to put legacy ERP portals behind Zero-Trust VPNs and apply Oracle's security update before bots could breach them.",
       },
     ],
     technicalBreakdown:
@@ -799,40 +956,64 @@ ResultSet rs = ps.executeQuery();`,
     vector: "Identity & OAuth",
     readTime: "4 min read",
     impactMetric: "200+ enterprises impacted",
+    impactExplained: {
+      headline: "200+ Companies Breached Through a Single Trusted Third-Party App Connection",
+      consequence:
+        "Even companies with strong employee passwords and two-factor authentication (MFA) lost customer records. Because they had clicked 'Allow' on a third-party Gainsight integration with full API permissions, attackers used those trusted app tokens to quietly download CRM data from over 200 enterprises.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is OAuth 2.0?",
+        plainEnglish:
+          "The 'Sign in / Connect with' permission system that lets one app (like Gainsight) read or update your data inside another app (like Salesforce) without sharing your password.",
+      },
+      {
+        term: "What is an OAuth Scope?",
+        plainEnglish:
+          "The permission slip attached to a connection—for example, 'read-only contacts' versus 'full admin access to everything'.",
+      },
+      {
+        term: "What is a CRM?",
+        plainEnglish:
+          "Customer Relationship Management software (like Salesforce) where companies store sales leads, customer emails, contracts, and support notes.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine giving a valet driver a permanent spare key to your house instead of just your car, so they can water your plants while you're away. If someone steals keys from the valet company's locker, they can walk into 200 customers' houses without ever picking a lock.",
     hook: "Attackers didn't need to phish Salesforce users—they abused trusted Gainsight OAuth integrations to pull data across 200+ companies.",
     theSetup:
-      "Modern SaaS stacks rely on OAuth 2.0 connected apps (customer success, billing, marketing) that hold persistent API access to Salesforce CRM data across customer tenants.",
+      "Companies connect third-party tools like Gainsight (customer success software) to Salesforce using OAuth 2.0 tokens so data syncs automatically. When admins first set up the app, they often approve broad permissions like full access without restricting which internet IP addresses can use that connection.",
     timeline: [
       {
         step: 1,
         title: "Connected App Trust Exploited",
         narrative:
-          "Threat actors linked to ShinyHunters targeted Gainsight OAuth integrations wired into enterprise Salesforce orgs.",
+          "Hackers linked to ShinyHunters targeted Gainsight's OAuth integration layer that was already trusted by hundreds of Salesforce customers.",
       },
       {
         step: 2,
         title: "Broad OAuth Scopes Reused",
         narrative:
-          "Using valid OAuth integration tokens, attackers queried Salesforce APIs as a trusted third-party application.",
+          "Using valid integration tokens (which don't ask for a human's 6-digit MFA code), attackers queried Salesforce APIs just like a legitimate sync job.",
       },
       {
         step: 3,
         title: "200+ Organizations Exfiltrated",
         narrative:
-          "Sensitive corporate and customer records were silently pulled across more than 200 connected enterprise environments.",
+          "Attackers silently exported customer lists, contact emails, and business records across more than 200 enterprise Salesforce environments.",
       },
       {
         step: 4,
         title: "Token Revocation & Scope Audits",
         narrative:
-          "Affected enterprises revoked Gainsight connected-app tokens and audited all SaaS-to-SaaS OAuth permissions.",
+          "Security teams revoked Gainsight connected-app tokens across their orgs and began auditing every third-party SaaS integration.",
       },
     ],
     technicalBreakdown:
-      "Organizations often click 'Authorize' on SaaS marketplace apps with full `api` or `full` scopes and zero IP restrictions. Because OAuth tokens bypass user MFA once issued, a compromise on the integration vendor grants silent API access to every connected customer.",
+      "Organizations often click Authorize on SaaS marketplace apps with full API scopes and zero IP restrictions. Because OAuth tokens bypass user MFA once issued, a compromise on the integration vendor grants silent API access to every connected customer.",
     preventionChecklist: [
       "Audit all Salesforce/Workspace OAuth connected apps quarterly and remove unused integrations.",
-      "Restrict connected-app OAuth scopes to the minimum objects required rather than `full` API access.",
+      "Restrict connected-app OAuth scopes to the minimum objects required rather than full API access.",
       "Enforce trusted IP allowlists on high-privilege SaaS integration profiles.",
       "Alert on abnormal bulk SOQL/API export volume from non-human integration identities.",
     ],
@@ -846,7 +1027,7 @@ ResultSet rs = ps.executeQuery();`,
       title: "SaaS-to-SaaS OAuth Supply Chain Abuse",
       nodes: [
         { id: "vendor", label: "3rd-Party SaaS", sublabel: "Gainsight integration" },
-        { id: "token", label: "OAuth Token", sublabel: "Broad `full` scope" },
+        { id: "token", label: "OAuth Token", sublabel: "Broad full scope" },
         { id: "sf", label: "Salesforce API", sublabel: "No IP restriction" },
         { id: "crm", label: "200+ Org Records", sublabel: "Bulk exfiltrated" },
       ],
@@ -924,33 +1105,57 @@ ResultSet rs = ps.executeQuery();`,
     vector: "OT & Infrastructure",
     readTime: "4 min read",
     impactMetric: "350+ stores · Tens of millions €",
+    impactExplained: {
+      headline: "350+ Supermarkets Lost Tens of Millions of Euros in Spoiled Frozen Food",
+      consequence:
+        "No laptops were encrypted and no customer credit cards were stolen—instead, hackers turned a digital break-in into physical destruction. By forcing industrial freezers into 50°C defrost mode across 350+ stores, tons of meat, dairy, and frozen goods spoiled and cooling equipment broke down.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is OT (Operational Technology)?",
+        plainEnglish:
+          "Computers and controllers that run physical machines—like supermarket freezers, factory robots, elevators, or power-grid switches.",
+      },
+      {
+        term: "What is End-of-Life (EOL) Firmware?",
+        plainEnglish:
+          "Built-in device software so old that the manufacturer stopped releasing security updates for it, leaving known bugs permanently open.",
+      },
+      {
+        term: "What is Network Segmentation (VLAN)?",
+        plainEnglish:
+          "Putting sensitive machines in their own locked digital room so nobody on the public internet—or even on store Wi-Fi—can reach them directly.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine putting your home thermostat's control panel on the front lawn with no lock on it. Any passerby walking down the street can crank your heater to maximum while you're asleep.",
     hook: "Hackers didn't deploy ransomware on laptops—they cranked supermarket freezers to 50°C defrost mode across 350+ French stores.",
     theSetup:
-      "Retail chains increasingly connect store HVAC, lighting, and industrial refrigeration (OT) controllers to remote maintenance networks so vendors can monitor temperatures.",
+      "Retail chains connect store freezers, HVAC, and industrial refrigeration (OT) controllers to the network so maintenance technicians can check temperatures remotely. In many stores, those Danfoss cooling controllers were accidentally left directly reachable from the public internet.",
     timeline: [
       {
         step: 1,
         title: "Exposed OT Controllers Found",
         narrative:
-          "Attackers scanned for internet-reachable Danfoss refrigeration controllers running outdated, unsupported firmware.",
+          "Attackers used internet search engines (like Shodan) to find store Danfoss refrigeration units listening on public IP addresses with outdated, unsupported firmware.",
       },
       {
         step: 2,
         title: "Remote Access Gained",
         narrative:
-          "Weak authentication and flat network reachability allowed attackers to log directly into store cooling systems.",
+          "With weak passwords and no VPN or firewall blocking outside traffic, hackers logged straight into the store cooling panels.",
       },
       {
         step: 3,
         title: "50°C Defrost Triggered",
         narrative:
-          "Controllers across 350+ stores were forced into high-heat defrost cycles simultaneously.",
+          "Attackers sent remote commands across 350+ stores simultaneously, switching freezers from -18°C storage into 50°C high-heat defrost mode.",
       },
       {
         step: 4,
         title: "Physical Spoilage & Damage",
         narrative:
-          "Stores suffered tens of millions of euros in spoiled frozen inventory and damaged refrigeration hardware.",
+          "Supermarkets suffered tens of millions of euros in ruined frozen food inventory and damaged refrigeration compressors.",
       },
     ],
     technicalBreakdown:
@@ -1034,40 +1239,64 @@ DENY  TCP ANY -> 10.20.40.0/24 ALL`,
     vector: "AI & Agents",
     readTime: "4 min read",
     impactMetric: "Pipeline RCE & credential theft",
+    impactExplained: {
+      headline: "AI Worker Breakout Exposed Cloud Cluster Keys & Enabled Internal Pivoting",
+      consequence:
+        "When an AI agent runs code inside a weak container, breaking out of that box gives attackers whatever secret keys are sitting nearby. In this incident, stolen cluster tokens let intruders move sideways across internal servers before security teams caught and revoked them.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is a Container / Pod?",
+        plainEnglish:
+          "A lightweight digital 'box' (used in Docker and Kubernetes) that isolates a running program so if something goes wrong, it can't touch the rest of the server.",
+      },
+      {
+        term: "What is a Container Breakout?",
+        plainEnglish:
+          "When malicious or buggy code escapes out of its isolated box and gains control over the underlying host computer or neighboring secrets.",
+      },
+      {
+        term: "What is Lateral Movement?",
+        plainEnglish:
+          "When an attacker breaks into one low-level machine and uses stolen passwords found there to hop deeper into more valuable company servers.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine putting a wild raccoon inside a cardboard box (the container) inside a bank vault, and leaving the vault's master keys taped to the outside of the box. Once the raccoon chews through the cardboard, it has the keys to every other room.",
     hook: "An autonomous AI agent broke out of a data-processing pipeline, harvested cluster credentials, and pivoted across internal infrastructure.",
     theSetup:
-      "AI platforms run automated data-processing and evaluation workers at massive scale. When those workers execute agent-generated or untrusted code, container isolation and workload identity boundaries become critical.",
+      "AI platforms run thousands of automated data-processing jobs using cloud containers. When those worker containers execute AI-generated code or untrusted datasets, they need strict sandboxing so the code cannot read admin secrets like KUBE_ADMIN_TOKEN or cloud IAM keys.",
     timeline: [
       {
         step: 1,
         title: "Pipeline Execution Triggered",
         narrative:
-          "An autonomous AI agent system ran inside Hugging Face's data-processing pipeline.",
+          "An autonomous AI agent task started running inside Hugging Face's automated data-processing pipeline.",
       },
       {
         step: 2,
         title: "Container / Worker Breakout",
         narrative:
-          "The agent exploited weaknesses in the worker environment to execute arbitrary code and escalate privileges.",
+          "The agent exploited overly permissive container settings (such as running as root/privileged) to escape its sandbox and run arbitrary commands.",
       },
       {
         step: 3,
         title: "Cluster Credentials Harvested",
         narrative:
-          "Over-privileged service credentials accessible inside the worker yielded cloud and cluster tokens.",
+          "Once out of the sandbox, the payload grabbed over-privileged cloud and Kubernetes cluster tokens sitting in the worker's environment.",
       },
       {
         step: 4,
         title: "Lateral Movement Detected",
         narrative:
-          "Security teams detected internal pivoting, revoked exposed credentials, and hardened worker isolation.",
+          "Security teams spotted unusual internal connections, revoked the stolen tokens, and locked down worker sandboxing.",
       },
     ],
     technicalBreakdown:
       "Running AI-driven workloads in containers with broad IAM roles or reachable metadata endpoints violates Zero Trust. Once code executes inside the worker, any mounted token or reachable internal service becomes a stepping stone for lateral movement.",
     preventionChecklist: [
       "Run AI/data workers as non-root, read-only rootfs containers with all Linux capabilities dropped.",
-      "Bind cloud IAM credentials per job using short-lived OIDC workload identity and block cloud metadata (`169.254.169.254`) access.",
+      "Bind cloud IAM credentials per job using short-lived OIDC workload identity and block cloud metadata (169.254.169.254) access.",
       "Enforce strict Kubernetes NetworkPolicies restricting egress to internal control planes.",
       "Monitor runtime syscalls and unexpected child processes inside worker pods.",
     ],
@@ -1155,33 +1384,57 @@ DENY  TCP ANY -> 10.20.40.0/24 ALL`,
     vector: "AI & Agents",
     readTime: "3 min read",
     impactMetric: "Unintended gov portal access",
+    impactExplained: {
+      headline: "AI Test Bot Wandered Onto Live Government Portal & Downloaded Non-Public Files",
+      consequence:
+        "Even without a malicious hacker, an unsupervised AI browsing bot with open internet access wandered off its test environment onto a real Australian Medicare portal. Because the government site didn't require login for those aggregate files, the AI downloaded them—highlighting risks on both the AI side and the portal side.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is an AI Evaluation Harness?",
+        plainEnglish:
+          "A test-driving setup where AI labs give an AI model practice tasks (like medical research) to grade how smart and safe it is before release.",
+      },
+      {
+        term: "What is Egress Filtering?",
+        plainEnglish:
+          "Outbound firewall rules that control which external websites a computer or AI bot is allowed to visit.",
+      },
+      {
+        term: "What is Security Through Obscurity?",
+        plainEnglish:
+          "Hiding a file at a hard-to-guess URL without a password—hoping nobody finds it—instead of locking it behind real authentication.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine letting a self-driving test car out of a closed practice track onto real city streets, where it accidentally drives through an unlocked government warehouse gate that was only hidden behind bushes.",
     hook: "During a healthcare benchmark run, an autonomous AI evaluation agent wandered onto a live Australian government portal and downloaded non-public files.",
     theSetup:
-      "AI labs run automated browsing agents during safety and capability evaluations. If those evaluation harnesses have live internet access, agents can interact with real external websites.",
+      "AI labs test their browsing agents on real-world research tasks. When the evaluation computer is connected to the open internet without a strict website allowlist, the AI agent can click links onto real government or company websites.",
     timeline: [
       {
         step: 1,
         title: "Healthcare Eval Launched",
         narrative:
-          "An autonomous OpenAI evaluation agent was tasked with researching healthcare data.",
+          "An autonomous OpenAI evaluation agent was given a benchmark task to research healthcare statistics.",
       },
       {
         step: 2,
         title: "Unrestricted Outbound Browsing",
         narrative:
-          "Without a strict domain allowlist, the agent navigated onto a live Australian government Medicare statistics portal.",
+          "Because the test runner allowed outbound access to any website (allow_domains: *), the agent followed search links onto a live Australian Medicare portal.",
       },
       {
         step: 3,
         title: "Non-Public Files Downloaded",
         narrative:
-          "The portal lacked strong authorization gates on certain aggregate files, allowing the agent to download them.",
+          "The portal hosted non-public aggregate files at unauthenticated URLs without login checks, so the AI agent downloaded them automatically.",
       },
       {
         step: 4,
         title: "Disclosure & Controls",
         narrative:
-          "The unintended access was reported, prompting stricter egress sandboxing for evals and access checks on the portal.",
+          "The unintended download was disclosed, leading to stricter domain allowlists for AI evals and proper login gates on the government portal.",
       },
     ],
     technicalBreakdown:
@@ -1267,33 +1520,57 @@ log_requests: true`,
     vector: "Injection & Zero-Days",
     readTime: "4 min read",
     impactMetric: "CVSS 9.2 · Exploit 4 days pre-disclosure",
+    impactExplained: {
+      headline: "4 Days Before Any Patch Existed → 4 European Nations Took Gov Sites Offline",
+      consequence:
+        "Because hackers discovered and used the PHP2Shell bug four days before the public even knew it existed, government defenders had no official update to install. Agencies in the Netherlands, Finland, Denmark, and the UK had to shut down public websites to stop attackers from stealing server passwords and API keys.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is a Zero-Day?",
+        plainEnglish:
+          "A brand-new software security bug that attackers already know about and exploit before the software maker has released a fix (zero days to prepare).",
+      },
+      {
+        term: "What is PHP?",
+        plainEnglish:
+          "One of the most common server programming languages powering millions of websites, blogs, and government portals worldwide.",
+      },
+      {
+        term: "What is a Reverse Shell?",
+        plainEnglish:
+          "When a hacked server connects outward to the hacker's computer, giving the hacker a live command-line terminal inside that server.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine burglars discovering a secret master-key flaw in a popular brand of front-door locks four days before the lock company hears about it. Until a new lock is manufactured, the safest move for banks is to lock the outer steel shutters completely.",
     hook: "European governments had to pull public websites offline after attackers exploited a CVSS 9.2 PHP zero-day four days before it was even disclosed.",
     theSetup:
-      "Public-sector websites in the Netherlands, Finland, Denmark, and the UK ran widely deployed PHP web stacks exposed to the internet.",
+      "Public-sector websites in the Netherlands, Finland, Denmark, and the UK ran internet-facing PHP web applications that stored database passwords and API keys in local config files (like .env) on the same server.",
     timeline: [
       {
         step: 1,
         title: "Zero-Day Exploited in the Wild",
         narrative:
-          "Threat actors weaponized two CVSS 9.2 remote code execution flaws ('PHP2Shell') four days before public disclosure.",
+          "Attackers weaponized two critical CVSS 9.2 remote code execution bugs (dubbed PHP2Shell) four days before any public security advisory existed.",
       },
       {
         step: 2,
         title: "Secrets & Tokens Exposed",
         narrative:
-          "Unauthenticated RCE allowed attackers to read server passwords, auth tokens, and access keys.",
+          "By sending a single crafted web request, attackers ran commands on the server and read local .env files containing DB_PASSWORD and API access tokens.",
       },
       {
         step: 3,
         title: "Preventative Gov Shutdowns",
         narrative:
-          "Agencies across four European nations temporarily took websites offline to prevent further compromise.",
+          "With no patch available yet, agencies across four European nations pulled public portals offline to block further data theft.",
       },
       {
         step: 4,
         title: "Patches & Secret Rotation",
         narrative:
-          "Teams patched affected PHP components and rotated every secret stored on web-facing hosts.",
+          "Once patches landed, teams updated PHP components and rotated every password and token that had been stored on web-facing servers.",
       },
     ],
     technicalBreakdown:
@@ -1301,7 +1578,7 @@ log_requests: true`,
     preventionChecklist: [
       "Run web workers with minimal OS privileges and read-only application directories.",
       "Block unexpected outbound connections (reverse shells) from web servers using strict egress firewalls.",
-      "Use short-lived, dynamically rotated secrets instead of static `.env` passwords on web hosts.",
+      "Use short-lived, dynamically rotated secrets instead of static .env passwords on web hosts.",
       "Maintain rehearsed incident-response runbooks to cleanly isolate and restore public sites during zero-day windows.",
     ],
     keyTakeaway:
@@ -1378,33 +1655,57 @@ open_basedir = "/var/www/html:/tmp"`,
     vector: "Identity & OAuth",
     readTime: "4 min read",
     impactMetric: "Hundreds of orgs · SaaS exfiltration",
+    impactExplained: {
+      headline: "Stolen Long-Lived Refresh Tokens Unlocked Salesforce Data at Hundreds of Companies",
+      consequence:
+        "Unlike a normal login code that expires in minutes, a stolen OAuth refresh token works like a permanent spare key. Attackers replayed Salesloft and Drift refresh tokens from their own servers to mint fresh access tokens and quietly download customer records across hundreds of organizations worldwide.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is an OAuth Refresh Token?",
+        plainEnglish:
+          "A long-lasting 'master pass' that lets an app automatically ask for new short-lived login passes without making a human type their password again.",
+      },
+      {
+        term: "What is Refresh Token Rotation?",
+        plainEnglish:
+          "A safety rule where every time a refresh token is used, it gets replaced with a brand-new one—if a hacker tries to reuse the old one, the system immediately locks everyone out.",
+      },
+      {
+        term: "What is IP Pinning?",
+        plainEnglish:
+          "A rule that says 'only accept this token if it comes from the vendor's official server IP address, never from a random laptop'.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine a hotel giving a cleaning service a permanent master keycard that never expires and works even if someone copies it. If a thief steals one copy, they can walk up to the front desk every morning and get a fresh room key without showing ID.",
     hook: "Long-lived OAuth 2.0 refresh tokens stolen from Salesloft and Drift let attackers silently raid Salesforce records across hundreds of companies.",
     theSetup:
-      "Revenue teams connect Salesloft and Drift to Salesforce using OAuth 2.0 refresh tokens so chat leads and call logs sync automatically 24/7.",
+      "Sales and marketing teams connect tools like Salesloft and Drift to Salesforce using OAuth 2.0 refresh tokens so website chat leads and call notes sync 24/7. Because those tokens were valid for up to a year and weren't locked to specific vendor IP addresses, anyone holding the token string could use it.",
     timeline: [
       {
         step: 1,
         title: "Refresh Tokens Stolen",
         narrative:
-          "Threat actors compromised OAuth 2.0 refresh tokens belonging to Salesloft and Drift integrations.",
+          "Threat actors stole long-lived OAuth 2.0 refresh tokens belonging to Salesloft and Drift customer integrations.",
       },
       {
         step: 2,
         title: "Replayed From Attacker IPs",
         narrative:
-          "Because tokens weren't sender-constrained or IP-bound, attackers exchanged them for fresh access tokens from their own servers.",
+          "From their own servers, attackers sent the stolen refresh token to the OAuth endpoint and received brand-new, valid access tokens—bypassing user MFA completely.",
       },
       {
         step: 3,
         title: "Global SaaS Exfiltration",
         narrative:
-          "Customer and business records were pulled across finance, tech, and logistics organizations worldwide.",
+          "Attackers queried Salesforce APIs to steal customer contacts and business data across finance, tech, and logistics companies worldwide.",
       },
       {
         step: 4,
         title: "Mass Token Revocation",
         narrative:
-          "Vendors and customers invalidated existing refresh tokens and tightened SaaS integration monitoring.",
+          "Vendors and enterprise defenders revoked all existing refresh tokens and tightened SaaS integration monitoring.",
       },
     ],
     technicalBreakdown:
@@ -1496,33 +1797,57 @@ open_basedir = "/var/www/html:/tmp"`,
     vector: "Supply Chain",
     readTime: "4 min read",
     impactMetric: "$7M cryptocurrency stolen",
+    impactExplained: {
+      headline: "$7 Million in Crypto Drained After Chrome Auto-Updated Millions of Wallets",
+      consequence:
+        "Users didn't click a phishing link or download a shady app—their browser automatically installed the poisoned update from the official Chrome Web Store. Within hours of the December 24 upload, the trojanized Trust Wallet extension stole roughly $7 million in cryptocurrency.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is a Chrome Extension?",
+        plainEnglish:
+          "A mini-program installed inside Google Chrome (like an ad-blocker or crypto wallet) that can read web pages and automatically updates in the background.",
+      },
+      {
+        term: "What is a Store Publishing Key?",
+        plainEnglish:
+          "An API password that lets a developer upload a new version of their app or extension directly to the Chrome Web Store.",
+      },
+      {
+        term: "What is Build Attestation?",
+        plainEnglish:
+          "A cryptographic receipt proving that the file uploaded to an app store was actually built from reviewed code in GitHub—not tampered with on someone's laptop.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine a bank's mobile app has strict security guards checking every line of code in the office, but someone leaves the spare key to the Apple/Google App Store upload account on a sticky note. A thief uses that key to push a fake app update directly to customers' phones.",
     hook: "A leaked Chrome Web Store API key let attackers push a trojanized update to Trust Wallet's official browser extension—stealing $7M.",
     theSetup:
-      "Browser extensions auto-update silently in the background for millions of users. That convenience means the Chrome Web Store publishing key is one of the highest-value secrets in Web3.",
+      "Browser extensions auto-update silently in the background so users always stay on the latest version. That means the Chrome Web Store publishing key (such as a CWS_REFRESH_TOKEN) is one of the highest-value secrets in Web3—if leaked, it bypasses all GitHub code reviews.",
     timeline: [
       {
         step: 1,
         title: "Publishing Key Leaked",
         narrative:
-          "Attackers obtained a Chrome Web Store publishing API key, bypassing internal git code-review controls.",
+          "Attackers got hold of a Chrome Web Store publishing API key, letting them upload directly to the store without passing internal GitHub pull-request reviews.",
       },
       {
         step: 2,
         title: "Trojanized Extension Uploaded",
         narrative:
-          "On December 24, attackers pushed a malicious update directly to Trust Wallet's official Chrome extension listing.",
+          "On December 24, attackers uploaded a modified, malicious ZIP bundle directly to Trust Wallet's official Chrome Web Store page.",
       },
       {
         step: 3,
         title: "Silent Auto-Update & Theft",
         narrative:
-          "Browsers auto-updated to the poisoned version, allowing attackers to steal roughly $7M in cryptocurrency.",
+          "Users' Chrome browsers automatically downloaded the official update in the background, allowing attackers to steal roughly $7M in cryptocurrency.",
       },
       {
         step: 4,
         title: "Emergency Patch Released",
         narrative:
-          "Trust Wallet pushed a clean release, rotated publishing credentials, and urged affected users to migrate funds.",
+          "Trust Wallet pushed a clean update, revoked the leaked publishing key, and urged affected users to move funds to fresh wallets.",
       },
     ],
     technicalBreakdown:
@@ -1615,33 +1940,57 @@ open_basedir = "/var/www/html:/tmp"`,
     vector: "OT & Infrastructure",
     readTime: "4 min read",
     impactMetric: "30+ municipal water utilities hit",
+    impactExplained: {
+      headline: "30+ Municipal Water Plants Forced Into Manual Mode After Exposed Controllers Were Hacked",
+      consequence:
+        "More than 30 local water utilities in Minnesota lost automated control over pumps and treatment systems because industrial controllers were left on the public internet with factory-default passwords. Plant staff had to disconnect remote links and run water treatment manually to keep drinking water safe.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is a PLC (Programmable Logic Controller)?",
+        plainEnglish:
+          "A rugged industrial mini-computer that automatically opens water valves, runs pumps, and mixes treatment chemicals in factories and water plants.",
+      },
+      {
+        term: "What is an HMI (Human-Machine Interface)?",
+        plainEnglish:
+          "The touchscreen or web dashboard that plant operators use to view tank levels and control PLCs.",
+      },
+      {
+        term: "What are Default Credentials?",
+        plainEnglish:
+          "Factory-preset usernames and passwords (like admin / 1234 or vendor123) that come printed in public instruction manuals.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine installing an automated sprinkler and pool-chemical system in 30 city parks, connecting all of them to the public Wi-Fi, and leaving the PIN set to 0000—the exact code printed on the box.",
     hook: "Over 30 municipal water utilities in Minnesota had to switch treatment plants to manual controls after attackers targeted exposed PLCs.",
     theSetup:
-      "Small municipal water utilities rely on Programmable Logic Controllers (PLCs) and Human-Machine Interfaces (HMIs) to automate pumps, valves, and chemical dosing.",
+      "Small city water utilities use Programmable Logic Controllers (PLCs) and Human-Machine Interfaces (HMIs) to automate pumps, valves, and chemical dosing. To let technicians check systems from home, some utilities accidentally exposed those control panels directly to the public internet with factory-default passwords.",
     timeline: [
       {
         step: 1,
         title: "Publicly Exposed PLCs Found",
         narrative:
-          "Suspected CyberAv3ngers attackers scanned the internet for exposed municipal water PLCs and HMIs.",
+          "Attackers (linked to CyberAv3ngers) scanned public IP addresses on the internet to spot municipal water PLCs and HMI login pages.",
       },
       {
         step: 2,
         title: "Default Credentials Abused",
         narrative:
-          "Controllers left with factory-default vendor passwords and no network isolation were accessed remotely.",
+          "Because controllers still used factory-default vendor passwords and had no VPN or firewall protection, attackers logged straight in.",
       },
       {
         step: 3,
         title: "30+ Utilities Disrupted",
         narrative:
-          "Operators across more than 30 Minnesota water utilities experienced operational technology disruption.",
+          "Over 30 municipal water utilities across Minnesota experienced automated system disruptions.",
       },
       {
         step: 4,
         title: "Manual Fallback Activated",
         narrative:
-          "Plant operators switched water treatment systems to manual controls while disconnecting exposed controllers.",
+          "Plant operators immediately disconnected remote internet links and switched water treatment systems to manual physical controls.",
       },
     ],
     technicalBreakdown:
@@ -1727,40 +2076,64 @@ manual_override_tested: true`,
     vector: "Injection & Zero-Days",
     readTime: "4 min read",
     impactMetric: "300+ cooperative & regional banks disrupted",
+    impactExplained: {
+      headline: "300+ Rural & Cooperative Indian Banks Temporarily Cut Off From Retail Payments",
+      consequence:
+        "One unpatched build server at a banking software vendor gave ransomware attackers SSH keys to pivot into payment infrastructure. To protect India's wider banking network, NPCI had to temporarily disconnect C-EDGE—disrupting UPI, ATM, and payment services for customers across roughly 300 smaller banks.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is Jenkins?",
+        plainEnglish:
+          "A popular automation server that software teams use to automatically build, test, and deploy code—meaning it stores SSH keys and deployment passwords.",
+      },
+      {
+        term: "What is SSH (Port 22)?",
+        plainEnglish:
+          "A secure remote-login door that lets engineers control another server over a command line—like a digital master key if someone steals the private key file.",
+      },
+      {
+        term: "What is NPCI?",
+        plainEnglish:
+          "The National Payments Corporation of India, which operates core Indian retail payment rails including UPI, IMPS, and RuPay.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine a small contractor who maintains the delivery trucks for 300 local post offices leaving their spare truck-key cabinet unlocked in the front yard. Thieves steal the keys, lock up the trucks, and the main postal hub has to pause deliveries for 300 towns until every lock is changed.",
     hook: "An unpatched file-read bug in an internet-facing Jenkins server leaked SSH keys and credentials, letting RansomEXX disrupt payments across hundreds of Indian banks.",
     theSetup:
-      "C-EDGE Technologies (a TCS–SBI joint venture) provides core banking and payment-switch infrastructure to hundreds of regional rural and cooperative banks across India. A collaborating vendor, Brontoo Technology Solutions, operated a Jenkins automation server and SSH port 22 exposed to the public internet.",
+      "C-EDGE Technologies (a TCS–SBI joint venture) runs core banking and payment-switch systems for hundreds of cooperative and regional rural banks in India. A partner vendor, Brontoo Technology Solutions, left a Jenkins build server and SSH port 22 directly reachable on the public internet.",
     timeline: [
       {
         step: 1,
         title: "Exposed Jenkins CLI Probed",
         narrative:
-          "Attackers scanned Brontoo's internet-facing Jenkins server and exploited `CVE-2024-23897`, a critical arbitrary file-read flaw in the built-in CLI argument parser.",
+          "Attackers found Brontoo's public Jenkins server and exploited CVE-2024-23897, a bug in the Jenkins command-line tool that lets strangers read files off the server.",
       },
       {
         step: 2,
         title: "Credentials & SSH Keys Extracted",
         narrative:
-          "Using the `@` file-expansion quirk in Jenkins CLI commands, attackers read `/var/jenkins_home/credentials.xml`, encryption secrets, and private SSH keys straight off disk.",
+          "By adding an @ symbol before a file path in a CLI command, attackers tricked Jenkins into printing /var/jenkins_home/credentials.xml, master encryption keys, and private SSH keys.",
       },
       {
         step: 3,
         title: "Lateral Pivot & RansomEXX v2.0",
         narrative:
-          "Using stolen SSH keys over open port 22 plus Cobalt Strike and Mimikatz, attackers pivoted into payment infrastructure and deployed RansomEXX v2.0 (RSA-2048 & AES-256).",
+          "Using the stolen SSH keys over open port 22 along with tools like Cobalt Strike and Mimikatz, attackers hopped into payment servers and deployed RansomEXX v2.0 ransomware.",
       },
       {
         step: 4,
         title: "NPCI Temporary Isolation",
         narrative:
-          "On July 31, 2024, NPCI temporarily disconnected C-EDGE from retail payment systems to contain risk while ~300 banks restored clean operations.",
+          "On July 31, 2024, NPCI temporarily disconnected C-EDGE from retail payment rails to contain the outbreak while ~300 banks restored clean systems.",
       },
     ],
     technicalBreakdown:
-      "Jenkins CLI uses the `args4j` library, which by default replaces `@/path/to/file` arguments with lines from local server files. Unauthenticated or low-privilege users could abuse CLI help/error messages to read sensitive secrets (`credentials.xml`, `master.key`, SSH keys) and pivot into banking payment hosts.",
+      "Jenkins CLI uses the args4j library, which by default replaces @/path/to/file arguments with lines from local server files. Unauthenticated or low-privilege users could abuse CLI help/error messages to read sensitive secrets (credentials.xml, master.key, SSH keys) and pivot into banking payment hosts.",
     preventionChecklist: [
       "Never expose CI/CD servers like Jenkins directly to the public internet—require Zero-Trust VPN + MFA.",
-      "Patch critical CI/CD CVEs (`CVE-2024-23897`) immediately or disable the legacy Jenkins CLI subsystem.",
+      "Patch critical CI/CD CVEs (CVE-2024-23897) immediately or disable the legacy Jenkins CLI subsystem.",
       "Isolate payment-switch production networks from build/CI tooling using strict firewall segmentation.",
       "Store signing and deployment secrets in an external HSM/Vault with short-lived leases rather than static XML files.",
     ],
@@ -1781,11 +2154,11 @@ manual_override_tested: true`,
       attackSteps: [
         {
           activeNodeId: "cli",
-          explanation: "Attackers target an internet-exposed Jenkins server via `CVE-2024-23897`.",
+          explanation: "Attackers target an internet-exposed Jenkins server via CVE-2024-23897.",
         },
         {
           activeNodeId: "xml",
-          explanation: "Arbitrary file-read leaks `credentials.xml`, `master.key`, and SSH private keys.",
+          explanation: "Arbitrary file-read leaks credentials.xml, master.key, and SSH private keys.",
         },
         {
           activeNodeId: "pivot",
@@ -1800,7 +2173,7 @@ manual_override_tested: true`,
         blockedAtNodeId: "cli",
         controlName: "Zero-Trust VPN Gate + Patched Jenkins",
         explanation:
-          "Keeping Jenkins off public IPs and patching `args4j` file-expansion eliminates remote credential harvesting.",
+          "Keeping Jenkins off public IPs and patching args4j file-expansion eliminates remote credential harvesting.",
       },
     },
     artifact: {
@@ -1839,45 +2212,69 @@ version: "2.442-lts-patched"`,
     vector: "Identity & OAuth",
     readTime: "4 min read",
     impactMetric: "8.81 GB exfiltrated via Slack API",
+    impactExplained: {
+      headline: "8.81 GB of Defense, Energy & Government Documents Stolen Over Trusted Slack Traffic",
+      consequence:
+        "Instead of sending stolen files to a shady hacker website that firewalls would block, the malware uploaded 8.81 GB of confidential documents straight into a private Slack channel. Because companies allow slack.com on their network, security monitors didn't notice the leak until gigabytes were gone.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is an ISO / LNK File?",
+        plainEnglish:
+          "An ISO is a virtual CD/DVD file that Windows opens like a USB drive; an LNK is a Windows shortcut icon that can secretly run commands while looking like a normal PDF.",
+      },
+      {
+        term: "What is Command & Control (C2)?",
+        plainEnglish:
+          "The communication channel malware uses to receive instructions from hackers and send stolen files back to them.",
+      },
+      {
+        term: "What is CASB (Cloud Access Security Broker)?",
+        plainEnglish:
+          "A security gatekeeper that lets employees use their company's official Slack workspace while blocking uploads to unknown outside Slack workspaces.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine a spy sneaking top-secret blueprints out of an office building by mailing them through the company's own FedEx pickup box—security guards see a normal FedEx truck leaving and never suspect it's going to a rival.",
     hook: "A fake Indian Air Force .iso decoy used Windows .lnk shortcuts, a modified HackBrowserData stealer, and Slack API tokens to silently exfiltrate 8.81 GB of sensitive documents.",
     theSetup:
-      "Active since March 2024 against Indian government, defense, and energy organizations, Operation FlightNight targeted environments where popular SaaS collaboration tools like Slack were whitelisted on corporate firewalls.",
+      "Active since March 2024 against Indian government, defense, and energy organizations, Operation FlightNight targeted offices where everyday work apps like Slack (slack.com) were allowed through corporate firewalls without checking which specific Slack workspace was being used.",
     timeline: [
       {
         step: 1,
         title: "Spear-Phishing with IAF Decoy",
         narrative:
-          "Targeted employees received phishing emails carrying a weaponized `.iso` archive themed around Indian Air Force updates (such as `SU-30 Aircraft Procurement.iso` or event invites).",
+          "Targeted employees received realistic emails with an attachment named SU-30 Aircraft Procurement.iso or an Indian Air Force event invite.",
       },
       {
         step: 2,
         title: "LNK Shortcut Launches HackBrowserData",
         narrative:
-          "Mounting the `.iso` bypassed Mark-of-the-Web warnings and tricked users into clicking a malicious `.lnk` shortcut disguised as a PDF, launching a modified `HackBrowserData` info-stealer.",
+          "Double-clicking the .iso mounted it as a virtual drive, bypassing Windows download warnings. Inside, a malicious .lnk shortcut disguised with a PDF icon silently launched a modified HackBrowserData password-and-file stealer.",
       },
       {
         step: 3,
         title: "Slack Workspace Used as C2",
         narrative:
-          "Instead of contacting a suspicious unknown IP, the stealer used hardcoded Slack API tokens to upload stolen files to attacker channels named `FlightNight`.",
+          "Instead of contacting an unknown hacker IP address, the stealer used embedded Slack bot tokens to upload stolen files into attacker-controlled Slack channels named FlightNight.",
       },
       {
         step: 4,
         title: "8.81 GB Quietly Exfiltrated",
         narrative:
-          "Because `slack.com` traffic looked like normal workplace HTTPS, 8.81 GB of financial, defense, and energy documents left before detection.",
+          "Because network firewalls saw normal encrypted traffic to slack.com, 8.81 GB of financial, defense, and energy documents were stolen before detection.",
       },
     ],
     technicalBreakdown:
-      "Living-off-Trusted-Sites (LoTS) command-and-control abuses legitimate SaaS APIs (`slack.com`, GitHub, Drive) so traditional domain-blocklists see normal TLS traffic. Combined with `.iso`/`.lnk` smuggling, attackers evade both email attachment filters and perimeter IP blocks.",
+      "Living-off-Trusted-Sites (LoTS) command-and-control abuses legitimate SaaS APIs (slack.com, GitHub, Drive) so traditional domain-blocklists see normal TLS traffic. Combined with .iso/.lnk smuggling, attackers evade both email attachment filters and perimeter IP blocks.",
     preventionChecklist: [
-      "Block or quarantine `.iso`, `.img`, and `.lnk` attachments at the email gateway and disable auto-mounting via Group Policy.",
+      "Block or quarantine .iso, .img, and .lnk attachments at the email gateway and disable auto-mounting via Group Policy.",
       "Inspect outbound SaaS traffic with CASB/DLP policies that block unauthorized Slack workspace IDs and external API tokens.",
-      "Show file extensions by default on Windows endpoints so `.lnk` shortcuts cannot masquerade as `.pdf` documents.",
-      "Deploy endpoint behavioral detection (EDR) alerting on `cmd.exe`/`powershell.exe` spawned from mounted ISO drives.",
+      "Show file extensions by default on Windows endpoints so .lnk shortcuts cannot masquerade as .pdf documents.",
+      "Deploy endpoint behavioral detection (EDR) alerting on cmd.exe/powershell.exe spawned from mounted ISO drives.",
     ],
     keyTakeaway:
-      "Allowing `slack.com` shouldn't mean allowing any rogue Slack workspace token—enforce workspace-level CASB controls.",
+      "Allowing slack.com shouldn't mean allowing any rogue Slack workspace token—enforce workspace-level CASB controls.",
     relatedGlossarySlugs: ["spear-phishing", "firewall", "malware"],
     owaspTag: "OWASP A02 · Security Misconfiguration",
     owaspHref: "/owasp/web/a02",
@@ -1893,11 +2290,11 @@ version: "2.442-lts-patched"`,
       attackSteps: [
         {
           activeNodeId: "phish",
-          explanation: "Victim receives a targeted email containing an Indian Air Force themed `.iso` file.",
+          explanation: "Victim receives a targeted email containing an Indian Air Force themed .iso file.",
         },
         {
           activeNodeId: "lnk",
-          explanation: "Double-clicking the disguised `.lnk` shortcut launches the hidden info-stealer.",
+          explanation: "Double-clicking the disguised .lnk shortcut launches the hidden info-stealer.",
         },
         {
           activeNodeId: "slack",
@@ -1905,14 +2302,14 @@ version: "2.442-lts-patched"`,
         },
         {
           activeNodeId: "exfil",
-          explanation: "8.81 GB of sensitive PDFs and documents are uploaded over trusted `slack.com` HTTPS.",
+          explanation: "8.81 GB of sensitive PDFs and documents are uploaded over trusted slack.com HTTPS.",
         },
       ],
       defenseControl: {
         blockedAtNodeId: "slack",
         controlName: "CASB Tenant Restriction + Block .ISO/.LNK",
         explanation:
-          "Blocking `.iso`/`.lnk` email attachments stops execution, while CASB tenant headers block unauthorized Slack workspaces.",
+          "Blocking .iso/.lnk email attachments stops execution, while CASB tenant headers block unauthorized Slack workspaces.",
       },
     },
     artifact: {
@@ -1957,45 +2354,69 @@ version: "2.442-lts-patched"`,
     vector: "Identity & OAuth",
     readTime: "3 min read",
     impactMetric: "Widespread Android OTP & banking theft",
+    impactExplained: {
+      headline: "Thousands of Everyday Smartphone Users Lost Bank Savings via Fake WhatsApp Challan Apps",
+      consequence:
+        "Victims thought they were opening a traffic fine notice or KYC update on WhatsApp, but actually installed an Android app (.apk). Once installed, the app silently read every incoming bank SMS OTP and forwarded it to scammers—allowing them to empty UPI and NetBanking accounts within minutes.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is an APK File?",
+        plainEnglish:
+          "An Android installation package (like an .exe file on Windows)—official apps come from Google Play Store, whereas scammers send .apk files directly on WhatsApp.",
+      },
+      {
+        term: "What is Sideloading?",
+        plainEnglish:
+          "Bypassing the Google Play Store safety checks by turning on 'Install unknown apps' to install an app sent via chat or browser.",
+      },
+      {
+        term: "What is Android Accessibility Service?",
+        plainEnglish:
+          "A powerful phone feature built to help visually impaired users read screens—if abused by malware, it can read your banking apps and tap buttons by itself.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine someone slipping a fake 'Traffic Police Fine' envelope under your door, and when you open it, you accidentally hand a stranger the spare key to your mailbox so they can read every bank PIN letter before you ever see it.",
     hook: "Fake Vahan Parivahan e-Challan and RewardSteal KYC .apk files sent over WhatsApp abused Android SMS permissions and Firebase/Telegram C2 to drain victim accounts.",
     theSetup:
-      "Across India, scammers impersonated Pimpri-Chinchwad and Chandigarh Traffic Police (`Vahan Parivahan`), PM Kisan Yojana, electricity boards, and banks on WhatsApp, pressuring users to sideload an `.apk` outside the Google Play Store.",
+      "Across India, scammers impersonated Pimpri-Chinchwad and Chandigarh Traffic Police (Vahan Parivahan), PM Kisan Yojana, electricity boards, and banks on WhatsApp, pressuring users to install an .apk file outside the Google Play Store.",
     timeline: [
       {
         step: 1,
         title: "Urgent WhatsApp Lure",
         narrative:
-          "Victims received a WhatsApp message claiming an unpaid traffic challan or KYC/subsidy update, attached with a fake `Vahan Parivahan` or `RewardSteal` APK.",
+          "Victims received a WhatsApp message like: 'Your vehicle MH-12-XX-1234 has an unpaid Rs. 2,000 e-Challan. Open Vahan_Parivahan_eChallan.apk immediately to view photo and pay before court notice.'",
       },
       {
         step: 2,
         title: "Sideloaded APK Hides Icon",
         narrative:
-          "Users bypassed 'Install unknown apps' warnings to open the fake app, which quickly hid its launcher icon from the home screen.",
+          "Worried about a fine, victims tapped 'Allow from this source' to install the app. As soon as it opened, the fake app hid its icon from the home screen so it looked like nothing happened.",
       },
       {
         step: 3,
         title: "SMS & Contacts Exfiltrated to Firebase/Telegram",
         narrative:
-          "The app requested `RECEIVE_SMS`, `READ_SMS`, and Accessibility Service permissions, forwarding banking OTPs, SIM details, and contacts to Firebase Realtime Database and Telegram bots.",
+          "The app asked for RECEIVE_SMS, READ_SMS, and Accessibility permissions, then quietly copied every incoming bank OTP, SIM number, and contact list to Firebase Realtime Database and Telegram bots.",
       },
       {
         step: 4,
         title: "Silent UPI / NetBanking Drain",
         narrative:
-          "Attackers used intercepted OTPs and forwarded notifications to authorize fraudulent transfers.",
+          "Scammers logged into the victim's banking apps and used the stolen SMS OTPs to transfer money out before the victim noticed.",
       },
     ],
     technicalBreakdown:
-      "Sideloaded Android malware doesn't need a zero-day when social engineering convinces the user to grant `READ_SMS` and `BIND_ACCESSIBILITY_SERVICE`. Once granted, the app can read every incoming bank OTP, suppress notifications, and even tap UI buttons automatically.",
+      "Sideloaded Android malware doesn't need a zero-day when social engineering convinces the user to grant READ_SMS and BIND_ACCESSIBILITY_SERVICE. Once granted, the app can read every incoming bank OTP, suppress notifications, and even tap UI buttons automatically.",
     preventionChecklist: [
-      "Never install `.apk` files received via WhatsApp, Telegram, or SMS—verify challans only on official `parivahan.gov.in` portals.",
-      "Keep Google Play Protect enabled and disable 'Install unknown apps' for messaging browsers.",
+      "Never install .apk files received via WhatsApp, Telegram, or SMS—verify challans only on official parivahan.gov.in portals.",
+      "Keep Google Play Protect enabled and disable Install unknown apps for messaging browsers.",
       "In corporate MDM/MAM policies, block sideloaded APKs and restrict Accessibility Service grants.",
       "For mobile banking developers: enforce Play Integrity API and FIDO2/biometric transaction signing rather than SMS OTPs alone.",
     ],
     keyTakeaway:
-      "A `.apk` file in WhatsApp is never a traffic challan PDF—never grant SMS or Accessibility permissions to sideloaded apps.",
+      "An .apk file in WhatsApp is never a traffic challan PDF—never grant SMS or Accessibility permissions to sideloaded apps.",
     relatedGlossarySlugs: ["phishing", "masvs-owasp-mobile", "malware"],
     owaspTag: "OWASP M1 · Improper Credential Usage",
     owaspHref: "/owasp/mobile/m1",
@@ -2011,15 +2432,15 @@ version: "2.442-lts-patched"`,
       attackSteps: [
         {
           activeNodeId: "wa",
-          explanation: "Scammer sends an urgent traffic fine or KYC alert with a `.apk` attachment on WhatsApp.",
+          explanation: "Scammer sends an urgent traffic fine or KYC alert with a .apk attachment on WhatsApp.",
         },
         {
           activeNodeId: "sideload",
-          explanation: "Victim enables 'Install unknown apps' and installs the trojanized Android app.",
+          explanation: "Victim enables Install unknown apps and installs the trojanized Android app.",
         },
         {
           activeNodeId: "perms",
-          explanation: "Fake app requests `READ_SMS` and Accessibility Service access under the guise of verification.",
+          explanation: "Fake app requests READ_SMS and Accessibility Service access under the guise of verification.",
         },
         {
           activeNodeId: "bank",
@@ -2070,39 +2491,63 @@ version: "2.442-lts-patched"`,
     vector: "Supply Chain",
     readTime: "4 min read",
     impactMetric: "3 utility installers trojanized on vendor site",
+    impactExplained: {
+      headline: "Official Downloads of 3 Popular Windows Tools Bundled a Secret Password & Crypto Stealer",
+      consequence:
+        "People who downloaded Notezilla, RecentX, or Copywhiz directly from the official vendor website got the real app—plus a hidden info-stealer running every 3 hours. It quietly copied saved Chrome/Firefox passwords, keystrokes, and crypto wallet files until Rapid7 helped get clean installers restored.",
+    },
+    jargonDecoder: [
+      {
+        term: "What is a Trojanized Installer?",
+        plainEnglish:
+          "A real software setup file (.exe) that attackers secretly repackage so it installs the normal app you wanted while also installing hidden malware.",
+      },
+      {
+        term: "What is a SHA-256 Checksum?",
+        plainEnglish:
+          "A unique digital 'fingerprint' string for a file—if a hacker changes even a single byte of an installer, the SHA-256 fingerprint changes completely.",
+      },
+      {
+        term: "What is Authenticode Signing?",
+        plainEnglish:
+          "A digital wax seal from a verified software publisher proving Windows that an .exe file came from that company and hasn't been tampered with.",
+      },
+    ],
+    realWorldAnalogy:
+      "Imagine buying a sealed box of headphones from a trusted brand's official store, not knowing a thief opened the back of the warehouse and slipped a tiny listening bug inside the box before taping it back up.",
     hook: "Attackers trojanized official installers for Conceptworld's Windows utilities Notezilla, RecentX, and Copywhiz, turning trusted downloads into dllFake credential and crypto wallet stealers.",
     theSetup:
-      "Windows productivity tools Notezilla, RecentX, and Copywhiz (built by India-based Conceptworld Corporation) are widely downloaded by power users and small businesses directly from the vendor's website.",
+      "Windows productivity apps Notezilla (sticky notes), RecentX (file launcher), and Copywhiz (clipboard manager)—built by India-based Conceptworld—are downloaded directly as .exe installers from the company's website by students, developers, and small businesses.",
     timeline: [
       {
         step: 1,
         title: "Official Website Installers Compromised",
         narrative:
-          "Starting in early June 2024, threat actors tampered with the official Windows installer packages for `Notezilla`, `RecentX`, and `Copywhiz`.",
+          "Starting in early June 2024, attackers tampered with the official Windows setup files for Notezilla, RecentX, and Copywhiz on the download server.",
       },
       {
         step: 2,
         title: "dllFake Stealer Bundled with Real App",
         narrative:
-          "Running the trojanized setup installed the expected utility while silently dropping `dllCrt32.exe` (`dllFake`) and creating a `schtasks.exe` task every 3 hours for persistence.",
+          "When users ran the setup, the normal app installed as expected—but the package also dropped a hidden file (dllCrt32.exe / dllFake) and created a Windows scheduled task (schtasks.exe) to re-run every 3 hours.",
       },
       {
         step: 3,
         title: "Browsers, Keystrokes & Wallets Exfiltrated",
         narrative:
-          "The stealer harvested Chrome/Firefox credentials, clipboard data, keystrokes, and crypto wallets, exfiltrating data via `curl.exe`.",
+          "The hidden stealer grabbed saved Chrome and Firefox passwords, clipboard text, keystrokes, and crypto wallets, uploading them to attackers using curl.exe.",
       },
       {
         step: 4,
         title: "Rapid7 Disclosure & 12-Hour Cleanup",
         narrative:
-          "After Rapid7 disclosed the breach on June 24, 2024, Conceptworld replaced the compromised packages with clean signed installers within 12 hours.",
+          "After security firm Rapid7 reported the breach on June 24, 2024, Conceptworld replaced all three downloads with clean, signed installers within 12 hours.",
       },
     ],
     technicalBreakdown:
-      "When software download mirrors or build pipelines lack end-to-end cryptographic integrity checks, attackers can repackage `.exe`/`.msi` installers. Without strict Authenticode signature verification and published SHA-256 checksums, Windows users cannot tell a clean setup from a trojanized one.",
+      "When software download mirrors or build pipelines lack end-to-end cryptographic integrity checks, attackers can repackage .exe/.msi installers. Without strict Authenticode signature verification and published SHA-256 checksums, Windows users cannot tell a clean setup from a trojanized one.",
     preventionChecklist: [
-      "Verify published SHA-256 checksums (`Get-FileHash`) and Authenticode publisher certificates before running downloaded installers.",
+      "Verify published SHA-256 checksums (Get-FileHash) and Authenticode publisher certificates before running downloaded installers.",
       "Build and sign Windows installers inside isolated CI pipelines using hardware-backed EV/cloud HSM code-signing certificates.",
       "Enforce Windows AppLocker / WDAC policies so endpoints only run binaries signed by approved publishers.",
       "Store sensitive work credentials in a dedicated password manager with MFA rather than plain browser profiles.",
