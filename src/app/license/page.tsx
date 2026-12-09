@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Scale, ShieldAlert } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "License & Educational Disclaimer | Cyberwallah.in",
+  title: "License & Educational Disclaimer",
   description:
     "Educational use disclaimer and Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) licensing information for Cyberwallah.in.",
   alternates: {

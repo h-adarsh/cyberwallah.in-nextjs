@@ -7,7 +7,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 const DIRECT_EMAIL = "adarsh042021@outlook.com";
 
 export const metadata: Metadata = {
-  title: { absolute: "Contact | Cyberwallah.in" },
+  title: "Contact",
   description:
     "Get in touch with Cyberwallah.in for collaborations, sponsorships, technical corrections, or general inquiries.",
   alternates: {

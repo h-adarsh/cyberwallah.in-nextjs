@@ -34,10 +34,10 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = getCaseBySlug(slug);
   if (!item) {
-    return { title: "Case Study Not Found | Cyberwallah.in" };
+    return { title: "Case Study Not Found" };
   }
   return {
-    title: `${item.title} | Cyberwallah Breach Lab`,
+    title: item.title,
     description: item.hook,
     alternates: {
       canonical: `https://cyberwallah.in/cases/${item.slug}`,

@@ -23,8 +23,8 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   title: {
-    default: "Cyberwallah — Your One-Stop Cybersecurity Learning Hub",
-    template: "%s | Cyberwallah (cyberwallah.in)",
+    default: "Cyberwallah — Cybersecurity Learning Hub",
+    template: "%s | Cyberwallah",
   },
   description:
     "Your one-stop cybersecurity learning hub: A–Z glossary, OWASP Top 10 guides, plain-English explanations, real-world use cases, interactive diagrams, and flashcards.",

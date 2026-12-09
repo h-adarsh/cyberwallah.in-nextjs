@@ -5,7 +5,7 @@ import { BreachLabExplorer } from "@/components/BreachLabExplorer";
 import { CASE_VECTORS, CYBER_CASES } from "@/data/cases";
 
 export const metadata: Metadata = {
-  title: "Real-World Breach Lab | Cyberwallah.in",
+  title: "Real-World Breach Lab",
   description:
     "Editorial post-mortems of 2025–2026 cyber incidents with interactive kill-chain diagrams, spot-the-flaw code labs, OWASP mappings, and compliance standards.",
   alternates: {

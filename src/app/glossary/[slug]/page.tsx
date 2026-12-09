@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   return {
-    title: "Moved to Dictionary — Cyberwallah",
+    title: "Moved to Dictionary",
     robots: { index: false, follow: true },
     alternates: {
       canonical: `https://cyberwallah.in/dictionary/${slug}`,
