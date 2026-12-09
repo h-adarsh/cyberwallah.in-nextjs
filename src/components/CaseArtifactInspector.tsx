@@ -77,6 +77,11 @@ export function CaseArtifactInspector({
 
       {!showFix ? (
         <div className="mt-4">
+          <div className="mb-3 rounded-xl border border-[#22d3ee]/20 bg-[#22d3ee]/[0.06] px-4 py-3 text-sm leading-relaxed text-[#e4e4e7]">
+            <span className="font-semibold text-[#67e8f9]">Your Mission: </span>
+            {artifact.challengePrompt}
+          </div>
+
           <div className="overflow-hidden rounded-xl border border-[#1b1c1e] bg-[#090a0c]">
             <div className="flex items-center justify-between border-b border-[#1b1c1e] px-4 py-2 text-xs text-[#9c9c9d]">
               <span className="font-mono text-[#c7c7c9]">{artifact.fileName}</span>
@@ -84,7 +89,10 @@ export function CaseArtifactInspector({
             </div>
 
             <div className="overflow-x-auto">
-              <div className="min-w-full w-max divide-y divide-white/[0.04] font-mono text-xs sm:text-[13px]">
+              <div
+                style={{ fontVariantLigatures: "none" }}
+                className="min-w-full w-max divide-y divide-white/[0.04] font-mono text-xs sm:text-[13px]"
+              >
                 {artifact.lines.map((line, idx) => {
                   const isSelected = selectedLine === idx;
                   const wasChecked = Boolean(spottedLines[idx]);
@@ -138,11 +146,19 @@ export function CaseArtifactInspector({
                 }`}
               >
                 Line {selectedLine! + 1} ·{" "}
-                {activeLine.isVulnerable ? "Security Flaw Spotted" : "Not the Root Flaw"}
+                {activeLine.isVulnerable
+                  ? "Security Flaw Spotted"
+                  : "Safe Line — Not the Root Flaw"}
               </p>
               <p className="mt-1">
                 <InlineCodeText text={activeLine.explanation} />
               </p>
+              {!activeLine.isVulnerable && foundFlaws < totalFlaws && (
+                <p className="mt-1.5 text-xs text-[#9c9c9d]">
+                  Keep looking — {totalFlaws - foundFlaws} vulnerable{" "}
+                  {totalFlaws - foundFlaws === 1 ? "line" : "lines"} remaining above.
+                </p>
+              )}
             </div>
           )}
         </div>
@@ -155,7 +171,10 @@ export function CaseArtifactInspector({
             </span>
             <span className="text-[#9c9c9d]">Production defense pattern</span>
           </div>
-          <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#e4e4e7] sm:text-[13px]">
+          <pre
+            style={{ fontVariantLigatures: "none" }}
+            className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#e4e4e7] sm:text-[13px]"
+          >
             <code>{artifact.fixedCode}</code>
           </pre>
         </div>

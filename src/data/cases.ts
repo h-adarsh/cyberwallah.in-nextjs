@@ -44,6 +44,7 @@ export interface CaseArtifactLine {
 export interface CaseArtifact {
   title: string;
   fileName: string;
+  challengePrompt: string;
   lines: CaseArtifactLine[];
   fixedCode: string;
 }
@@ -205,27 +206,32 @@ export const CYBER_CASES: CyberCase[] = [
     artifact: {
       title: "Spot the Flaw in the CI Dependency Config",
       fileName: "Dockerfile",
+      challengePrompt:
+        "This Dockerfile automatically installs Python libraries when building the app on a cloud server. Click the line that allows an unverified, brand-new version of LiteLLM to install automatically.",
       lines: [
         {
           code: "FROM python:3.12-slim",
           isVulnerable: false,
-          explanation: "Base image declaration (though pinning a `@sha256:...` digest is even stronger).",
+          explanation:
+            "Safe: this picks the starting Python Linux image. (Tip: pinning an exact @sha256:... image fingerprint makes it even safer.)",
         },
         {
           code: "WORKDIR /app",
           isVulnerable: false,
-          explanation: "Standard working directory setup.",
+          explanation:
+            "Safe: this simply sets /app as the working folder inside the container.",
         },
         {
           code: "RUN pip install --no-cache-dir litellm>=1.100.0",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Unpinned `>=1.100.0` without `--require-hashes` automatically pulls brand-new compromised releases like `1.107.0`.",
+            "Vulnerable! Writing >=1.100.0 tells pip to always grab the newest version without checking a file fingerprint (--require-hashes)—so it automatically pulls compromised releases like 1.107.0.",
         },
         {
           code: "CMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\"]",
           isVulnerable: false,
-          explanation: "Application entrypoint command.",
+          explanation:
+            "Safe: this is the startup command that launches the web server after everything is installed.",
         },
       ],
       fixedCode: `FROM python:3.12-slim@sha256:9f2b...
@@ -346,32 +352,34 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0"]`,
     artifact: {
       title: "Spot the Flaw in the Script Include",
       fileName: "app/layout.html",
+      challengePrompt:
+        "This HTML page header loads a third-party speed-monitoring script inside a logged-in trading app. Click the line that lets an outside CDN run unverified code inside user sessions.",
       lines: [
         {
           code: "<head>",
           isVulnerable: false,
-          explanation: "HTML document head.",
+          explanation: "Safe: standard HTML opening tag for page metadata and scripts.",
         },
         {
           code: "  <title>Trading App</title>",
           isVulnerable: false,
-          explanation: "Document title.",
+          explanation: "Safe: this only sets the text shown in the browser tab.",
         },
         {
           code: "  <script src=\"https://cdn.example-monitor.com/agent.js\" async></script>",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Loading an external script without `integrity=\"sha384-...\"` and `crossorigin=\"anonymous\"` lets any CDN breach run arbitrary JS in user sessions.",
+            "Vulnerable! Loading an external script without an integrity=sha384-... fingerprint check lets anyone who hacks that CDN run arbitrary JavaScript inside your logged-in users' browsers.",
         },
         {
           code: "</head>",
           isVulnerable: false,
-          explanation: "Closing head tag.",
+          explanation: "Safe: standard HTML closing tag.",
         },
       ],
       fixedCode: `<head>
   <title>Trading App</title>
-  <!-- Load only on non-authenticated pages, or pin exact SRI hash -->
+  <!-- Only load on public pages, and pin an exact integrity fingerprint -->
   <script
     src="https://cdn.example-monitor.com/agent.v2.1.0.js"
     integrity="sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC"
@@ -492,33 +500,35 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0"]`,
     artifact: {
       title: "Spot the Flaw in the AI Agent Config",
       fileName: "agent-policy.json",
+      challengePrompt:
+        "This config controls what an enterprise AI support chatbot is allowed to access. Click the 2 lines that give the bot way too much power without human oversight.",
       lines: [
         {
           code: "{",
           isVulnerable: false,
-          explanation: "JSON policy opening.",
+          explanation: "Safe: opening brace for the JSON configuration file.",
         },
         {
           code: "  \"agentName\": \"support-assistant\",",
           isVulnerable: false,
-          explanation: "Agent identifier.",
+          explanation: "Safe: this just names the AI bot so logs can identify it.",
         },
         {
           code: "  \"dbCredential\": \"SERVICE_ADMIN_ALL_TABLES\",",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Using a single admin credential grants the agent read/write access to HR, finance, and PII tables unrelated to customer support.",
+            "Vulnerable! Giving a support chatbot an admin key for all database tables lets it read HR salaries, finance records, and private customer data.",
         },
         {
           code: "  \"requireHumanApproval\": false",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Sensitive bulk reads or mutations execute silently with zero human confirmation.",
+            "Vulnerable! With human approval turned off, the AI agent can run bulk data exports or changes silently with zero confirmation.",
         },
         {
           code: "}",
           isVulnerable: false,
-          explanation: "JSON policy closing.",
+          explanation: "Safe: closing brace for the JSON configuration file.",
         },
       ],
       fixedCode: `{
@@ -641,27 +651,30 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0"]`,
     artifact: {
       title: "Spot the Flaw in the Customer Export Endpoint",
       fileName: "routes/loans.ts",
+      challengePrompt:
+        "This backend API route lets staff export customer loan data. Click the line that allows any logged-in user to dump the entire database table at once.",
       lines: [
         {
           code: "app.get('/api/customers/export', requireLogin, async (req, res) => {",
           isVulnerable: false,
-          explanation: "Requires basic login, but login alone does not verify role or record ownership.",
+          explanation:
+            "Safe on its own, though incomplete: requireLogin checks that you have an account, but does not check your job role or branch.",
         },
         {
           code: "  const records = await db.query('SELECT * FROM customer_loans');",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Fetches every customer and loan row without branch/role scoping, pagination, or field masking.",
+            "Vulnerable! SELECT * FROM customer_loans grabs every single customer's full personal and loan details with no row limit, branch filter, or field masking.",
         },
         {
           code: "  return res.json(records);",
           isVulnerable: false,
-          explanation: "Returns records directly in response.",
+          explanation: "Safe: this simply sends the queried list back as JSON.",
         },
         {
           code: "});",
           isVulnerable: false,
-          explanation: "Route handler end.",
+          explanation: "Safe: closing bracket for the route handler.",
         },
       ],
       fixedCode: `app.get('/api/customers/export', requireRole('LOAN_AUDITOR'), requireMfa, async (req, res) => {
@@ -786,29 +799,32 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0"]`,
     artifact: {
       title: "Spot the Flaw in the CA Key Policy",
       fileName: "ca-init.sh",
+      challengePrompt:
+        "This shell script generates a master cryptographic key for an Intermediate Certificate Authority. Click the line that creates a weak key in plain software instead of strong hardware.",
       lines: [
         {
           code: "# Initialize Intermediate CA keypair",
           isVulnerable: false,
-          explanation: "Shell script comment.",
+          explanation: "Safe: this is just a human-readable comment explaining the script.",
         },
         {
           code: "openssl genrsa -out intermediate.key 1024",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Generating an intermediate CA key in software (`openssl` on disk) with weak 1024-bit RSA violates modern PKI/CA-Browser Forum baselines.",
+            "Vulnerable! Generating a CA key as a plain file on disk with weak 1024-bit RSA is crackable and violates modern browser security rules.",
         },
         {
           code: "openssl req -new -key intermediate.key -out intermediate.csr",
           isVulnerable: false,
-          explanation: "Standard CSR generation step.",
+          explanation:
+            "Safe: this creates a Certificate Signing Request (CSR) from an existing key.",
         },
       ],
-      fixedCode: `# Generate ECDSA P-384 or RSA-4096 inside a FIPS 140-3 HSM
+      fixedCode: `# Generate strong ECDSA P-384 keys inside a tamper-proof Hardware Security Module (HSM)
 pkcs11-tool --module /usr/lib/hsm/pkcs11.so \\
   --login --keypairgen --key-type EC:secp384r1 \\
   --label "prod-intermediate-ca-2026"
-# Validate key & profile with zlint/pkilint before signing`,
+# Automatically check key strength with zlint/pkilint before signing`,
     },
   },
   {
@@ -922,22 +938,26 @@ pkcs11-tool --module /usr/lib/hsm/pkcs11.so \\
     artifact: {
       title: "Spot the Flaw in the Backend Query",
       fileName: "InvoiceLookup.java",
+      challengePrompt:
+        "This Java backend looks up a customer invoice from a URL parameter. Click the line that lets an attacker inject their own SQL database commands.",
       lines: [
         {
           code: "String invoiceId = request.getParameter(\"id\");",
           isVulnerable: false,
-          explanation: "Reads untrusted user input from HTTP request.",
+          explanation:
+            "Safe: reading input from the URL is normal—the danger is how you use it next.",
         },
         {
           code: "String sql = \"SELECT * FROM invoices WHERE id = '\" + invoiceId + \"'\";",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Direct string concatenation lets an attacker inject SQL quotes and arbitrary commands.",
+            "Vulnerable! Gluing untrusted user input straight into a SQL string with + lets an attacker type quotes and inject arbitrary SQL commands.",
         },
         {
           code: "ResultSet rs = stmt.executeQuery(sql);",
           isVulnerable: false,
-          explanation: "Executes the concatenated SQL statement.",
+          explanation:
+            "Safe in itself: this just runs whatever SQL string was built on the line above.",
         },
       ],
       fixedCode: `String invoiceId = request.getParameter("id");
@@ -1059,33 +1079,35 @@ ResultSet rs = ps.executeQuery();`,
     artifact: {
       title: "Spot the Flaw in the OAuth App Manifest",
       fileName: "connected-app.json",
+      challengePrompt:
+        "This config connects a third-party SaaS tool to a company's Salesforce database. Click the 2 lines that give the app unlimited access from anywhere on the internet.",
       lines: [
         {
           code: "{",
           isVulnerable: false,
-          explanation: "JSON manifest start.",
+          explanation: "Safe: opening brace for the JSON manifest.",
         },
         {
           code: "  \"appName\": \"CustomerSuccessSync\",",
           isVulnerable: false,
-          explanation: "Connected app name.",
+          explanation: "Safe: this only sets the display name of the integration.",
         },
         {
           code: "  \"scopes\": [\"full\", \"refresh_token\"],",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Granting `full` access + long-lived `refresh_token` exposes every object in Salesforce if the vendor is breached.",
+            "Vulnerable! Granting full access plus a long-lived refresh_token exposes every single Salesforce record if the third-party vendor is hacked.",
         },
         {
           code: "  \"ipRelaxation\": \"ENFORCE_NONE\"",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Allowing tokens from any IP lets stolen tokens be replayed anywhere on the internet.",
+            "Vulnerable! Setting IP relaxation to ENFORCE_NONE means stolen tokens can be replayed from any hacker's laptop anywhere in the world.",
         },
         {
           code: "}",
           isVulnerable: false,
-          explanation: "JSON manifest end.",
+          explanation: "Safe: closing brace for the JSON manifest.",
         },
       ],
       fixedCode: `{
@@ -1208,25 +1230,28 @@ ResultSet rs = ps.executeQuery();`,
     artifact: {
       title: "Spot the Flaw in the Store Firewall Rule",
       fileName: "store-firewall.rules",
+      challengePrompt:
+        "This firewall rule controls who can connect to a supermarket's industrial freezer controller. Click the line that opens the freezer controls to the entire public internet.",
       lines: [
         {
           code: "# Remote vendor access to refrigeration controller",
           isVulnerable: false,
-          explanation: "Rule comment.",
+          explanation: "Safe: this is a comment describing what the firewall rule is for.",
         },
         {
           code: "ALLOW TCP ANY -> 10.20.40.15:502,80,443",
           isVulnerable: true,
           explanation:
-            "Vulnerable! `ANY` source exposes Modbus (502) and controller web UI directly to the entire public internet.",
+            "Vulnerable! Writing ANY as the source exposes the industrial Modbus port (502) and controller web panel directly to every hacker on the internet.",
         },
         {
           code: "DENY TCP ANY -> 10.20.40.0/24 ALL",
           isVulnerable: false,
-          explanation: "Default deny rule below (bypassed by the permissive rule above).",
+          explanation:
+            "Safe in intent: this blocks other traffic, but it comes too late because the ALLOW rule above already let attackers in.",
         },
       ],
-      fixedCode: `# Require MFA VPN + Jump Host before reaching OT VLAN
+      fixedCode: `# Require MFA VPN + Jump Host before reaching the freezer network
 ALLOW TCP 10.99.0.10/32 (MFA-Jump-Host) -> 10.20.40.15:443
 DENY  TCP ANY -> 10.20.40.0/24 ALL`,
     },
@@ -1342,28 +1367,30 @@ DENY  TCP ANY -> 10.20.40.0/24 ALL`,
     artifact: {
       title: "Spot the Flaw in the Worker Pod Spec",
       fileName: "worker-pod.yaml",
+      challengePrompt:
+        "This Kubernetes config runs an AI data-processing container. Click the 2 lines that let an escaped AI agent take over the host and steal cluster-wide admin keys.",
       lines: [
         {
           code: "containers:",
           isVulnerable: false,
-          explanation: "Kubernetes pod containers list.",
+          explanation: "Safe: standard Kubernetes header listing containers in this pod.",
         },
         {
           code: "  - name: ai-pipeline-worker",
           isVulnerable: false,
-          explanation: "Container name.",
+          explanation: "Safe: this just names the worker container.",
         },
         {
           code: "    securityContext: { privileged: true, runAsUser: 0 }",
           isVulnerable: true,
           explanation:
-            "Vulnerable! `privileged: true` and `runAsUser: 0` (root) make container escapes and host/secret theft trivial.",
+            "Vulnerable! Setting privileged: true and runAsUser: 0 (root) removes container isolation, making it easy for malicious code to break out onto the host server.",
         },
         {
           code: "    envFrom: [{ secretRef: { name: cluster-admin-keys } }]",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Mounting cluster-wide admin secrets into an AI worker lets any RCE steal full infra access.",
+            "Vulnerable! Passing cluster-admin-keys into an AI worker means any code that breaks out immediately inherits keys to the whole cluster.",
         },
       ],
       fixedCode: `containers:
@@ -1487,22 +1514,25 @@ DENY  TCP ANY -> 10.20.40.0/24 ALL`,
     artifact: {
       title: "Spot the Flaw in the Agent Browser Proxy",
       fileName: "egress-proxy.conf",
+      challengePrompt:
+        "This proxy config decides which websites an autonomous AI test browser is allowed to visit. Click the line that lets the AI wander onto any live website on the internet.",
       lines: [
         {
           code: "# Outbound network rules for evaluation browser",
           isVulnerable: false,
-          explanation: "Configuration comment.",
+          explanation: "Safe: human-readable comment explaining the proxy settings.",
         },
         {
           code: "allow_domains: [\"*\"]",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Wildcard `\"*\"` lets autonomous agents browse live government, banking, or internal corporate portals.",
+            "Vulnerable! The wildcard \"*\" allows the autonomous AI agent to browse live government portals, banks, or internal sites instead of staying inside test domains.",
         },
         {
           code: "log_requests: true",
           isVulnerable: false,
-          explanation: "Logging is helpful, but does not prevent out-of-scope access.",
+          explanation:
+            "Safe: logging every URL visited is a good habit, though it does not block the AI from visiting bad sites.",
         },
       ],
       fixedCode: `allow_domains:
@@ -1623,22 +1653,26 @@ log_requests: true`,
     artifact: {
       title: "Spot the Flaw in the PHP Runtime Hardening",
       fileName: "php.ini",
+      challengePrompt:
+        "This PHP server config controls which dangerous operating-system commands PHP code is allowed to run. Click the line that leaves shell-command functions wide open.",
       lines: [
         {
           code: "expose_php = Off",
           isVulnerable: false,
-          explanation: "Good: hides PHP version header.",
+          explanation:
+            "Safe: hiding the PHP version header makes it slightly harder for bots to fingerprint the server.",
         },
         {
           code: "disable_functions = \"\"",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Leaving dangerous OS functions (`exec`, `shell_exec`, `system`, `passthru`) enabled makes RCE payloads immediately able to spawn shells.",
+            "Vulnerable! Leaving disable_functions empty keeps dangerous OS functions (exec, shell_exec, system) enabled, letting RCE bugs spawn server shells immediately.",
         },
         {
           code: "allow_url_include = Off",
           isVulnerable: false,
-          explanation: "Good: disables remote file inclusion.",
+          explanation:
+            "Safe: turning off allow_url_include blocks PHP from loading remote code files over HTTP.",
         },
       ],
       fixedCode: `expose_php = Off
@@ -1758,28 +1792,30 @@ open_basedir = "/var/www/html:/tmp"`,
     artifact: {
       title: "Spot the Flaw in the OAuth Token Policy",
       fileName: "oauth-config.ts",
+      challengePrompt:
+        "This TypeScript policy controls how long-lived OAuth refresh tokens behave. Click the 2 lines that let stolen refresh tokens keep working for up to a year.",
       lines: [
         {
           code: "export const oauthIntegrationPolicy = {",
           isVulnerable: false,
-          explanation: "Policy object declaration.",
+          explanation: "Safe: standard TypeScript object declaration.",
         },
         {
           code: "  refreshTokenReuseAllowed: true,",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Allowing static refresh token reuse means stolen tokens never invalidate when the real app refreshes.",
+            "Vulnerable! Allowing a refresh token to be reused multiple times means stolen copies never get revoked when the real app refreshes.",
         },
         {
           code: "  refreshTokenTtlDays: 365,",
           isVulnerable: true,
           explanation:
-            "Vulnerable! A 1-year TTL gives attackers a massive persistence window.",
+            "Vulnerable! A 365-day lifespan gives attackers an entire year to keep minting new access tokens from one leaked string.",
         },
         {
           code: "};",
           isVulnerable: false,
-          explanation: "Policy end.",
+          explanation: "Safe: closing brace for the policy object.",
         },
       ],
       fixedCode: `export const oauthIntegrationPolicy = {
@@ -1900,27 +1936,29 @@ open_basedir = "/var/www/html:/tmp"`,
     artifact: {
       title: "Spot the Flaw in the Extension Release Script",
       fileName: ".github/workflows/release.yml",
+      challengePrompt:
+        "This GitHub Actions workflow publishes a browser extension to the Chrome Web Store. Click the line that leaves out human approval and build verification.",
       lines: [
         {
           code: "jobs:",
           isVulnerable: false,
-          explanation: "GitHub Actions jobs block.",
+          explanation: "Safe: standard GitHub Actions section listing workflow jobs.",
         },
         {
           code: "  publish-extension:",
           isVulnerable: false,
-          explanation: "Publish job name.",
+          explanation: "Safe: this just names the release job.",
         },
         {
           code: "    runs-on: ubuntu-latest",
           isVulnerable: false,
-          explanation: "Runner OS.",
+          explanation: "Safe: specifies the Linux cloud runner used to execute the job.",
         },
         {
           code: "    # No environment protection or multi-party approval gate",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Anyone with the static `CWS_REFRESH_TOKEN` can upload an arbitrary ZIP without 2-person sign-off or build provenance verification.",
+            "Vulnerable! Without a protected environment requiring 2-person sign-off and build attestation, anyone who leaks the Chrome Web Store API token can upload a malicious ZIP.",
         },
       ],
       fixedCode: `jobs:
@@ -2043,23 +2081,26 @@ open_basedir = "/var/www/html:/tmp"`,
     artifact: {
       title: "Spot the Flaw in the Remote PLC Setup",
       fileName: "plc-network.cfg",
+      challengePrompt:
+        "This config controls remote access to a municipal water plant's PLC controller. Click the 2 lines that expose the water plant to random internet scanners.",
       lines: [
         {
           code: "plc_management_interface: 0.0.0.0/0",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Binding or port-forwarding the PLC management UI to `0.0.0.0/0` exposes it to the entire internet.",
+            "Vulnerable! Binding the PLC control panel to 0.0.0.0/0 opens it up to the entire public internet instead of a private plant network.",
         },
         {
           code: "vendor_default_password_changed: false",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Default vendor passwords are public knowledge in attacker wordlists.",
+            "Vulnerable! Leaving the factory-default vendor password unchanged means any attacker can log in using passwords found in public manuals.",
         },
         {
           code: "manual_override_tested: true",
           isVulnerable: false,
-          explanation: "Good: manual physical fallback is tested and ready.",
+          explanation:
+            "Safe: testing manual physical controls is a great safety practice so operators can keep water flowing if automation fails.",
         },
       ],
       fixedCode: `plc_management_interface: 10.40.12.0/24 # Private OT VLAN only
@@ -2179,23 +2220,25 @@ manual_override_tested: true`,
     artifact: {
       title: "Spot the Flaw in the Jenkins Exposure Config",
       fileName: "jenkins-ingress.yaml",
+      challengePrompt:
+        "This network config controls how a banking vendor's Jenkins build server is exposed. Click the 2 lines that let strangers exploit an unpatched file-read bug.",
       lines: [
         {
           code: "service: jenkins-ci",
           isVulnerable: false,
-          explanation: "Service name declaration.",
+          explanation: "Safe: this only names the Jenkins service.",
         },
         {
           code: "public_ingress: 0.0.0.0/0",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Exposing Jenkins directly to `0.0.0.0/0` lets any internet scanner exploit unpatched CLI/plugin CVEs.",
+            "Vulnerable! Allowing 0.0.0.0/0 public ingress puts your build server—and its stored SSH keys—straight onto the open internet.",
         },
         {
           code: "jenkins_cli_enabled: true",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Leaving legacy Jenkins CLI enabled on unpatched builds exposes `CVE-2024-23897`.",
+            "Vulnerable! Keeping the legacy Jenkins CLI enabled on an unpatched build exposes CVE-2024-23897, letting attackers read secret files off disk.",
         },
       ],
       fixedCode: `service: jenkins-ci
@@ -2315,28 +2358,31 @@ version: "2.442-lts-patched"`,
     artifact: {
       title: "Spot the Flaw in the Egress SaaS Policy",
       fileName: "egress-casb.yaml",
+      challengePrompt:
+        "This outbound security policy controls how employees connect to Slack from the office network. Click the 2 lines that let malware upload gigabytes of documents to a hacker's private Slack workspace.",
       lines: [
         {
           code: "saas_egress_rules:",
           isVulnerable: false,
-          explanation: "Egress rule section.",
+          explanation: "Safe: header for the outbound SaaS traffic rules.",
         },
         {
           code: "  - domain: \"*.slack.com\"",
           isVulnerable: false,
-          explanation: "Domain match for Slack.",
+          explanation:
+            "Safe on its own: matching *.slack.com is fine as long as you restrict which workspace IDs are allowed.",
         },
         {
           code: "    action: ALLOW_ALL_WORKSPACES",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Allowing any Slack workspace lets malware exfiltrate gigabytes of data to an attacker's private Slack token.",
+            "Vulnerable! Allowing ALL Slack workspaces lets malware on a hacked laptop upload confidential files straight to an attacker's private Slack channel.",
         },
         {
           code: "    dlp_scan_uploads: false",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Disabling DLP upload inspection lets bulk confidential files leave silently.",
+            "Vulnerable! Turning off Data Loss Prevention (DLP) upload scanning lets gigabytes of sensitive PDFs leave without triggering an alert.",
         },
       ],
       fixedCode: `saas_egress_rules:
@@ -2457,29 +2503,32 @@ version: "2.442-lts-patched"`,
     artifact: {
       title: "Spot the Flaw in the Android Manifest",
       fileName: "AndroidManifest.xml",
+      challengePrompt:
+        "This Android app permissions file belongs to a supposed 'traffic challan viewer'. Click the 2 dangerous permissions that a simple fine-checking app should never ask for.",
       lines: [
         {
           code: "<manifest package=\"in.fake.echallan\">",
           isVulnerable: false,
-          explanation: "Package declaration (note fake lookalike package name!).",
+          explanation:
+            "Safe as XML syntax, though notice the shady package name (in.fake.echallan) instead of an official .gov.in domain!",
         },
         {
           code: "  <uses-permission android:name=\"android.permission.RECEIVE_SMS\" />",
           isVulnerable: true,
           explanation:
-            "Vulnerable! A traffic-challan viewer has zero legitimate reason to intercept incoming SMS OTPs.",
+            "Vulnerable! A traffic-challan viewer has zero reason to intercept incoming SMS messages—scammers use RECEIVE_SMS to steal your bank OTPs.",
         },
         {
           code: "  <uses-permission android:name=\"android.permission.BIND_ACCESSIBILITY_SERVICE\" />",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Accessibility access lets malware read every banking screen and tap buttons silently.",
+            "Vulnerable! Accessibility access lets malware watch every screen on your phone (including banking apps) and tap buttons silently.",
         },
       ],
-      fixedCode: `<!-- Legitimate utility apps use Play Store distribution & minimal permissions -->
+      fixedCode: `<!-- Official apps come from Google Play Store and request minimal permissions -->
 <manifest package="gov.in.parivahan.official">
   <uses-permission android:name="android.permission.INTERNET" />
-  <!-- Use SMS Retriever API for own-app OTPs instead of READ_SMS / RECEIVE_SMS -->
+  <!-- Use Android SMS Retriever API for own-app OTPs instead of RECEIVE_SMS -->
 </manifest>`,
     },
   },
@@ -2594,22 +2643,25 @@ version: "2.442-lts-patched"`,
     artifact: {
       title: "Spot the Flaw in the Software Deployment Script",
       fileName: "install-utils.ps1",
+      challengePrompt:
+        "This PowerShell script downloads and installs a Windows utility automatically. Click the line that runs the downloaded .exe without verifying its SHA-256 fingerprint or publisher signature.",
       lines: [
         {
           code: "$url = 'https://downloads.example.com/NotezillaSetup.exe'",
           isVulnerable: false,
-          explanation: "Download URL variable.",
+          explanation: "Safe: this just stores the download link in a variable.",
         },
         {
           code: "Invoke-WebRequest -Uri $url -OutFile C:\\Temp\\setup.exe",
           isVulnerable: false,
-          explanation: "Downloads the installer binary.",
+          explanation:
+            "Safe on its own: downloading the file to a Temp folder is fine—as long as you verify it before running it.",
         },
         {
           code: "Start-Process C:\\Temp\\setup.exe -ArgumentList '/S' -Wait",
           isVulnerable: true,
           explanation:
-            "Vulnerable! Executes the downloaded `.exe` silently without checking its SHA-256 hash or Authenticode digital signature.",
+            "Vulnerable! Running the downloaded .exe silently without checking its SHA-256 checksum or digital signature executes any malware bundled on a hacked download server.",
         },
       ],
       fixedCode: `$url = 'https://downloads.example.com/NotezillaSetup.exe'
