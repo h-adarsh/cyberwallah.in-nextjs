@@ -117,8 +117,9 @@ export function BreachLabExplorer({ cases }: BreachLabExplorerProps) {
     <div className="space-y-6">
       {/* Filter Controls */}
       <section
+        id="cases-explorer"
         aria-label="Filter real-world breach cases"
-        className="ray-card p-5 sm:p-6"
+        className="ray-card scroll-mt-24 p-5 sm:p-6"
       >
         <div className="space-y-4">
           {/* Region Row */}

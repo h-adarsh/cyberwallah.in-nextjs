@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, MapPin } from "lucide-react";
+import { ArrowDown, ArrowRight, ExternalLink } from "lucide-react";
 import { BreachLabExplorer } from "@/components/BreachLabExplorer";
 import { CASE_VECTORS, CYBER_CASES } from "@/data/cases";
 
@@ -72,13 +72,13 @@ export default function CasesPage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             )}
-            <Link
-              href="/cases?region=India"
+            <a
+              href="#cases-explorer"
               className="ray-btn-dark inline-flex min-h-[42px] items-center gap-2 px-4 text-sm font-medium"
             >
-              <MapPin className="h-4 w-4 text-[#59d499]" aria-hidden="true" />
-              <span>India Focus Cases ({indiaCount})</span>
-            </Link>
+              <span>Browse All {CYBER_CASES.length} Cases</span>
+              <ArrowDown className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
+            </a>
           </div>
         </div>
 
