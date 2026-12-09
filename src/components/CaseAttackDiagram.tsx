@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  ArrowDown,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
@@ -76,7 +75,7 @@ export function CaseAttackDiagram({ diagram }: CaseAttackDiagramProps) {
       </div>
 
       {/* Node Flow */}
-      <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-4 sm:gap-2">
+      <div className="mt-4 grid grid-cols-2 gap-2.5 md:mt-5 md:grid-cols-4 md:gap-2">
         {diagram.nodes.map((node, idx) => {
           const isAttackActive =
             mode === "attack" && activeStep?.activeNodeId === node.id;
@@ -106,7 +105,7 @@ export function CaseAttackDiagram({ diagram }: CaseAttackDiagramProps) {
           }
 
           return (
-            <div key={node.id} className="flex flex-col sm:flex-row sm:items-center">
+            <div key={node.id} className="flex md:flex-row md:items-center">
               <button
                 type="button"
                 onClick={() => {
@@ -118,7 +117,7 @@ export function CaseAttackDiagram({ diagram }: CaseAttackDiagramProps) {
                     setStepIndex(foundStep);
                   }
                 }}
-                className={`relative flex-1 rounded-xl border p-3.5 text-left transition-all ${cardClass}`}
+                className={`relative flex-1 rounded-xl border p-3 text-left transition-all md:p-3.5 ${cardClass}`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-medium text-[#9c9c9d]">
@@ -143,9 +142,8 @@ export function CaseAttackDiagram({ diagram }: CaseAttackDiagramProps) {
               </button>
 
               {idx < diagram.nodes.length - 1 && (
-                <div className="flex items-center justify-center py-1 sm:px-1 sm:py-0">
-                  <ArrowDown className="h-4 w-4 text-[#52525b] sm:hidden" />
-                  <ArrowRight className="hidden h-4 w-4 text-[#52525b] sm:block" />
+                <div className="hidden items-center justify-center px-1 md:flex">
+                  <ArrowRight className="h-4 w-4 text-[#52525b]" />
                 </div>
               )}
             </div>

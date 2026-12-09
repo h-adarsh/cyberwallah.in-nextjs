@@ -83,42 +83,44 @@ export function CaseArtifactInspector({
               <span>Click any line to inspect</span>
             </div>
 
-            <div className="divide-y divide-white/[0.04] font-mono text-xs sm:text-[13px]">
-              {artifact.lines.map((line, idx) => {
-                const isSelected = selectedLine === idx;
-                const wasChecked = Boolean(spottedLines[idx]);
-                let rowStyle = "hover:bg-white/[0.04] text-[#d4d4d8]";
-                if (wasChecked && line.isVulnerable) {
-                  rowStyle =
-                    "bg-[#ff3d8b]/12 text-white border-l-2 border-l-[#ff3d8b]";
-                } else if (wasChecked && !line.isVulnerable) {
-                  rowStyle = "bg-white/[0.03] text-[#a1a1aa]";
-                } else if (isSelected) {
-                  rowStyle = "bg-white/[0.06] text-white";
-                }
+            <div className="overflow-x-auto">
+              <div className="min-w-full w-max divide-y divide-white/[0.04] font-mono text-xs sm:text-[13px]">
+                {artifact.lines.map((line, idx) => {
+                  const isSelected = selectedLine === idx;
+                  const wasChecked = Boolean(spottedLines[idx]);
+                  let rowStyle = "hover:bg-white/[0.04] text-[#d4d4d8]";
+                  if (wasChecked && line.isVulnerable) {
+                    rowStyle =
+                      "bg-[#ff3d8b]/12 text-white border-l-2 border-l-[#ff3d8b]";
+                  } else if (wasChecked && !line.isVulnerable) {
+                    rowStyle = "bg-white/[0.03] text-[#a1a1aa]";
+                  } else if (isSelected) {
+                    rowStyle = "bg-white/[0.06] text-white";
+                  }
 
-                return (
-                  <button
-                    key={`${idx}-${line.code}`}
-                    type="button"
-                    onClick={() => handleLineClick(idx)}
-                    className={`flex w-full items-start gap-3 px-4 py-2.5 text-left transition-colors ${rowStyle}`}
-                  >
-                    <span className="w-5 shrink-0 select-none text-right text-[#6b6b70]">
-                      {idx + 1}
-                    </span>
-                    <code className="flex-1 overflow-x-auto whitespace-pre">
-                      {line.code}
-                    </code>
-                    {wasChecked && line.isVulnerable && (
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6ea8]" />
-                    )}
-                    {wasChecked && !line.isVulnerable && (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#59d499]" />
-                    )}
-                  </button>
-                );
-              })}
+                  return (
+                    <button
+                      key={`${idx}-${line.code}`}
+                      type="button"
+                      onClick={() => handleLineClick(idx)}
+                      className={`flex w-full items-start gap-3 px-4 py-2.5 text-left transition-colors ${rowStyle}`}
+                    >
+                      <span className="w-5 shrink-0 select-none text-right text-[#6b6b70]">
+                        {idx + 1}
+                      </span>
+                      <code className="flex-1 whitespace-pre">
+                        {line.code}
+                      </code>
+                      {wasChecked && line.isVulnerable && (
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#ff6ea8]" />
+                      )}
+                      {wasChecked && !line.isVulnerable && (
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#59d499]" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
