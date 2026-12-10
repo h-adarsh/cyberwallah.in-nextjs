@@ -38,6 +38,9 @@ export async function generateMetadata({
   return {
     title: `${standard.shortName} — Security Standard Profile & Checklist`,
     description: `${standard.name} (${standard.latestVersion}): overview, issuing body, where and how it is used, interactive readiness checklist, certification costs, and penalties.`,
+    alternates: {
+      canonical: `https://cyberwallah.in/standards/${standard.slug}`,
+    },
   };
 }
 

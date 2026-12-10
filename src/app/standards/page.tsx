@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   title: "Security Standards & Compliance Hub",
   description:
     "Study and compare ISO/IEC 27001, NIST CSF 2.0, CIS Controls v8.1, PCI DSS v4.0.1, HIPAA, SOC 2, GDPR, India DPDP Act 2023, and OWASP Top 10 / ASVS v5.0 with interactive readiness checklists.",
+  alternates: {
+    canonical: "https://cyberwallah.in/standards",
+  },
 };
 
 const SUMMARY_STATS = [

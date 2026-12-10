@@ -1,1 +1,2 @@
+/glossary /dictionary 301
 /glossary/* /dictionary/:splat 301

@@ -56,6 +56,11 @@ function resolveStaticFile(urlPathname) {
 
 const server = http.createServer((req, res) => {
   const rawPathname = decodeURIComponent((req.url ?? "/").split("?")[0] ?? "/");
+  if (rawPathname === "/glossary" || rawPathname === "/glossary/") {
+    res.writeHead(301, { Location: "/dictionary", ...SECURITY_HEADERS });
+    res.end();
+    return;
+  }
   if (rawPathname.startsWith("/glossary/")) {
     const rest = rawPathname.slice("/glossary/".length);
     res.writeHead(301, { Location: `/dictionary/${rest}`, ...SECURITY_HEADERS });

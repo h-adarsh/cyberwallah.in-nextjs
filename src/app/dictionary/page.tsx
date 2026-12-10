@@ -5,6 +5,9 @@ import { GLOSSARY_TERMS } from "@/data/glossary";
 export const metadata: Metadata = {
   title: "A–Z Cybersecurity & Networking Dictionary",
   description: `Browse and search ${GLOSSARY_TERMS.length} cybersecurity and networking terms from A to Z with plain-English explanations, real-world use cases, flashcards, and exam trap comparisons.`,
+  alternates: {
+    canonical: "https://cyberwallah.in/dictionary",
+  },
 };
 
 export default function DictionaryPage() {
