@@ -67,6 +67,20 @@ const server = http.createServer((req, res) => {
     res.end();
     return;
   }
+  if (rawPathname === "/blog" || rawPathname === "/blog/" || rawPathname.startsWith("/blog/")) {
+    res.writeHead(301, { Location: "/cases", ...SECURITY_HEADERS });
+    res.end();
+    return;
+  }
+  if (
+    rawPathname === "/resources" ||
+    rawPathname === "/resources/" ||
+    rawPathname.startsWith("/resources/")
+  ) {
+    res.writeHead(301, { Location: "/standards", ...SECURITY_HEADERS });
+    res.end();
+    return;
+  }
 
   const { filePath, status } = resolveStaticFile(req.url ?? "/");
   if (!filePath) {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -16,21 +17,24 @@ import { DIAGRAM_LIST } from "@/data/diagrams";
 import { GLOSSARY_TERMS } from "@/data/glossary";
 import { SECURITY_STANDARDS } from "@/data/standards";
 
-const HOME_JSON_LD = {
+export const metadata: Metadata = {
+  title: {
+    absolute:
+      "Cyberwallah (cyberwallah.in) — Cybersecurity & Networking in Plain English & Hinglish",
+  },
+  description:
+    "Learn cybersecurity concepts, HTTP/HTTPS, OWASP Top 10, compliance standards, and real breach case studies in simple English and Hinglish on Cyberwallah.",
+  alternates: {
+    canonical: "https://cyberwallah.in",
+  },
+};
+
+const ORGANIZATION_JSON_LD = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      name: "Cyberwallah",
-      url: "https://cyberwallah.in",
-      logo: "https://cyberwallah.in/icon-96.png",
-    },
-    {
-      "@type": "WebSite",
-      name: "Cyberwallah.in",
-      url: "https://cyberwallah.in",
-    },
-  ],
+  "@type": "Organization",
+  name: "Cyberwallah",
+  url: "https://cyberwallah.in",
+  logo: "https://cyberwallah.in/icon-96.png",
 };
 
 export default function HomePage() {
@@ -38,7 +42,9 @@ export default function HomePage() {
     <div>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(HOME_JSON_LD) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(ORGANIZATION_JSON_LD).replace(/</g, "\\u003c"),
+        }}
       />
       {/* Clean Minimal Purpose Hero */}
       <section className="ray-cyber-hero border-b border-[#1b1c1e]">

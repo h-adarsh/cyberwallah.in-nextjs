@@ -3,14 +3,62 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { TermDetailContent } from "@/components/TermDetailContent";
+import {
+  TermDetailContent,
+  type MatchingCaseSummary,
+} from "@/components/TermDetailContent";
+import { CYBER_CASES } from "@/data/cases";
 import {
   GLOSSARY_TERMS,
   getNeighborTerms,
   getTermBySlug,
 } from "@/data/glossary";
+import type { GlossaryTerm } from "@/types/glossary";
 
 export const dynamicParams = false;
+
+function getTermFullForm(term: GlossaryTerm): string | undefined {
+  if (term.fullForm) return term.fullForm;
+  if (term.acronym && !term.term.includes(term.acronym)) {
+    return term.acronym;
+  }
+  return undefined;
+}
+
+function buildTermDescription(term: GlossaryTerm): string {
+  const cleanPlain = term.plainEnglish.replace(/`/g, "").trim();
+  const suffix = " Includes real-world examples, Hinglish tips, and exam traps.";
+  const maxBodyLen = 160 - suffix.length;
+  if (cleanPlain.length <= maxBodyLen) {
+    return `${cleanPlain}${suffix}`;
+  }
+  const clipped = cleanPlain.slice(0, maxBodyLen - 1);
+  const lastSpace = clipped.lastIndexOf(" ");
+  const safeBody = lastSpace > 60 ? clipped.slice(0, lastSpace) : clipped;
+  return `${safeBody}…${suffix}`;
+}
+
+function getMatchingCasesForTerm(term: GlossaryTerm): MatchingCaseSummary[] {
+  const direct = CYBER_CASES.filter((item) =>
+    item.relatedGlossarySlugs.includes(term.slug),
+  );
+  if (direct.length > 0) {
+    return direct.slice(0, 2).map((item) => ({
+      slug: item.slug,
+      title: item.title,
+      vector: item.vector,
+    }));
+  }
+
+  const viaRelated = CYBER_CASES.filter((item) =>
+    item.relatedGlossarySlugs.some((slug) => term.relatedSlugs.includes(slug)),
+  );
+  return viaRelated.slice(0, 2).map((item) => ({
+    slug: item.slug,
+    title: item.title,
+    vector: item.vector,
+  }));
+}
 
 export function generateStaticParams() {
   return GLOSSARY_TERMS.map((item) => ({ slug: item.slug }));
@@ -26,9 +74,17 @@ export async function generateMetadata({
   if (!term) {
     return { title: "Term Not Found" };
   }
+
+  const fullForm = getTermFullForm(term);
+  const title = fullForm
+    ? `${term.term} (${fullForm}) — Meaning, Examples & Exam Traps | Cyberwallah`
+    : `${term.term} Explained — Definition, Real Examples & Hinglish Guide | Cyberwallah`;
+
   return {
-    title: `${term.term}${term.acronym ? ` (${term.acronym})` : ""} — Definition, Example & Use Case`,
-    description: term.plainEnglish,
+    title: {
+      absolute: title,
+    },
+    description: buildTermDescription(term),
     alternates: {
       canonical: `https://cyberwallah.in/dictionary/${term.slug}`,
     },
@@ -48,9 +104,30 @@ async function DictionaryTermBody({
   }
 
   const { prev, next } = getNeighborTerms(term.slug);
+  const matchingCases = getMatchingCasesForTerm(term);
+  const definedTermJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    name: term.term,
+    ...(term.acronym ? { termCode: term.acronym } : {}),
+    description: term.plainEnglish.replace(/`/g, ""),
+    url: `https://cyberwallah.in/dictionary/${term.slug}`,
+    inDefinedTermSet: {
+      "@type": "DefinedTermSet",
+      name: "Cyberwallah Cybersecurity & Networking Dictionary",
+      url: "https://cyberwallah.in/dictionary",
+    },
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(definedTermJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
@@ -75,7 +152,7 @@ async function DictionaryTermBody({
       </nav>
 
       <div className="ray-card p-6 sm:p-8">
-        <TermDetailContent term={term} />
+        <TermDetailContent term={term} matchingCases={matchingCases} />
       </div>
 
       {/* Previous / Next Navigation */}

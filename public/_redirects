@@ -1,2 +1,6 @@
 /glossary /dictionary 301
 /glossary/* /dictionary/:splat 301
+/blog /cases 301
+/blog/* /cases 301
+/resources /standards 301
+/resources/* /standards 301

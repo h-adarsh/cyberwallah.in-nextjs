@@ -701,11 +701,12 @@ export const GLOSSARY_A_M: GlossaryTerm[] = [
     slug: "http-https",
     term: "HTTP / HTTPS",
     acronym: "HTTP/S",
+    fullForm: "Hypertext Transfer Protocol & Hypertext Transfer Protocol Secure",
     letter: "H",
     category: "Networking",
     level: "Beginner",
     plainEnglish:
-      "The language web browsers and servers speak. HTTP sends messages as open postcards anyone on Wi-Fi can read; HTTPS seals them inside an encrypted TLS envelope.",
+      "HTTP (Hypertext Transfer Protocol) and HTTPS (Hypertext Transfer Protocol Secure) are the rules web browsers and servers use to communicate. HTTP sends data like an open postcard anyone on public Wi-Fi can read, whereas HTTPS seals it inside an encrypted TLS envelope so passwords stay private.",
     technicalDefinition:
       "Hypertext Transfer Protocol (port 80) is an application-layer protocol for web communication; HTTPS (port 443) wraps HTTP inside TLS encryption for confidentiality, integrity, and server authentication.",
     realWorldExample:

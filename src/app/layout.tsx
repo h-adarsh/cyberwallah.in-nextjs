@@ -48,10 +48,28 @@ export const metadata: Metadata = {
   },
 };
 
+const WEBSITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Cyberwallah",
+  alternateName: ["Cyber Wallah", "Cyberwala", "Cyberwale", "cyberwallah.in"],
+  url: "https://cyberwallah.in",
+  sameAs: [
+    "https://github.com/h-adarsh",
+    "https://www.linkedin.com/in/h-adarsh",
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full scroll-smooth antialiased" suppressHydrationWarning>
       <body className="min-h-screen flex flex-col" suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(WEBSITE_JSON_LD).replace(/</g, "\\u003c"),
+          }}
+        />
         <a
           href="#main-content"
           className="visually-hidden ray-btn-mist focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2"

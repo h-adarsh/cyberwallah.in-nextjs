@@ -68,6 +68,7 @@ export interface GlossaryTerm {
   slug: string;
   term: string;
   acronym?: string;
+  fullForm?: string;
   letter: AlphabetLetter;
   category: GlossaryCategory;
   level: GlossaryLevel;

@@ -65,9 +65,40 @@ export default async function CaseStoryPage({
       : null;
 
   const standard = getStandardBySlug(item.standardSlug);
+  const techArticleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: item.title,
+    description: item.hook,
+    url: `https://cyberwallah.in/cases/${item.slug}`,
+    author: {
+      "@type": "Organization",
+      name: "Cyberwallah",
+      url: "https://cyberwallah.in",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Cyberwallah",
+      url: "https://cyberwallah.in",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://cyberwallah.in/icon-96.png",
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://cyberwallah.in/cases/${item.slug}`,
+    },
+  };
 
   return (
     <article className="mx-auto w-full space-y-10 px-4 pt-24 pb-14 sm:px-6 lg:px-8">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(techArticleJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         {/* Breadcrumb — matches /standards/[slug] */}
         <nav
           aria-label="Breadcrumb"

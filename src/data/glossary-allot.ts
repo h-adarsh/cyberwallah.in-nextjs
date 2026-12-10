@@ -700,7 +700,7 @@ export const GLOSSARY_ALLOT: GlossaryTerm[] = [
     level: "Beginner",
     techTags: ["Network", "Web Apps", "Mobile"],
     plainEnglish:
-      "Faking an identity on a network or message—pretending an email came from `ceo@company.com`, faking a caller ID, forging an IP/MAC address, or running a fake lookalike website.",
+      "A spoofing attack happens when a hacker fakes a trusted identity—such as forging an email sender like `ceo@company.com`, faking a caller ID, mimicking an IP or MAC address, or cloning a bank login page—to deceive victims or bypass security checks without valid credentials.",
     technicalDefinition:
       "Disguising a communication source or network identifier (IP, ARP/MAC, DNS, Email header, Caller ID) to appear as a trusted party in order to bypass access checks or deceive users.",
     realWorldExample:

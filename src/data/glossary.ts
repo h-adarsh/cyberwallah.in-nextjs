@@ -194,9 +194,23 @@ export function getTermBySlug(slug: string): GlossaryTerm | undefined {
 }
 
 export function getRelatedTerms(term: GlossaryTerm): GlossaryTerm[] {
-  return term.relatedSlugs
+  const direct = term.relatedSlugs
     .map((slug) => TERM_BY_SLUG.get(slug))
-    .filter((item): item is GlossaryTerm => Boolean(item));
+    .filter((item): item is GlossaryTerm => item !== undefined && item.slug !== term.slug);
+
+  const seen = new Set([term.slug, ...direct.map((item) => item.slug)]);
+  if (direct.length >= 3) {
+    return direct.slice(0, 4);
+  }
+
+  const fallback = GLOSSARY_TERMS.filter(
+    (candidate) =>
+      !seen.has(candidate.slug) &&
+      (candidate.category === term.category ||
+        candidate.techTags?.some((tag) => term.techTags?.includes(tag))),
+  );
+
+  return [...direct, ...fallback].slice(0, 4);
 }
 
 export function getNeighborTerms(slug: string): {

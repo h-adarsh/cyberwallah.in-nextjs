@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import {
+  ArrowUpRight,
   Bookmark,
   Briefcase,
   Check,
@@ -11,6 +12,7 @@ import {
   ExternalLink,
   GraduationCap,
   Lightbulb,
+  ShieldAlert,
   Terminal,
 } from "lucide-react";
 import { FormattedText } from "@/components/FormattedText";
@@ -18,8 +20,15 @@ import { TermDiagram } from "@/components/TermDiagram";
 import { getRelatedTerms } from "@/data/glossary";
 import type { GlossaryTerm } from "@/types/glossary";
 
+export interface MatchingCaseSummary {
+  slug: string;
+  title: string;
+  vector: string;
+}
+
 interface TermDetailContentProps {
   term: GlossaryTerm;
+  matchingCases?: MatchingCaseSummary[];
   isMastered?: boolean;
   isBookmarked?: boolean;
   onToggleMastered?: (slug: string) => void;
@@ -30,6 +39,7 @@ interface TermDetailContentProps {
 
 export function TermDetailContent({
   term,
+  matchingCases = [],
   isMastered = false,
   isBookmarked = false,
   onToggleMastered,
@@ -39,6 +49,7 @@ export function TermDetailContent({
 }: TermDetailContentProps) {
   const [copied, setCopied] = useState(false);
   const related = getRelatedTerms(term);
+  const HeadingTag = showPermalink ? "h2" : "h1";
 
   const handleCopySnippet = async () => {
     if (!term.commandSnippet) return;
@@ -122,9 +133,9 @@ export function TermDetailContent({
           </div>
         </div>
 
-        <h2 className="mt-4 text-2xl font-medium tracking-tight text-white sm:text-[32px] sm:leading-[1.15]">
+        <HeadingTag className="mt-4 text-2xl font-medium tracking-tight text-white sm:text-[32px] sm:leading-[1.15]">
           {term.term}
-        </h2>
+        </HeadingTag>
 
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {term.acronym && (
@@ -170,10 +181,10 @@ export function TermDetailContent({
 
       {/* Technical Definition */}
       <section>
-        <h3 className="flex items-center gap-2 text-[13px] font-medium text-[#9c9c9d]">
+        <h2 className="flex items-center gap-2 text-[13px] font-medium text-[#9c9c9d]">
           <Terminal className="h-3.5 w-3.5 text-[#22d3ee]" aria-hidden="true" />
           <span>Technical &amp; Exam Definition</span>
-        </h3>
+        </h2>
         <p className="mt-2 text-[15px] leading-relaxed text-[#e6e6e6] sm:text-[16px]">
           <FormattedText text={term.technicalDefinition} />
         </p>
@@ -222,9 +233,9 @@ export function TermDetailContent({
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#111214] ring-1 ring-[#242527]">
               <Lightbulb className="h-3.5 w-3.5 text-[#59d499]" aria-hidden="true" />
             </span>
-            <h3 className="text-[13px] font-medium text-white">
-              Real-World Example
-            </h3>
+            <h2 className="text-[13px] font-medium text-white">
+              Real-World Examples of {term.term}
+            </h2>
           </div>
           <p className="mt-2.5 text-[14px] leading-relaxed text-[#9c9c9d] sm:text-[15px]">
             <FormattedText text={term.realWorldExample} />
@@ -236,9 +247,9 @@ export function TermDetailContent({
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#111214] ring-1 ring-[#242527]">
               <Briefcase className="h-3.5 w-3.5 text-[#22d3ee]" aria-hidden="true" />
             </span>
-            <h3 className="text-[13px] font-medium text-white">
+            <h2 className="text-[13px] font-medium text-white">
               Where &amp; How It Is Used
-            </h3>
+            </h2>
           </div>
           <p className="mt-2.5 text-[14px] leading-relaxed text-[#9c9c9d] sm:text-[15px]">
             <FormattedText text={term.realWorldUseCase} />
@@ -248,43 +259,66 @@ export function TermDetailContent({
 
       {/* Exam & Interview Tip */}
       <section className="rounded-xl border border-[#242527] bg-[#111214] px-4 py-3.5">
-        <h3 className="flex items-center gap-2 text-[12px] font-medium text-[#e6e6e6]">
+        <h2 className="flex items-center gap-2 text-[12px] font-medium text-[#e6e6e6]">
           <GraduationCap className="h-4 w-4 text-[#ff3d8b]" aria-hidden="true" />
           <span>Exam &amp; Interview Quick Tip</span>
-        </h3>
+        </h2>
         <p className="mt-1.5 text-[14px] leading-relaxed text-[#9c9c9d]">
           <FormattedText text={term.examTip} />
         </p>
       </section>
 
-      {/* Related Terms */}
-      {related.length > 0 && (
-        <section className="border-t border-[#1b1c1e] pt-5">
-          <h3 className="text-[12px] font-medium text-[#6a6b6c]">
-            Connected Concepts
-          </h3>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {related.map((rel) =>
-              onSelectRelatedSlug ? (
-                <button
-                  key={rel.slug}
-                  type="button"
-                  onClick={() => onSelectRelatedSlug(rel.slug)}
-                  className="ray-btn-dark inline-flex min-h-[34px] items-center px-3 py-1.5 text-[13px]"
-                >
-                  {rel.term}
-                </button>
-              ) : (
-                <Link
-                  key={rel.slug}
-                  href={`/dictionary/${rel.slug}`}
-                  className="ray-btn-dark inline-flex min-h-[34px] items-center px-3 py-1.5 text-[13px]"
-                >
-                  {rel.term}
-                </Link>
-              ),
-            )}
+      {/* Related Terms & Real Breaches */}
+      {(related.length > 0 || matchingCases.length > 0) && (
+        <section className="space-y-4 border-t border-[#1b1c1e] pt-5">
+          <div>
+            <h2 className="text-[12px] font-medium text-[#6a6b6c]">
+              Related Terms &amp; Real Breaches
+            </h2>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {related.map((rel) =>
+                onSelectRelatedSlug ? (
+                  <button
+                    key={rel.slug}
+                    type="button"
+                    onClick={() => onSelectRelatedSlug(rel.slug)}
+                    className="ray-btn-dark inline-flex min-h-[34px] items-center px-3 py-1.5 text-[13px]"
+                  >
+                    {rel.term}
+                  </button>
+                ) : (
+                  <Link
+                    key={rel.slug}
+                    href={`/dictionary/${rel.slug}`}
+                    className="ray-btn-dark inline-flex min-h-[34px] items-center px-3 py-1.5 text-[13px]"
+                  >
+                    {rel.term}
+                  </Link>
+                ),
+              )}
+            </div>
           </div>
+
+          {matchingCases.length > 0 && (
+            <div className="space-y-2">
+              <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.06em] text-[#22d3ee]">
+                <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>See It in a Real Breach Post-Mortem</span>
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {matchingCases.map((c) => (
+                  <Link
+                    key={c.slug}
+                    href={`/cases/${c.slug}`}
+                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#22d3ee]/25 bg-[#22d3ee]/[0.06] px-3 py-1.5 text-[13px] text-[#e4e4e7] transition-colors hover:border-[#22d3ee]/50 hover:text-white"
+                  >
+                    <span>{c.title}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#22d3ee]" aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
       )}
     </div>

@@ -17,8 +17,9 @@ export function SiteFooter() {
           <div className="max-w-md space-y-2.5">
             <CyberwallahLogo compact />
             <p className="text-sm leading-relaxed text-[#9c9c9d]">
-              A beginner-first cybersecurity and networking knowledge base built for
-              students, college exam prep, and aspiring security engineers.
+              Cyberwallah (cyberwallah.in) is a beginner-first cybersecurity and
+              networking knowledge base built for students, college exam prep, and
+              aspiring security engineers.
             </p>
             <SocialLinks className="flex items-center gap-2 pt-0.5" />
           </div>
