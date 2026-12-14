@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" }],
   },
   title: {
-    default: "Cyberwallah — Cybersecurity Learning Hub",
+    default: "Cyberwallah (cyberwallah.in) — Cybersecurity & Networking in Plain English",
     template: "%s | Cyberwallah",
   },
   description:
@@ -39,12 +39,18 @@ export const metadata: Metadata = {
     "API security",
   ],
   openGraph: {
-    title: "Cyberwallah — Your One-Stop Cybersecurity Learning Hub",
+    title: "Cyberwallah (cyberwallah.in) — Cybersecurity & Networking in Plain English",
     description:
       "Searchable A–Z cybersecurity & OWASP Top 10 learning hub built for students, exam prep, and aspiring security engineers.",
     url: "https://cyberwallah.in",
     siteName: "Cyberwallah",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cyberwallah (cyberwallah.in) — Cybersecurity & Networking in Plain English",
+    description:
+      "Searchable A–Z cybersecurity & OWASP Top 10 learning hub built for students, exam prep, and aspiring security engineers.",
   },
 };
 

@@ -21,10 +21,10 @@ import { SECURITY_STANDARDS } from "@/data/standards";
 export const metadata: Metadata = {
   title: {
     absolute:
-      "Cyberwallah (cyberwallah.in) — Cybersecurity & Networking in Plain English & Hinglish",
+      "Cyberwallah (cyberwallah.in) — Cybersecurity & Networking in Plain English",
   },
   description:
-    "Learn cybersecurity concepts, HTTP/HTTPS, OWASP Top 10, compliance standards, and real breach case studies in simple English and Hinglish on Cyberwallah.",
+    "Learn cybersecurity concepts, HTTP/HTTPS, OWASP Top 10, compliance standards, and real breach case studies in Plain English on Cyberwallah.",
   alternates: {
     canonical: "https://cyberwallah.in",
   },

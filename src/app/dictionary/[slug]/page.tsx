@@ -27,7 +27,7 @@ function getTermFullForm(term: GlossaryTerm): string | undefined {
 
 function buildTermDescription(term: GlossaryTerm): string {
   const cleanPlain = term.plainEnglish.replace(/`/g, "").trim();
-  const suffix = " Includes real-world examples, Hinglish tips, and exam traps.";
+  const suffix = " Includes real-world examples, plain-English tips, and exam traps.";
   const maxBodyLen = 160 - suffix.length;
   if (cleanPlain.length <= maxBodyLen) {
     return `${cleanPlain}${suffix}`;
@@ -78,7 +78,7 @@ export async function generateMetadata({
   const fullForm = getTermFullForm(term);
   const title = fullForm
     ? `${term.term} (${fullForm}) — Meaning, Examples & Exam Traps | Cyberwallah`
-    : `${term.term} Explained — Definition, Real Examples & Hinglish Guide | Cyberwallah`;
+    : `${term.term} Explained — Definition, Real Examples & Plain English Guide | Cyberwallah`;
 
   return {
     title: {
