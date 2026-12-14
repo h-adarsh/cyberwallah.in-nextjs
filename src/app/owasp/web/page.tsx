@@ -42,7 +42,7 @@ export default function OwaspWebTop10Page() {
       <header className="space-y-6">
         <div className="max-w-4xl">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-2.5 py-1 text-[11px] font-medium tracking-[0.07em] text-[#9c9c9d] uppercase">
+            <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9c9c9d]">
               <Globe className="h-3.5 w-3.5 text-[#22d3ee]" aria-hidden="true" />
               Web Application Top 10 · {OWASP_TIMELINE_FACTS.edition}
             </span>
@@ -81,7 +81,7 @@ export default function OwaspWebTop10Page() {
 
             <dl className="mt-4 space-y-3 text-[15px] leading-[1.68] sm:text-base">
               <div className="rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4">
-                <dt className="font-mono text-xs font-medium tracking-[0.06em] text-[#22d3ee] uppercase">
+                <dt className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22d3ee]">
                   What is OWASP
                 </dt>
                 <dd className="mt-1.5 text-[#e6e6e6]">
@@ -91,7 +91,7 @@ export default function OwaspWebTop10Page() {
                 </dd>
               </div>
               <div className="rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4">
-                <dt className="font-mono text-xs font-medium tracking-[0.06em] text-[#22d3ee] uppercase">
+                <dt className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22d3ee]">
                   What the Top 10 Is
                 </dt>
                 <dd className="mt-1.5 text-[#e6e6e6]">
@@ -101,7 +101,7 @@ export default function OwaspWebTop10Page() {
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4">
-                  <dt className="font-mono text-xs font-medium tracking-[0.06em] text-[#9c9c9d] uppercase">
+                  <dt className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9c9c9d]">
                     Timeline
                   </dt>
                   <dd className="mt-1.5 text-[#e6e6e6]">
@@ -110,7 +110,7 @@ export default function OwaspWebTop10Page() {
                   </dd>
                 </div>
                 <div className="rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4">
-                  <dt className="font-mono text-xs font-medium tracking-[0.06em] text-[#9c9c9d] uppercase">
+                  <dt className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9c9c9d]">
                     Release Cadence
                   </dt>
                   <dd className="mt-1.5 text-[#e6e6e6]">
@@ -170,7 +170,7 @@ export default function OwaspWebTop10Page() {
       <section aria-labelledby="top-10-table-heading" className="space-y-4">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <span className="font-mono text-xs tracking-[0.08em] text-[#ff3d8b] uppercase">
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ff3d8b]">
               Clickable Vulnerability Index
             </span>
             <h2
@@ -189,7 +189,7 @@ export default function OwaspWebTop10Page() {
           <div className="overflow-x-auto">
             <table className="min-w-full border-collapse text-left text-[15px]">
               <thead>
-                <tr className="border-b border-[#1b1c1e] bg-[#0b0c0e] font-mono text-xs tracking-[0.06em] text-[#9c9c9d] uppercase">
+                <tr className="border-b border-[#1b1c1e] bg-[#0b0c0e] font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9c9c9d]">
                   <th className="px-4 py-3.5">#</th>
                   <th className="px-4 py-3.5">Risk &amp; Metadata</th>
                   <th className="px-4 py-3.5">In One Line</th>

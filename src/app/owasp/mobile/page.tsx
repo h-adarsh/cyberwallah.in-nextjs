@@ -42,7 +42,7 @@ export default function OwaspMobileTop10Page() {
       <header className="space-y-6">
         <div className="max-w-4xl">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-3 py-1 text-xs font-medium tracking-[0.06em] text-[#d4d4d8] uppercase">
+            <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d4d4d8]">
               <Smartphone className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
               OWASP Mobile Security Project
             </span>
@@ -77,7 +77,7 @@ export default function OwaspMobileTop10Page() {
       <section aria-labelledby="mobile-table-heading" className="space-y-5">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <span className="font-mono text-xs tracking-[0.08em] text-[#ff3d8b] uppercase">
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ff3d8b]">
               Clickable Vulnerability Index (2024 Edition)
             </span>
             <h2
@@ -96,7 +96,7 @@ export default function OwaspMobileTop10Page() {
           <div className="overflow-x-auto">
             <table className="min-w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-[#1b1c1e] bg-[#0b0c0e] font-mono text-xs tracking-[0.06em] text-[#d4d4d8] uppercase">
+                <tr className="border-b border-[#1b1c1e] bg-[#0b0c0e] font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#d4d4d8]">
                   <th className="px-4 py-4">#</th>
                   <th className="px-4 py-4">Risk &amp; MASVS Mapping</th>
                   <th className="px-4 py-4">In One Simple Line</th>
@@ -167,7 +167,7 @@ export default function OwaspMobileTop10Page() {
       {/* MASVS 2.0 Control Groups Quick Reference */}
       <section aria-labelledby="masvs-groups-heading" className="space-y-4">
         <div>
-          <span className="font-mono text-xs tracking-[0.08em] text-[#22d3ee] uppercase">
+          <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22d3ee]">
             Engineering Blueprint
           </span>
           <h2

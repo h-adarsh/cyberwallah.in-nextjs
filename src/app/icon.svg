@@ -17,7 +17,7 @@
     </linearGradient>
   </defs>
   <circle cx="32" cy="32" r="31" fill="#090b12" stroke="#1e293b" stroke-width="1"/>
-  <g transform="translate(32 32) scale(0.88) translate(-32 -32)">
+  <g transform="translate(32 32) scale(0.88) translate(-32 -32)please describe this proerkect properly end to end what issue does it fix and how and mention all the tech stack module that are being used when developing ">
     <path d="M11 26A22 22 0 0 1 22 10.5M53 26A22 22 0 0 0 42 10.5" stroke="url(#rg)" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M12.5 41.5A22 22 0 0 0 28 55.2M51.5 41.5A22 22 0 0 1 36 55.2" stroke="url(#rg)" stroke-width="2.2" stroke-linecap="round"/>
     <path d="M24 51.5L32 56.5L40 51.5" stroke="url(#rg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>

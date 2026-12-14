@@ -138,7 +138,7 @@ export default function StandardChecklist({
     >
       <div className="flex flex-col gap-4 border-b border-[#1b1c1e] pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#59d499]">
+          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#59d499]">
             Interactive Readiness Checklist
           </p>
           <h2 id="checklist-heading" className="mt-1 text-base font-medium text-white sm:text-lg">

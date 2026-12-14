@@ -23,7 +23,7 @@ export default function LicensePage() {
       </Link>
 
       <header className="space-y-3">
-        <span className="inline-flex items-center rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#67e8f9]">
+        <span className="inline-flex items-center rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#67e8f9]">
           Notice &amp; Licensing
         </span>
         <h1 className="text-3xl font-normal tracking-tight text-white sm:text-4xl">

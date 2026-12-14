@@ -33,7 +33,7 @@ export default function OwaspDockerTop10Page() {
       <header className="space-y-6">
         <div className="max-w-4xl">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-2.5 py-1 text-[11px] font-medium tracking-[0.07em] text-[#9c9c9d] uppercase">
+            <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9c9c9d]">
               <Container className="h-3.5 w-3.5 text-[#22d3ee]" aria-hidden="true" />
               OWASP Container Security Project
             </span>
@@ -54,7 +54,7 @@ export default function OwaspDockerTop10Page() {
         <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {OWASP_DOCKER_OVERVIEW.developerNextSteps.map((step) => (
             <div key={step.area} className="ray-card-edge p-4 sm:p-5">
-              <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22d3ee]">
                 {step.area}
               </p>
               <p className="mt-2 text-sm leading-[1.65] text-[#e6e6e6]">
@@ -69,7 +69,7 @@ export default function OwaspDockerTop10Page() {
       <section aria-labelledby="docker-table-heading" className="space-y-4">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <span className="font-mono text-xs tracking-[0.08em] text-[#ff3d8b] uppercase">
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ff3d8b]">
               Clickable Container Control Index
             </span>
             <h2
@@ -88,7 +88,7 @@ export default function OwaspDockerTop10Page() {
           <div className="overflow-x-auto">
             <table className="min-w-full border-collapse text-left text-[15px]">
               <thead>
-                <tr className="border-b border-[#1b1c1e] bg-[#0b0c0e] font-mono text-xs tracking-[0.06em] text-[#9c9c9d] uppercase">
+                <tr className="border-b border-[#1b1c1e] bg-[#0b0c0e] font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9c9c9d]">
                   <th className="px-4 py-3.5">#</th>
                   <th className="px-4 py-3.5">Control &amp; Severity</th>
                   <th className="px-4 py-3.5">In One Line</th>

@@ -7,6 +7,7 @@ import { useState } from "react";
 import { CyberwallahLogo } from "@/components/CyberwallahLogo";
 
 const NAV_ITEMS = [
+  { href: "/learn", label: "Learn" },
   { href: "/dictionary", label: "Dictionary" },
   { href: "/owasp", label: "OWASP Hub" },
   { href: "/standards", label: "Standards" },
