@@ -32,19 +32,22 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="absolute inset-x-0 top-0 z-40 mx-auto w-full px-4 pt-5 sm:px-6 lg:px-8">
+    <header className="relative z-40 mx-auto w-full px-4 pt-5 sm:px-6 lg:px-8">
       {/* Transparent Header (no dark bar or box container) */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="rounded-lg py-1 pr-2 transition-opacity hover:opacity-90"
+          className="shrink-0 rounded-lg py-1 pr-2 transition-opacity hover:opacity-90"
           aria-label="Cyberwallah.in Home"
         >
           <CyberwallahLogo />
         </Link>
 
         {/* Quiet Inline Navigation Links */}
-        <nav aria-label="Primary" className="hidden items-center gap-5 md:flex">
+        <nav
+          aria-label="Primary"
+          className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-6"
+        >
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.href);
             return (
@@ -65,7 +68,7 @@ export function SiteHeader() {
         {/* Mobile Menu Trigger */}
         <button
           type="button"
-          className="ray-btn-dark inline-flex min-h-[38px] items-center gap-1.5 px-3 text-[13px] md:hidden"
+          className="ray-btn-dark inline-flex min-h-[38px] items-center gap-1.5 px-3 text-[13px] lg:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-primary-menu"
           onClick={() => setMobileOpen((prev) => !prev)}
@@ -84,7 +87,7 @@ export function SiteHeader() {
         <nav
           id="mobile-primary-menu"
           aria-label="Mobile Primary"
-          className="ray-card mt-3 p-2 md:hidden"
+          className="ray-card mt-3 p-2 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
