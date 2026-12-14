@@ -103,17 +103,21 @@ export function PacketEncapsulationLab() {
             <Layers className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Interactive Encapsulation Visualizer</span>
           </p>
-          <h2 className="mt-1 text-base font-semibold text-white">
-            Watch fetch(&quot;https://api.example.com/profile&quot;) Get Wrapped
+          <h2 className="mt-1 text-base font-semibold leading-relaxed text-white">
+            Watch{" "}
+            <code className="break-all rounded bg-white/5 px-2 py-0.5 font-mono text-xs sm:text-sm">
+              fetch(&quot;https://api.example.com/profile&quot;)
+            </code>{" "}
+            Get Wrapped
           </h2>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="grid w-full grid-cols-2 items-center gap-2 sm:flex sm:w-auto">
           <button
             type="button"
             onClick={() => setStageIndex((i) => Math.max(0, i - 1))}
             disabled={stageIndex === 0}
-            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-0"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             Prev
@@ -122,7 +126,7 @@ export function PacketEncapsulationLab() {
             type="button"
             onClick={() => setStageIndex((i) => Math.min(STAGES.length - 1, i + 1))}
             disabled={stageIndex >= STAGES.length - 1}
-            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-0"
           >
             Next
             <ChevronRight className="h-3.5 w-3.5" />
@@ -132,16 +136,17 @@ export function PacketEncapsulationLab() {
               type="button"
               aria-label="Reset encapsulation steps"
               onClick={() => setStageIndex(0)}
-              className="inline-flex items-center rounded-lg border border-white/10 bg-white/[0.04] p-1.5 text-[#9c9c9d] hover:text-white"
+              className="col-span-2 inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] p-1.5 text-xs text-[#9c9c9d] hover:text-white sm:col-span-1 sm:min-h-0"
             >
               <RotateCcw className="h-3.5 w-3.5" />
+              <span className="sm:hidden">Reset Steps</span>
             </button>
           )}
         </div>
       </div>
 
       {/* Step Selector Pills */}
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
+      <div className="mt-4 flex gap-2 overflow-x-auto pb-1 md:grid md:grid-cols-5">
         {STAGES.map((stage, idx) => {
           const isCurrent = idx === stageIndex;
           const isIncluded = idx <= stageIndex;
@@ -151,7 +156,7 @@ export function PacketEncapsulationLab() {
               type="button"
               aria-pressed={isCurrent}
               onClick={() => setStageIndex(idx)}
-              className={`cursor-pointer rounded-xl border p-2.5 text-left transition-all ${
+              className={`min-w-[134px] shrink-0 cursor-pointer rounded-xl border p-2.5 text-left transition-all md:min-w-0 ${
                 isCurrent
                   ? "border-[#22d3ee]/70 bg-[#22d3ee]/12 text-white"
                   : isIncluded

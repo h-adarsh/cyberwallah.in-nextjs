@@ -66,7 +66,7 @@ export function LessonSwitcher({
         <div
           role="menu"
           aria-label="Jump to any lesson"
-          className="absolute right-0 z-40 mt-2 max-h-[70vh] w-[min(92vw,360px)] overflow-y-auto rounded-xl border border-white/15 bg-[#0b0c0f]/95 p-2 shadow-2xl backdrop-blur-md sm:right-0"
+          className="absolute left-0 z-40 mt-2 max-h-[70vh] w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-white/15 bg-[#0b0c0f]/95 p-2 shadow-2xl backdrop-blur-md sm:left-auto sm:right-0 sm:w-96"
         >
           {CURRICULUM_MODULES.map((mod, idx) => (
             <div
@@ -95,11 +95,13 @@ export function LessonSwitcher({
                             : "text-[#d4d4d8] hover:bg-white/[0.06] hover:text-white"
                         }`}
                       >
-                        <span className="truncate">
-                          <span className="mr-2 inline-block min-w-[2.1rem] font-sans text-xs font-medium tabular-nums text-[#8e9094]">
+                        <span className="flex min-w-0 items-start gap-2">
+                          <span className="mt-0.5 shrink-0 font-sans text-xs font-medium tabular-nums text-[#8e9094]">
                             {item.number}
                           </span>
-                          {item.title}
+                          <span className="line-clamp-2 text-left leading-snug">
+                            {item.title}
+                          </span>
                         </span>
                         {isCurrent && (
                           <Check className="h-3.5 w-3.5 shrink-0 text-[#22d3ee]" aria-hidden="true" />

@@ -80,7 +80,7 @@ export default async function LearnLessonPage({
   return (
     <article className="mx-auto w-full space-y-10 px-4 pt-24 pb-16 sm:px-6 lg:px-8">
       {/* Breadcrumb + Quick Lesson Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6a6b6c]"
