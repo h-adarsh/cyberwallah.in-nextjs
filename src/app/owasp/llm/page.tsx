@@ -43,7 +43,7 @@ export default function OwaspLlmTop10Page() {
       <header className="space-y-6">
         <div className="max-w-4xl">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9c9c9d]">
+            <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-2.5 py-1 text-[11px] font-medium tracking-[0.07em] text-[#9c9c9d] uppercase">
               <Cpu className="h-3.5 w-3.5 text-[#22d3ee]" aria-hidden="true" />
               OWASP Top 10 for LLM Applications
             </span>
@@ -67,21 +67,21 @@ export default function OwaspLlmTop10Page() {
         {/* Summary Snapshot */}
         <div className="grid gap-3.5 sm:grid-cols-3">
           <div className="ray-card-edge p-4 sm:p-5">
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22d3ee]">Current Edition</p>
+            <p className="font-mono text-xs font-medium text-[#22d3ee] uppercase">Current Edition</p>
             <p className="mt-1 font-mono text-xl font-semibold text-white">
               {OWASP_LLM_TIMELINE.edition2025Released}
             </p>
             <p className="mt-0.5 text-xs text-[#9c9c9d]">Canonical GenAI Top 10</p>
           </div>
           <div className="ray-card-edge p-4 sm:p-5">
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ff3d8b]">Coverage Scope</p>
+            <p className="font-mono text-xs font-medium text-[#ff3d8b] uppercase">Coverage Scope</p>
             <p className="mt-1 text-base font-medium text-white">
               Prompts, Data, Outputs, RAG &amp; Plugins
             </p>
             <p className="mt-0.5 text-xs text-[#9c9c9d]">10 clickable deep-dive guides</p>
           </div>
           <div className="ray-card-edge p-4 sm:p-5">
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#59d499]">Core Rule</p>
+            <p className="font-mono text-xs font-medium text-[#59d499] uppercase">Core Rule</p>
             <p className="mt-1 text-sm leading-[1.65] text-[#e6e6e6]">
               Architect controls around the model so when fooled, nothing critical breaks.
             </p>
@@ -92,7 +92,7 @@ export default function OwaspLlmTop10Page() {
       {/* Foundations: Background in 2 Minutes */}
       <section aria-labelledby="llm-bg-heading" className="space-y-5">
         <div>
-          <span className="inline-flex items-center gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22d3ee]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-[#22d3ee] uppercase">
             <Brain className="h-4 w-4" aria-hidden="true" />
             Foundations
           </span>
@@ -203,7 +203,7 @@ export default function OwaspLlmTop10Page() {
       <section aria-labelledby="llm-2025-table-heading" className="space-y-4">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ff3d8b]">
+            <span className="font-mono text-xs tracking-[0.08em] text-[#ff3d8b] uppercase">
               Clickable Vulnerability Index (2025 Edition)
             </span>
             <h2
@@ -222,7 +222,7 @@ export default function OwaspLlmTop10Page() {
           <div className="overflow-x-auto">
             <table className="min-w-full border-collapse text-left text-[15px]">
               <thead>
-                <tr className="border-b border-[#1b1c1e] bg-[#0b0c0e] font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9c9c9d]">
+                <tr className="border-b border-[#1b1c1e] bg-[#0b0c0e] font-mono text-xs tracking-[0.06em] text-[#9c9c9d] uppercase">
                   <th className="px-4 py-3.5">#</th>
                   <th className="px-4 py-3.5">Risk &amp; Prevalence</th>
                   <th className="px-4 py-3.5">In One Line</th>

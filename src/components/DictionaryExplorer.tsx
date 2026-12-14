@@ -1025,25 +1025,25 @@ export function DictionaryExplorer() {
                   <div className="pointer-events-none relative mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#1b1c1e] pt-3.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {item.diagramId && (
-                        <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-2 py-0.5 font-sans text-[11px] font-semibold text-[#22d3ee]">
+                        <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-2 py-0.5 font-mono text-[11px] text-[#22d3ee]">
                           <Sparkles className="h-3 w-3" aria-hidden="true" />
                           Diagram
                         </span>
                       )}
                       {item.commandSnippet && (
-                        <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#2f3031] bg-[#111214] px-2 py-0.5 font-sans text-[11px] font-semibold text-[#e6e6e6]">
+                        <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#2f3031] bg-[#111214] px-2 py-0.5 font-mono text-[11px] text-[#e6e6e6]">
                           <Terminal className="h-3 w-3 text-[#59d499]" aria-hidden="true" />
                           CLI
                         </span>
                       )}
                       {!item.diagramId && !item.commandSnippet && item.techTags?.[0] && (
-                        <span className="rounded-[5px] border border-[#2f3031] bg-[#111214] px-2 py-0.5 font-sans text-[11px] font-medium text-[#9c9c9d]">
+                        <span className="rounded-[5px] border border-[#2f3031] bg-[#111214] px-2 py-0.5 font-mono text-[11px] text-[#9c9c9d]">
                           {item.techTags[0]}
                         </span>
                       )}
                     </div>
 
-                    <span className="inline-flex items-center gap-1 font-sans text-xs font-medium text-[#9c9c9d] transition-colors group-hover:text-white">
+                    <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#9c9c9d] transition-colors group-hover:text-white">
                       <span>Quick View</span>
                       <ArrowRight className="h-3.5 w-3.5 text-[#22d3ee]" aria-hidden="true" />
                     </span>

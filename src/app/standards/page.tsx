@@ -40,7 +40,7 @@ export default function StandardsPage() {
   return (
     <div className="mx-auto w-full space-y-12 px-4 pt-24 pb-14 sm:px-6 lg:px-8">
       <header className="max-w-4xl">
-        <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9c9c9d]">
+        <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.07em] text-[#9c9c9d]">
           <span
             className="h-1.5 w-1.5 rounded-full bg-[#22d3ee]"
             aria-hidden="true"

@@ -107,7 +107,7 @@ export default async function LearnLessonPage({
       <header className="ray-card ray-card-edge p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-2.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22d3ee]">
+            <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.07em] text-[#22d3ee]">
               Lesson {lesson.number}
             </span>
             <span className="inline-flex items-center gap-1 text-[#9c9c9d]">

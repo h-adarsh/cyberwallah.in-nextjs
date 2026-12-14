@@ -150,7 +150,7 @@ export function CurriculumRoadmapBrowser() {
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
-                    className={`font-sans text-[11px] font-semibold uppercase tracking-[0.08em] ${
+                    className={`font-sans text-[11px] font-semibold uppercase tracking-[0.06em] ${
                       isModule1 ? "text-[#22d3ee]" : "text-[#ff86b7]"
                     }`}
                   >
@@ -269,7 +269,7 @@ export function CurriculumRoadmapBrowser() {
                   >
                     <div className="max-w-4xl space-y-2">
                       <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#67e8f9]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-2.5 py-0.5 font-mono font-medium text-[#67e8f9]">
                           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                           Lesson {lesson.number}
                         </span>

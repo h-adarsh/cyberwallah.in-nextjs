@@ -98,16 +98,16 @@ export default async function StandardProfilePage({
           <span className="inline-flex items-center rounded-[6px] border border-[#ff3d8b]/45 bg-[#2a1220]/85 px-2.5 py-1 font-mono text-xs font-semibold text-white">
             {standard.code} · {standard.regions.join(" / ")}
           </span>
-          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22d3ee]">
+          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#22d3ee]">
             Type: {isMandatory ? "Mandatory Law" : "Voluntary Framework"}
           </span>
           <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#e6e6e6]">
             {standard.latestVersion}
           </span>
-          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-sans text-[11px] font-semibold text-[#d4d4d8]">
+          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#d4d4d8]">
             {standard.keyControlMetric}
           </span>
-          <span className="ray-badge border border-[#59d499]/35 bg-[#59d499]/10 px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#59d499]">
+          <span className="ray-badge border border-[#59d499]/35 bg-[#59d499]/10 px-3 py-1 font-mono text-xs font-medium text-[#59d499]">
             {standard.group}
           </span>
         </div>
@@ -117,7 +117,7 @@ export default async function StandardProfilePage({
         </h1>
 
         <div className="ray-card-edge max-w-4xl p-5 sm:p-6">
-          <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22d3ee]">
+          <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
             Overview &amp; Purpose
           </p>
           <p className="mt-2 text-base leading-[1.7] text-[#e6e6e6] sm:text-lg">
@@ -128,7 +128,7 @@ export default async function StandardProfilePage({
         {/* One-line + How It Is Used */}
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="ray-card p-5 sm:p-6">
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22d3ee]">
+            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
               In One Line
             </p>
             <p className="mt-2 text-[15px] leading-[1.68] text-[#e6e6e6] sm:text-base">
@@ -136,7 +136,7 @@ export default async function StandardProfilePage({
             </p>
           </div>
           <div className="ray-card p-5 sm:p-6">
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#59d499]">
+            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#59d499] uppercase">
               How It Is Used
             </p>
             <p className="mt-2 text-[15px] leading-[1.68] text-[#e6e6e6] sm:text-base">
@@ -181,7 +181,7 @@ export default async function StandardProfilePage({
         <section className="ray-card-edge p-5 sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#ff3d8b]">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#ff3d8b]">
                 Live Technical Risks on Cyberwallah
               </p>
               <h2 className="mt-1.5 text-lg font-medium text-white">
@@ -215,19 +215,19 @@ export default async function StandardProfilePage({
           </h2>
           <div className="mt-3 space-y-2.5 text-sm text-[#e6e6e6]">
             <div className="rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-3">
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22d3ee]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#22d3ee]">
                 Issuing Body
               </p>
               <p className="mt-1 leading-relaxed">{standard.issuingBody}</p>
             </div>
             <div className="rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-3">
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#22d3ee]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#22d3ee]">
                 Where It Is Used
               </p>
               <p className="mt-1 leading-relaxed">{standard.whereUsed}</p>
             </div>
             <div className="rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-3">
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9c9c9d]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#9c9c9d]">
                 Target Industries &amp; Regions
               </p>
               <p className="mt-1 font-mono text-xs text-[#d4d4d8]">
@@ -244,7 +244,7 @@ export default async function StandardProfilePage({
           </h2>
           <div className="mt-3 space-y-2.5 text-sm text-[#e6e6e6]">
             <div className="rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-3">
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#59d499]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#59d499]">
                 Who Audits or Enforces
               </p>
               <p className="mt-1 leading-relaxed">
@@ -252,7 +252,7 @@ export default async function StandardProfilePage({
               </p>
             </div>
             <div className="rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-3">
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#59d499]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#59d499]">
                 How Organizations Comply / Certify
               </p>
               <p className="mt-1 leading-relaxed">
@@ -260,7 +260,7 @@ export default async function StandardProfilePage({
               </p>
             </div>
             <div className="rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-3">
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9c9c9d]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#9c9c9d]">
                 Document &amp; Audit Cost Model
               </p>
               <p className="mt-1 leading-relaxed">
