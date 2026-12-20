@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 
 export default function FeedbackPage() {
   return (
-    <div className="mx-auto max-w-xl px-4 pt-24 pb-16 sm:px-6">
+    <div className="mx-auto max-w-xl px-4 pt-10 pb-20 sm:px-6">
       <header className="mb-7 text-center">
-        <span className="inline-flex items-center rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#67e8f9]">
+        <span className="mb-4 inline-flex items-center rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
           FEEDBACK
         </span>
-        <h1 className="mt-3 text-3xl font-normal tracking-tight text-white sm:text-4xl">
+        <h1 className="mb-3 font-sans text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Share your feedback.
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[#9c9c9d] sm:text-base">

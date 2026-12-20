@@ -139,14 +139,14 @@ export function TermDetailContent({
 
         <div className="mt-2 flex flex-wrap items-center gap-2">
           {term.acronym && (
-            <span className="font-mono text-xs text-[#9c9c9d]">
+            <span className="font-sans text-[11px] font-semibold tracking-wide text-slate-400">
               {term.acronym}
             </span>
           )}
           {term.owaspRef && (
             <Link
               href="/owasp"
-              className="ray-badge border border-[#ff3d8b]/40 bg-[#2a1220]/70 px-2 py-0.5 font-mono text-[11px] font-medium text-[#ff3d8b] transition-colors hover:text-white"
+              className="ray-badge border border-[#ff3d8b]/40 bg-[#2a1220]/70 px-2 py-0.5 font-sans text-[11px] font-semibold tracking-wide text-[#ff86b7] transition-colors hover:text-white"
             >
               {term.owaspRef}
             </Link>
@@ -197,8 +197,8 @@ export function TermDetailContent({
 
       {/* Terminal / Code Snippet */}
       {term.commandSnippet && (
-        <section className="overflow-hidden rounded-xl border border-[#242527] bg-[#040506]">
-          <div className="flex items-center justify-between border-b border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-2">
+        <section className="overflow-hidden rounded-xl border border-white/10 bg-[#060911]">
+          <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#0b101b] px-3.5 py-2">
             <span className="text-xs font-medium text-[#9c9c9d]">
               {term.commandSnippet.label}
             </span>

@@ -9,6 +9,8 @@ import { OWASP_DOCKER_CONTROLS } from "@/data/owasp-docker";
 import { SECURITY_STANDARDS } from "@/data/standards";
 import { CYBER_CASES } from "@/data/cases";
 import { ALL_CURRICULUM_LESSONS } from "@/data/curriculum";
+import { NETWORK_BEGINNER_SECTIONS } from "@/data/networks";
+import { SECURITY_BEGINNER_SECTIONS } from "@/data/security-basics";
 
 export const dynamic = "force-static";
 
@@ -29,6 +31,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/diagrams`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/cases`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/learn`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/basics`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/basics/networks`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/basics/security`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/roadmap`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/feedback`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.7 },
@@ -96,6 +101,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const networkRoutes: MetadataRoute.Sitemap = NETWORK_BEGINNER_SECTIONS.map((section) => ({
+    url: `${baseUrl}/basics/networks/${section.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  const securityBasicsRoutes: MetadataRoute.Sitemap = SECURITY_BEGINNER_SECTIONS.map((section) => ({
+    url: `${baseUrl}/basics/security/${section.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   return [
     ...staticRoutes,
     ...owaspWebRoutes,
@@ -107,6 +124,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...standardRoutes,
     ...caseRoutes,
     ...learnRoutes,
+    ...networkRoutes,
+    ...securityBasicsRoutes,
     ...termRoutes,
   ];
 }

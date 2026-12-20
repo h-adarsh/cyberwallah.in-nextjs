@@ -64,7 +64,7 @@ export default async function OwaspDockerControlDetailPage({
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   return (
-    <div className="mx-auto w-full space-y-10 px-4 pt-24 pb-12 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-5xl space-y-10 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"

@@ -78,18 +78,25 @@ export default async function LearnLessonPage({
       : null;
 
   return (
-    <article className="mx-auto w-full space-y-10 px-4 pt-24 pb-16 sm:px-6 lg:px-8">
+    <article className="mx-auto w-full max-w-5xl space-y-10 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
       {/* Breadcrumb + Quick Lesson Switcher */}
-      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6a6b6c]"
+          className="flex flex-wrap items-center gap-2 text-xs text-slate-400"
         >
           <Link
-            href={currentModule ? `/learn#${currentModule.id}-roadmap` : "/learn"}
-            className="text-[#9c9c9d] transition-colors hover:text-white"
+            href="/learn"
+            className="transition-colors hover:text-cyan-300"
           >
-            {currentModule ? `${currentModule.badge.split(" · ")[0]}: ${currentModule.title}` : "Learning Path"}
+            Learn
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            href={currentModule ? `/learn#${currentModule.id}-roadmap` : "/learn"}
+            className="transition-colors hover:text-cyan-300"
+          >
+            {currentModule ? currentModule.badge.split(" · ")[0] : "Module 1"}
           </Link>
           <span aria-hidden="true">/</span>
           <span className="text-white">
@@ -107,7 +114,7 @@ export default async function LearnLessonPage({
       <header className="ray-card ray-card-edge p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.07em] text-[#22d3ee]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
               Lesson {lesson.number}
             </span>
             <span className="inline-flex items-center gap-1 text-[#9c9c9d]">

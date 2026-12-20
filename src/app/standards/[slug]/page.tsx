@@ -68,22 +68,22 @@ export default async function StandardProfilePage({
     .filter((term): term is NonNullable<typeof term> => Boolean(term));
 
   return (
-    <div className="mx-auto w-full space-y-10 px-4 pt-24 pb-12 sm:px-6 lg:px-8">
-      {/* Breadcrumb — matches OWASP detail layout */}
+    <div className="mx-auto w-full max-w-5xl space-y-10 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
+      {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6a6b6c]"
+        className="mb-5 flex flex-wrap items-center gap-2 text-xs text-slate-400"
       >
         <Link
           href="/standards"
-          className="text-[#9c9c9d] transition-colors hover:text-white"
+          className="transition-colors hover:text-cyan-300"
         >
-          Standards Hub
+          Standards
         </Link>
         <span aria-hidden="true">/</span>
         <Link
           href="/standards"
-          className="inline-flex items-center gap-1 text-[#9c9c9d] transition-colors hover:text-white"
+          className="inline-flex items-center gap-1 transition-colors hover:text-cyan-300"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>{standard.group}</span>
@@ -92,32 +92,32 @@ export default async function StandardProfilePage({
         <span className="text-white">{standard.shortName}</span>
       </nav>
 
-      {/* Open Hero + Key Metrics Strip — matches /owasp/web/[code] */}
+      {/* Open Hero + Key Metrics Strip */}
       <header className="space-y-5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-[6px] border border-[#ff3d8b]/45 bg-[#2a1220]/85 px-2.5 py-1 font-mono text-xs font-semibold text-white">
+          <span className="inline-flex items-center rounded-[6px] border border-[#ff3d8b]/45 bg-[#2a1220]/85 px-2.5 py-1 font-sans text-[11px] font-semibold tracking-wide text-white">
             {standard.code} · {standard.regions.join(" / ")}
           </span>
-          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#22d3ee]">
+          <span className="ray-badge border border-white/10 px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-[#22d3ee]">
             Type: {isMandatory ? "Mandatory Law" : "Voluntary Framework"}
           </span>
-          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#e6e6e6]">
+          <span className="ray-badge border border-white/10 px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-[#e6e6e6]">
             {standard.latestVersion}
           </span>
-          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#d4d4d8]">
+          <span className="ray-badge border border-white/10 px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-[#d4d4d8]">
             {standard.keyControlMetric}
           </span>
-          <span className="ray-badge border border-[#59d499]/35 bg-[#59d499]/10 px-3 py-1 font-mono text-xs font-medium text-[#59d499]">
+          <span className="ray-badge border border-[#59d499]/35 bg-[#59d499]/10 px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-[#59d499]">
             {standard.group}
           </span>
         </div>
 
-        <h1 className="text-3xl font-normal tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+        <h1 className="font-sans text-4xl font-bold tracking-tight text-white sm:text-5xl">
           {standard.name}
         </h1>
 
         <div className="ray-card-edge max-w-4xl p-5 sm:p-6">
-          <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
+          <p className="font-sans text-[11px] font-semibold tracking-wide text-[#22d3ee] uppercase">
             Overview &amp; Purpose
           </p>
           <p className="mt-2 text-base leading-[1.7] text-[#e6e6e6] sm:text-lg">

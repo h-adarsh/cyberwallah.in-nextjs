@@ -320,7 +320,7 @@ export default function OwaspMobileRiskPage({
   params: Promise<{ code: string }>;
 }) {
   return (
-    <div className="mx-auto w-full px-4 pt-24 pb-16 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-5xl px-4 pt-8 pb-20 sm:px-6 lg:px-8">
       <Suspense
         fallback={
           <div className="ray-card p-6 text-base text-[#d4d4d8]">

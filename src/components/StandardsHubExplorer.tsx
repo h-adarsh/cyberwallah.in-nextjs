@@ -338,11 +338,11 @@ export default function StandardsHubExplorer() {
 
             return (
               <section key={group} aria-labelledby={`group-${group}`}>
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#1b1c1e] pb-2.5">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
                   <h2 id={`group-${group}`} className="text-lg font-semibold text-white sm:text-xl">
                     {group}
                   </h2>
-                  <span className="font-mono text-xs text-[#9c9c9d]">
+                  <span className="font-sans text-[11px] font-semibold tracking-wide text-slate-400">
                     {items.length} {items.length === 1 ? "standard" : "standards"}
                   </span>
                 </div>
@@ -353,11 +353,11 @@ export default function StandardsHubExplorer() {
                     return (
                       <article
                         key={standard.slug}
-                        className="ray-card-edge flex flex-col justify-between p-5 transition hover:border-[#36393f]"
+                        className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0b101b]/80 p-5 transition hover:border-cyan-500/30"
                       >
                         <div>
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="rounded-md border border-[#2a2c30] bg-[#121417] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#67e8f9]">
+                            <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-sans text-[11px] font-semibold tracking-wide text-[#67e8f9]">
                               {standard.code}
                             </span>
                             <span
@@ -555,7 +555,7 @@ export default function StandardsHubExplorer() {
               <div className="mt-3 space-y-2.5">
                 <div className="rounded-lg border border-[#22d3ee]/25 bg-[#22d3ee]/[0.05] p-3">
                   <div className="mb-1 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold text-[#67e8f9]">
+                    <span className="font-sans text-[11px] font-semibold tracking-wide text-[#67e8f9]">
                       {leftStandard.shortName}
                     </span>
                     <ShieldCheck className="h-3.5 w-3.5 text-[#22d3ee]" aria-hidden="true" />
@@ -565,7 +565,7 @@ export default function StandardsHubExplorer() {
 
                 <div className="rounded-lg border border-[#59d499]/25 bg-[#59d499]/[0.05] p-3">
                   <div className="mb-1 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] font-semibold text-[#9ae6b4]">
+                    <span className="font-sans text-[11px] font-semibold tracking-wide text-[#9ae6b4]">
                       {rightStandard.shortName}
                     </span>
                     <CheckCircle2 className="h-3.5 w-3.5 text-[#59d499]" aria-hidden="true" />

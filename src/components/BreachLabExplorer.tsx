@@ -257,7 +257,7 @@ export function BreachLabExplorer({ cases }: BreachLabExplorerProps) {
               <Link
                 key={item.slug}
                 href={`/cases/${item.slug}`}
-                className="ray-card ray-card-edge group flex h-full flex-col justify-between p-6 transition-all hover:-translate-y-0.5 hover:border-[#22d3ee]/45"
+                className="group flex h-full flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0b101b]/80 p-6 transition-all hover:-translate-y-0.5 hover:border-cyan-500/30"
               >
                 <div>
                   {/* Meta Header */}

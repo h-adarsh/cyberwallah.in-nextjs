@@ -914,7 +914,7 @@ export function TermDiagram({ diagramId, compact = false }: TermDiagramProps) {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#242527] bg-[#040506]">
+      <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#060911]">
         <DiagramSvg diagramId={diagramId} activeStep={activeStep} />
       </div>
 
@@ -924,7 +924,7 @@ export function TermDiagram({ diagramId, compact = false }: TermDiagramProps) {
             <p className="text-[12px] font-medium text-[#9c9c9d]">
               Click any step below to highlight it on the diagram
             </p>
-            <span className="font-mono text-[11px] text-[#6a6b6c]">
+            <span className="font-sans text-[11px] font-semibold tracking-wide text-slate-400">
               {activeStep === -1 ? "Full Overview" : `Step ${activeStep + 1} of ${totalSteps}`}
             </span>
           </div>

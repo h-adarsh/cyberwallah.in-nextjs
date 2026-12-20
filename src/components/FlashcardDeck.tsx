@@ -142,7 +142,7 @@ export function FlashcardDeck({
                 {current.term}
               </h3>
               {current.acronym && (
-                <p className="mt-1.5 font-mono text-xs text-[#22d3ee]">
+                <p className="mt-1.5 font-sans text-[11px] font-semibold tracking-wide text-[#22d3ee]">
                   {current.acronym}
                 </p>
               )}

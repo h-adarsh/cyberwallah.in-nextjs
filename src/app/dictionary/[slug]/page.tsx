@@ -131,11 +131,11 @@ async function DictionaryTermBody({
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"
-        className="mb-5 flex flex-wrap items-center gap-2 text-xs font-medium text-[#6a6b6c]"
+        className="mb-5 flex flex-wrap items-center gap-2 text-xs text-slate-400"
       >
         <Link
           href="/dictionary"
-          className="inline-flex items-center gap-1 text-[#9c9c9d] transition-colors hover:text-white"
+          className="inline-flex items-center gap-1 transition-colors hover:text-cyan-300"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Dictionary</span>
@@ -143,9 +143,9 @@ async function DictionaryTermBody({
         <span aria-hidden="true">/</span>
         <Link
           href={`/dictionary?letter=${term.letter}`}
-          className="font-mono text-[#9c9c9d] transition-colors hover:text-white"
+          className="transition-colors hover:text-cyan-300"
         >
-          Letter {term.letter}
+          {term.category}
         </Link>
         <span aria-hidden="true">/</span>
         <span className="text-white">{term.term}</span>
@@ -200,7 +200,7 @@ export default function DictionaryTermPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <article className="mx-auto w-full px-4 pt-24 pb-8 sm:px-6 lg:px-8">
+    <article className="mx-auto w-full max-w-5xl px-4 pt-8 pb-20 sm:px-6 lg:px-8">
       <Suspense
         fallback={
           <div className="ray-card p-8 text-sm text-[#9c9c9d]">

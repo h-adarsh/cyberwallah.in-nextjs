@@ -4,12 +4,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 
 export function SiteFooter() {
   return (
-    <footer
-      className="mt-16 border-t border-white/10"
-      style={{
-        backgroundColor: "var(--color-void-black)",
-      }}
-    >
+    <footer className="mt-16 border-t border-white/[0.08] bg-[#060911]">
       <div className="mx-auto max-w-7xl px-4 pt-6 pb-3 sm:px-6 lg:px-8">
         {/* Top Tier — Clean 2-Column Layout */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
@@ -27,7 +22,7 @@ export function SiteFooter() {
           {/* Right Column: 2 Compact Utility Columns */}
           <div className="grid grid-cols-2 gap-8 sm:gap-12">
             <div>
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white">
+              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
                 Platform
               </h2>
               <ul className="mt-2 space-y-1.5 text-sm text-[#9c9c9d]">
@@ -50,7 +45,7 @@ export function SiteFooter() {
             </div>
 
             <div>
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white">
+              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
                 License &amp; Notice
               </h2>
               <ul className="mt-2 space-y-1.5 text-sm text-[#9c9c9d]">

@@ -196,7 +196,7 @@ export function CurriculumRoadmapBrowser() {
                 {activeModule.id === "module-1" ? "MODULE 1" : "MODULE 2"} OUTCOME · HANDS-ON NETWORKING
               </span>
             </p>
-            <span className="font-mono text-xs text-[#9c9c9d]">
+            <span className="font-sans text-[11px] font-semibold tracking-wide text-slate-400">
               {activeModule.lessons.length} Lessons · {activeLabCount} Interactive Labs
             </span>
           </div>
@@ -250,7 +250,7 @@ export function CurriculumRoadmapBrowser() {
               <span>Interactive Labs Only</span>
             </button>
 
-            <span className="font-mono text-xs text-[#9c9c9d]">
+            <span className="font-sans text-[11px] font-semibold tracking-wide text-slate-400">
               Showing {filteredLessons.length} of {activeModule.lessons.length}
             </span>
           </div>
@@ -269,7 +269,7 @@ export function CurriculumRoadmapBrowser() {
                   >
                     <div className="max-w-4xl space-y-2">
                       <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-2.5 py-0.5 font-mono font-medium text-[#67e8f9]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold tracking-wide text-[#67e8f9]">
                           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                           Lesson {lesson.number}
                         </span>

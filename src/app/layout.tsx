@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 export const viewport: Viewport = {
   colorScheme: "dark",
-  themeColor: "#040506",
+  themeColor: "#060911",
 };
 
 export const metadata: Metadata = {
@@ -74,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className="h-full scroll-smooth antialiased"
       suppressHydrationWarning
     >
-      <body className="min-h-screen flex flex-col" suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col bg-[#060911]" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -88,8 +88,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <SiteHeader />
-        <main id="main-content" className="flex-1">
-          {children}
+        <main id="main-content" className="relative flex-1 overflow-x-clip bg-[#060911]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(ellipse_60%_55%_at_50%_0%,rgba(34,211,238,0.14),rgba(99,102,241,0.12)_48%,transparent_80%)]"
+          />
+          <div className="relative">{children}</div>
         </main>
         <SiteFooter />
       </body>

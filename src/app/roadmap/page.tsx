@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, Clock, Compass, ShieldAlert } from "lucide-react";
 
@@ -66,18 +67,44 @@ const PHASES = [
 
 export default function RoadmapPage() {
   return (
-    <div className="mx-auto w-full px-4 pt-24 pb-10 sm:px-6 lg:px-8">
-      <header className="mb-8 max-w-3xl">
-        <span className="ray-badge inline-flex items-center border border-[#2f3031] px-2.5 py-1 text-[11px] font-medium tracking-[0.07em] text-[#9c9c9d] uppercase">
-          cyberwallah.in · Product Vision
-        </span>
-        <h1 className="mt-3 text-3xl font-normal tracking-tight text-white sm:text-[42px] sm:leading-[1.12]">
-          The Cyberwallah 4-Phase Roadmap
-        </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[#9c9c9d] sm:text-base">
-          Building a full-fledged cybersecurity learning platform step by
-          step—starting with the essentials students need right now.
-        </p>
+    <div className="mx-auto w-full max-w-7xl px-4 pt-6 pb-16 sm:px-6 lg:px-8">
+      <nav
+        aria-label="Breadcrumb"
+        className="mb-5 flex flex-wrap items-center gap-2 text-xs text-slate-400"
+      >
+        <Link href="/" className="transition-colors hover:text-cyan-300">
+          Home
+        </Link>
+        <span aria-hidden="true">/</span>
+        <span className="text-white">Roadmap</span>
+      </nav>
+
+      <header className="mb-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <span className="mb-4 inline-flex items-center rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
+            cyberwallah.in · Product Vision
+          </span>
+          <h1 className="mb-4 font-sans text-4xl font-bold tracking-tight text-white sm:text-5xl">
+            The Cyberwallah 4-Phase Roadmap
+          </h1>
+          <p className="max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+            Building a full-fledged cybersecurity learning platform step by
+            step—starting with the essentials students need right now.
+          </p>
+        </div>
+
+        <div className="lg:col-span-6">
+          <div className="max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10 lg:ml-auto lg:max-w-lg">
+            <Image
+              src="/images/heroes/roadmap-hero.png"
+              alt="Floating isometric stepping stones path leading from beginner laptop and Wi-Fi router through security lock to summit flag"
+              width={2688}
+              height={1512}
+              priority
+              className="h-auto w-full object-cover"
+            />
+          </div>
+        </div>
       </header>
 
       <div className="grid gap-5 lg:grid-cols-2">
@@ -107,13 +134,13 @@ export default function RoadmapPage() {
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="font-mono text-xs font-medium text-white">
+                  <span className="font-sans text-[11px] font-semibold tracking-wide text-white">
                     {item.phase}
                   </span>
                 </div>
                 <span
-                  className={`ray-badge px-2.5 py-0.5 font-mono text-[11px] font-medium ${
-                    isLive ? "text-[#59d499]" : "text-[#9c9c9d]"
+                  className={`ray-badge px-2.5 py-0.5 font-sans text-[11px] font-semibold tracking-wide ${
+                    isLive ? "text-[#59d499]" : "text-slate-400"
                   }`}
                 >
                   {item.status}

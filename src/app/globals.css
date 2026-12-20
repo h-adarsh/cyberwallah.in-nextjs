@@ -4,16 +4,16 @@
 :root {
   color-scheme: dark;
 
-  /* Raycast Void/Ink/Obsidian Monochrome Hierarchy + Cyberpunk Teen Accents */
-  --color-void-black: #040506;
-  --color-ink: #07080a;
-  --color-obsidian: #111214;
-  --color-graphite: #1b1c1e;
-  --color-smoke: #6a6b6c;
-  --color-ash: #9c9c9d;
+  /* Cyberwallah Deep-Space Navy Hierarchy + Cyan / Indigo Accents */
+  --color-void-black: #060911;
+  --color-ink: #0b101b;
+  --color-obsidian: #111827;
+  --color-graphite: #161f30;
+  --color-smoke: #64748b;
+  --color-ash: #94a3b8;
   --color-mist: #e6e6e6;
   --color-iron: #454647;
-  --color-slate: #363739;
+  --color-slate: #263147;
   --color-pure-white: #ffffff;
 
   /* Cyberpunk Youth Accents (rationed for logo, hero art, badges & subtle tints) */
@@ -51,8 +51,8 @@
     rgba(0, 0, 0, 0.03) 0px 7px 3px 0px,
     rgba(0, 0, 0, 0.25) 0px 4px 4px 0px;
 
-  accent-color: var(--color-cyber-pink);
-  scrollbar-color: #2f3031 #040506;
+  accent-color: var(--color-cyber-cyan);
+  scrollbar-color: #263147 #060911;
 }
 
 @theme inline {
@@ -95,18 +95,25 @@
   white-space: nowrap !important;
 }
 
-/* Raycast signature tactile key-cap surface */
+/* Frosted-dark Cyberwallah card surface */
 .ray-card {
-  background-color: var(--color-ink);
+  background-color: rgba(11, 16, 27, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
-  box-shadow: var(--shadow-key-card);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset,
+    rgba(0, 0, 0, 0.32) 0px 8px 24px -12px;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
 }
 
 .ray-card-edge {
-  background-color: transparent;
-  border: 1px solid var(--color-slate);
+  background-color: rgba(11, 16, 27, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
+  backdrop-filter: blur(12px);
   box-shadow: rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 /* Raycast recessed input well */
@@ -210,11 +217,11 @@
   background-color: rgba(255, 255, 255, 0.07);
 }
 
-/* Dramatic Cyberpunk Hero Gradient Geometry over Void Black (#040506) */
+/* Atmospheric Hero Gradient over Deep-Space Navy (#060911) */
 .ray-cyber-hero {
   position: relative;
   overflow: hidden;
-  background-color: var(--color-void-black);
+  background-color: transparent;
 }
 
 .ray-cyber-hero::before {
@@ -224,9 +231,9 @@
   height: 150%;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 52% 60% at 50% 24%, rgba(34, 211, 238, 0.22), rgba(20, 60, 163, 0.26) 45%, rgba(4, 5, 6, 0) 74%),
-    radial-gradient(ellipse 42% 48% at 24% 36%, rgba(255, 61, 139, 0.24), rgba(4, 5, 6, 0) 70%),
-    radial-gradient(ellipse 38% 45% at 78% 30%, rgba(168, 85, 247, 0.22), rgba(4, 5, 6, 0) 72%);
+    radial-gradient(ellipse 58% 60% at 50% 18%, rgba(34, 211, 238, 0.2), rgba(99, 102, 241, 0.18) 46%, rgba(6, 9, 17, 0) 76%),
+    radial-gradient(ellipse 40% 44% at 24% 32%, rgba(255, 61, 139, 0.14), rgba(6, 9, 17, 0) 70%),
+    radial-gradient(ellipse 38% 45% at 78% 28%, rgba(168, 85, 247, 0.16), rgba(6, 9, 17, 0) 72%);
   filter: blur(42px);
 }
 

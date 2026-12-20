@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -92,23 +93,30 @@ export default async function CaseStoryPage({
   };
 
   return (
-    <article className="mx-auto w-full space-y-10 px-4 pt-24 pb-14 sm:px-6 lg:px-8">
+    <article className="mx-auto w-full max-w-5xl space-y-10 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(techArticleJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        {/* Breadcrumb — matches /standards/[slug] */}
+        {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6a6b6c]"
+          className="mb-5 flex flex-wrap items-center gap-2 text-xs text-slate-400"
         >
           <Link
             href="/cases"
-            className="text-[#9c9c9d] transition-colors hover:text-white"
+            className="transition-colors hover:text-cyan-300"
           >
-            Real-World Breach Lab
+            Cases
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link
+            href={`/cases?vector=${encodeURIComponent(item.vector)}`}
+            className="transition-colors hover:text-cyan-300"
+          >
+            {item.vector}
           </Link>
           <span aria-hidden="true">/</span>
           <span className="text-white">{item.title}</span>
@@ -205,6 +213,19 @@ export default async function CaseStoryPage({
             </p>
           </div>
         </section>
+
+        {item.storyboardImage && (
+          <div className="my-8 overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10">
+            <Image
+              src={item.storyboardImage}
+              alt={`Visual breach storyboard for ${item.title}`}
+              width={2000}
+              height={1125}
+              priority
+              className="h-auto w-full object-cover"
+            />
+          </div>
+        )}
 
         {/* Full-Width Interactive Kill-Chain Diagram */}
         <CaseAttackDiagram diagram={item.diagram} />

@@ -13,20 +13,20 @@ export const metadata: Metadata = {
 
 export default function LicensePage() {
   return (
-    <div className="mx-auto max-w-4xl space-y-8 px-4 pt-24 pb-16 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-4xl space-y-8 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9c9c9d] transition-colors hover:text-white"
+        className="inline-flex items-center gap-1.5 text-xs text-slate-400 transition-colors hover:text-cyan-300"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         <span>Back to Home</span>
       </Link>
 
       <header className="space-y-3">
-        <span className="inline-flex items-center rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#67e8f9]">
+        <span className="inline-flex items-center rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
           Notice &amp; Licensing
         </span>
-        <h1 className="text-3xl font-normal tracking-tight text-white sm:text-4xl">
+        <h1 className="font-sans text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Educational Disclaimer &amp; License
         </h1>
       </header>

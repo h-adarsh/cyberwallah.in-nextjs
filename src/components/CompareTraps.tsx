@@ -98,7 +98,7 @@ export function CompareTraps({ onOpenTermSlug }: CompareTrapsProps) {
                 key={slug}
                 type="button"
                 onClick={() => onOpenTermSlug(slug)}
-                className="ray-btn-dark px-2.5 py-1 font-mono text-xs"
+                className="ray-btn-dark px-2.5 py-1 font-sans text-[11px] font-semibold tracking-wide"
               >
                 {slug}
               </button>

@@ -48,15 +48,15 @@ export default function HomePage() {
         }}
       />
       {/* Clean Minimal Purpose Hero */}
-      <section className="ray-cyber-hero border-b border-[#1b1c1e]">
-        <div className="relative z-10 mx-auto w-full px-4 pt-24 pb-10 sm:px-6 sm:pt-24 sm:pb-12 lg:px-8">
+      <section className="ray-cyber-hero border-b border-white/[0.08]">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-12 pb-12 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-3.5 py-1 text-xs font-medium text-[#67e8f9]">
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
               <span aria-hidden="true">👋</span>
               <span>Welcome to your cybersecurity companion</span>
             </span>
 
-            <h1 className="mt-4 text-4xl font-normal tracking-[0.004em] leading-[1.12] text-white sm:text-5xl lg:text-[54px]">
+            <h1 className="mb-4 font-sans text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl">
               Learn Cybersecurity
               <br className="hidden sm:inline" />{" "}
               <span className="bg-gradient-to-r from-[#22d3ee] via-[#93c5fd] to-white bg-clip-text text-transparent">
@@ -64,24 +64,24 @@ export default function HomePage() {
               </span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-2xl text-base font-normal leading-[1.7] text-[#d4d4d8] sm:text-lg">
+            <p className="mx-auto mb-7 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
               In India, a wallah is a craftsperson who knows their trade inside out.
               Cyberwallah.in translates complex security, networking, OWASP risks, and
               compliance standards into plain-English mental models—built for students
               and future defenders.
             </p>
 
-            <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 href="/dictionary"
-                className="ray-btn-mist inline-flex min-h-[44px] w-full items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110 sm:w-auto"
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 <span>Open A–Z Dictionary</span>
               </Link>
               <Link
                 href="/learn"
-                className="ray-btn-dark inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#2f3031] px-5 py-2.5 text-sm font-medium text-[#e4e4e7] transition hover:text-white sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08] hover:text-white sm:w-auto"
               >
                 <GraduationCap className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
                 <span>Start Guided Learning</span>
@@ -89,7 +89,7 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/roadmap"
-                className="ray-btn-dark inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-[#2f3031] px-5 py-2.5 text-sm font-medium text-[#e4e4e7] transition hover:text-white sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08] hover:text-white sm:w-auto"
               >
                 <Map className="h-4 w-4 text-[#ff3d8b]" aria-hidden="true" />
                 <span>Follow the Roadmap</span>
@@ -99,7 +99,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="mx-auto w-full space-y-12 px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+      <div className="mx-auto w-full max-w-7xl space-y-12 px-4 pt-10 pb-20 sm:px-6 lg:px-8">
         {/* About Cyberwallah */}
         <section id="about" aria-labelledby="purpose-heading" className="scroll-mt-24 space-y-5">
           <div className="max-w-2xl">
@@ -295,14 +295,14 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href={`/learn/${MODULE_1_LESSONS[0].slug}`}
-                  className="ray-btn-mist inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
                 >
                   <span>Start Lesson 1.1</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/learn"
-                  className="ray-btn-dark inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08]"
                 >
                   <span>Explore Syllabus</span>
                 </Link>
@@ -331,14 +331,14 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/cases"
-                  className="ray-btn-mist inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
                 >
                   <span>Open Breach Lab</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/cases?region=India"
-                  className="ray-btn-dark inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08]"
                 >
                   <span>India Focus Cases</span>
                 </Link>

@@ -90,7 +90,7 @@ export function OwaspHubExplorer() {
         }}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="ray-badge border border-[#2f3031] px-2.5 py-1 font-mono text-xs font-medium text-[#ff3d8b]">
+          <span className="ray-badge border border-white/10 px-2.5 py-1 font-sans text-[11px] font-semibold tracking-wide text-[#ff86b7]">
             {activeTrack.badge}
           </span>
           <span className="text-xs text-[#9c9c9d]">
@@ -137,7 +137,7 @@ export function OwaspHubExplorer() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="inline-flex h-8 min-w-[48px] items-center justify-center rounded-[6px] px-2.5 font-mono text-xs font-semibold text-white"
+                      className="inline-flex h-8 min-w-[48px] items-center justify-center rounded-[6px] px-2.5 font-sans text-[11px] font-semibold tracking-wide text-white"
                       style={{
                         backgroundColor: "rgba(42, 18, 32, 0.85)",
                         border: "1px solid rgba(255, 61, 139, 0.45)",

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function OwaspDockerTop10Page() {
   return (
-    <div className="mx-auto w-full space-y-12 px-4 pt-24 pb-16 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-7xl space-y-12 px-4 pt-10 pb-20 sm:px-6 lg:px-8">
       {/* Breadcrumb */}
       <nav
         aria-label="Breadcrumb"

@@ -490,7 +490,7 @@ export function DictionaryExplorer() {
     <section
       id="dictionary-studio"
       aria-labelledby="dictionary-heading"
-      className="mx-auto w-full scroll-mt-6 px-4 py-8 sm:px-6 lg:px-8"
+      className="w-full scroll-mt-6"
     >
       {/* Mode Switcher + Progress Pill */}
       <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
@@ -936,7 +936,7 @@ export function DictionaryExplorer() {
               return (
                 <article
                   key={item.slug}
-                  className="ray-card group relative flex flex-col justify-between p-5 transition-all hover:-translate-y-0.5 hover:border-[#22d3ee]/45 has-[>button:focus-visible]:outline-2 has-[>button:focus-visible]:outline-[#22d3ee]"
+                  className="ray-card group relative flex flex-col justify-between p-5 transition-all hover:-translate-y-0.5 hover:border-cyan-500/30 has-[>button:focus-visible]:outline-2 has-[>button:focus-visible]:outline-[#22d3ee]"
                   style={
                     isSelected
                       ? {
@@ -958,14 +958,14 @@ export function DictionaryExplorer() {
                     {/* Top Metadata & Quick Actions */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="ray-badge inline-flex h-6 w-6 items-center justify-center font-mono text-xs font-semibold text-white">
+                        <span className="ray-badge inline-flex h-6 w-6 items-center justify-center font-sans text-[11px] font-semibold tracking-wide text-white">
                           {item.letter}
                         </span>
-                        <span className="rounded-[5px] border border-[#2f3031] bg-[#111214] px-2 py-0.5 text-xs font-medium text-[#d4d4d8]">
+                        <span className="rounded-[5px] border border-white/10 bg-white/[0.04] px-2 py-0.5 font-sans text-[11px] font-semibold tracking-wide text-[#d4d4d8]">
                           {item.category}
                         </span>
                         {item.owaspRef && (
-                          <span className="rounded-[5px] border border-[#ff3d8b]/35 bg-[#2a1220]/70 px-2 py-0.5 font-mono text-xs font-medium text-[#ff3d8b]">
+                          <span className="rounded-[5px] border border-[#ff3d8b]/35 bg-[#2a1220]/70 px-2 py-0.5 font-sans text-[11px] font-semibold tracking-wide text-[#ff86b7]">
                             {item.owaspRef}
                           </span>
                         )}
@@ -1009,7 +1009,7 @@ export function DictionaryExplorer() {
                         {item.term}
                       </h3>
                       {item.acronym && (
-                        <p className="mt-0.5 font-mono text-xs text-[#9c9c9d]">
+                        <p className="mt-0.5 font-sans text-[11px] font-semibold tracking-wide text-slate-400">
                           {item.acronym}
                         </p>
                       )}
@@ -1022,28 +1022,28 @@ export function DictionaryExplorer() {
                   </div>
 
                   {/* Card Footer Pills + Open Trigger */}
-                  <div className="pointer-events-none relative mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#1b1c1e] pt-3.5">
+                  <div className="pointer-events-none relative mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] pt-3.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       {item.diagramId && (
-                        <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-2 py-0.5 font-mono text-[11px] text-[#22d3ee]">
+                        <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-2 py-0.5 font-sans text-[11px] font-semibold tracking-wide text-[#22d3ee]">
                           <Sparkles className="h-3 w-3" aria-hidden="true" />
                           Diagram
                         </span>
                       )}
                       {item.commandSnippet && (
-                        <span className="inline-flex items-center gap-1 rounded-[5px] border border-[#2f3031] bg-[#111214] px-2 py-0.5 font-mono text-[11px] text-[#e6e6e6]">
+                        <span className="inline-flex items-center gap-1 rounded-[5px] border border-white/10 bg-white/[0.04] px-2 py-0.5 font-sans text-[11px] font-semibold tracking-wide text-[#e6e6e6]">
                           <Terminal className="h-3 w-3 text-[#59d499]" aria-hidden="true" />
                           CLI
                         </span>
                       )}
                       {!item.diagramId && !item.commandSnippet && item.techTags?.[0] && (
-                        <span className="rounded-[5px] border border-[#2f3031] bg-[#111214] px-2 py-0.5 font-mono text-[11px] text-[#9c9c9d]">
+                        <span className="rounded-[5px] border border-white/10 bg-white/[0.04] px-2 py-0.5 font-sans text-[11px] font-semibold tracking-wide text-slate-400">
                           {item.techTags[0]}
                         </span>
                       )}
                     </div>
 
-                    <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#9c9c9d] transition-colors group-hover:text-white">
+                    <span className="inline-flex items-center gap-1 font-sans text-[11px] font-semibold tracking-wide text-slate-300 transition-colors group-hover:text-white">
                       <span>Quick View</span>
                       <ArrowRight className="h-3.5 w-3.5 text-[#22d3ee]" aria-hidden="true" />
                     </span>
@@ -1079,7 +1079,7 @@ export function DictionaryExplorer() {
       {isInspectorOpen && activeTerm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#060911]/80 backdrop-blur-sm"
             onClick={() => closeInspector(true)}
             aria-hidden="true"
           />
@@ -1090,10 +1090,10 @@ export function DictionaryExplorer() {
             role="dialog"
             aria-modal="true"
             aria-label={`${activeTerm.term} quick view`}
-            className="relative z-10 flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#2f3031] bg-[#090a0c] shadow-2xl outline-none"
+            className="relative z-10 flex max-h-[84vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0b101b] shadow-2xl outline-none"
           >
             {/* Sticky Popup Header */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1b1c1e] bg-[#0b0c0e]/95 px-4 py-3 backdrop-blur-md sm:px-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#0b101b]/95 px-4 py-3 backdrop-blur-md sm:px-5">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -1120,7 +1120,7 @@ export function DictionaryExplorer() {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
                 {activeFilteredIndex >= 0 && (
-                  <span className="ml-1 font-mono text-xs text-[#9c9c9d]">
+                  <span className="ml-1 font-sans text-[11px] font-semibold tracking-wide text-slate-400">
                     {activeFilteredIndex + 1} / {filteredTerms.length}
                   </span>
                 )}

@@ -8,8 +8,9 @@ import { CyberwallahLogo } from "@/components/CyberwallahLogo";
 
 const NAV_ITEMS = [
   { href: "/learn", label: "Learn" },
+  { href: "/basics", label: "Basics" },
   { href: "/dictionary", label: "Dictionary" },
-  { href: "/owasp", label: "OWASP Hub" },
+  { href: "/owasp", label: "OWASP" },
   { href: "/standards", label: "Standards" },
   { href: "/cases", label: "Cases" },
   { href: "/diagrams", label: "Diagrams" },
@@ -21,6 +22,9 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isActive = (href: string) => {
+    if (href === "/basics") {
+      return pathname === "/basics" || pathname.startsWith("/basics/");
+    }
     if (href === "/dictionary") {
       return (
         pathname === "/dictionary" ||
@@ -45,7 +49,7 @@ export function SiteHeader() {
         {/* Frosted Inline Navigation Links */}
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-1.5 whitespace-nowrap lg:flex xl:gap-2"
+          className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-5"
         >
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.href);
@@ -54,7 +58,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-lg px-2.5 py-1.5 text-[13px] font-medium tracking-[0.008em] transition-colors ${
+                className={`rounded-lg px-2 py-1.5 text-[13px] font-medium tracking-[0.008em] transition-colors ${
                   active
                     ? "bg-white/[0.08] text-white ring-1 ring-[#22d3ee]/30"
                     : "text-slate-300 hover:bg-white/[0.05] hover:text-white"
