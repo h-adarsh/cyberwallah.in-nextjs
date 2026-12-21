@@ -40,7 +40,7 @@ export function SocialLinks({ className = "flex items-center gap-2" }: { classNa
           rel="noopener noreferrer"
           aria-label={item.label}
           title={item.label}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#18181b] text-[#9c9c9d] transition hover:border-[#22d3ee]/50 hover:text-white"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#18181b] text-[#9c9c9d] transition hover:border-[#22d3ee]/50 hover:text-white"
         >
           {item.icon}
         </a>

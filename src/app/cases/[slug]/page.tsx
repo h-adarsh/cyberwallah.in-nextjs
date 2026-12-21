@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -17,9 +16,12 @@ import {
 import { CaseArtifactInspector } from "@/components/CaseArtifactInspector";
 import { CaseAttackDiagram } from "@/components/CaseAttackDiagram";
 import CopyLinkButton from "@/components/CopyLinkButton";
+import { ImageLightbox } from "@/components/ImageLightbox";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { InlineCodeText } from "@/components/InlineCodeText";
 import { CYBER_CASES, getCaseBySlug } from "@/data/cases";
 import { getTermBySlug } from "@/data/glossary";
+import { getImageDimensions, toOgImagePath } from "@/data/image-dimensions";
 import { getStandardBySlug } from "@/data/standards";
 
 export const dynamicParams = false;
@@ -38,11 +40,35 @@ export async function generateMetadata({
   if (!item) {
     return { title: "Case Study Not Found" };
   }
+  const ogImage = item.storyboardImage
+    ? toOgImagePath(item.storyboardImage)
+    : "/og/heroes/cases-hero.jpg";
+
   return {
     title: item.title,
     description: item.hook,
     alternates: {
       canonical: `https://cyberwallah.in/cases/${item.slug}`,
+    },
+    openGraph: {
+      title: item.title,
+      description: item.hook,
+      url: `https://cyberwallah.in/cases/${item.slug}`,
+      type: "article",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 675,
+          alt: `Visual breach storyboard for ${item.title}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: item.title,
+      description: item.hook,
+      images: [ogImage],
     },
   };
 }
@@ -66,11 +92,17 @@ export default async function CaseStoryPage({
       : null;
 
   const standard = getStandardBySlug(item.standardSlug);
+  const ogImageUrl = `https://cyberwallah.in${
+    item.storyboardImage
+      ? toOgImagePath(item.storyboardImage)
+      : "/og/heroes/cases-hero.jpg"
+  }`;
   const techArticleJsonLd = {
     "@context": "https://schema.org",
     "@type": "TechArticle",
     headline: item.title,
     description: item.hook,
+    image: ogImageUrl,
     url: `https://cyberwallah.in/cases/${item.slug}`,
     author: {
       "@type": "Organization",
@@ -91,6 +123,11 @@ export default async function CaseStoryPage({
       "@id": `https://cyberwallah.in/cases/${item.slug}`,
     },
   };
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Cases", url: "https://cyberwallah.in/cases" },
+    { name: item.title, url: `https://cyberwallah.in/cases/${item.slug}` },
+  ]);
 
   return (
     <article className="mx-auto w-full max-w-5xl space-y-10 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
@@ -100,6 +137,7 @@ export default async function CaseStoryPage({
             __html: JSON.stringify(techArticleJsonLd).replace(/</g, "\\u003c"),
           }}
         />
+        <JsonLdScript data={breadcrumbJsonLd} />
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
@@ -214,18 +252,24 @@ export default async function CaseStoryPage({
           </div>
         </section>
 
-        {item.storyboardImage && (
-          <div className="my-8 overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10">
-            <Image
-              src={item.storyboardImage}
-              alt={`Visual breach storyboard for ${item.title}`}
-              width={2000}
-              height={1125}
-              priority
-              className="h-auto w-full object-cover"
-            />
-          </div>
-        )}
+        {item.storyboardImage && (() => {
+          const dims = getImageDimensions(item.storyboardImage);
+          return (
+            <div className="my-8 overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10">
+              <ImageLightbox
+                src={item.storyboardImage}
+                alt={`Visual breach storyboard for ${item.title}`}
+                width={dims.width}
+                height={dims.height}
+                caption={`Visual breach storyboard — ${item.title}`}
+                loading="lazy"
+                decoding="async"
+                imageClassName="h-auto w-full object-cover"
+                buttonAriaLabel={`Zoom breach storyboard for ${item.title}`}
+              />
+            </div>
+          );
+        })()}
 
         {/* Full-Width Interactive Kill-Chain Diagram */}
         <CaseAttackDiagram diagram={item.diagram} />
@@ -233,7 +277,7 @@ export default async function CaseStoryPage({
         {/* Two-Column Story + Interactive Lab Grid */}
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Left Column: Narrative Story & Timeline */}
-          <div className="space-y-8 lg:col-span-7">
+          <div className="min-w-0 space-y-8 lg:col-span-7">
             {/* Section 1: The Setup */}
             <section
               aria-labelledby="setup-heading"
@@ -297,7 +341,7 @@ export default async function CaseStoryPage({
           </div>
 
           {/* Right Column: Hands-On Artifact Inspector, Key Takeaway & Links */}
-          <div className="space-y-8 lg:col-span-5">
+          <div className="min-w-0 space-y-8 lg:col-span-5">
             <CaseArtifactInspector artifact={item.artifact} />
 
             <section className="rounded-2xl border border-[#22d3ee]/25 bg-[#22d3ee]/8 p-6">

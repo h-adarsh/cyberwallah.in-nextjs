@@ -53,7 +53,7 @@ export const NETWORK_MODULE_1_SECTIONS: NetworkBeginnerSection[] = [
     title: "How Data Travels",
     cardSummary:
       "Follow a message from tapping Send through Wi-Fi routers and undersea fiber cables to a real server.",
-    image: "/images/networks/how-data-travels.png",
+    image: "/images/networks/how-data-travels.webp",
     imageAlt:
       "Beginner illustration showing a message wrapped as digital envelopes traveling from a laptop through a Wi-Fi router, undersea cables, internet routers, and a website server",
     intro:
@@ -103,7 +103,7 @@ export const NETWORK_MODULE_1_SECTIONS: NetworkBeginnerSection[] = [
     title: "IP Address vs. MAC Address",
     cardSummary:
       "Understand your permanent hardware passport (MAC) and your temporary Wi-Fi room number (IP & DHCP).",
-    image: "/images/networks/ip-and-mac-address.png",
+    image: "/images/networks/ip-and-mac-address.webp",
     imageAlt:
       "Beginner illustration comparing a permanent factory MAC passport card with a temporary 192.168.1.3 hotel room IP address handed out by a DHCP Wi-Fi router",
     intro:
@@ -154,7 +154,7 @@ export const NETWORK_MODULE_1_SECTIONS: NetworkBeginnerSection[] = [
     title: "Ports & Sockets",
     cardSummary:
       "See how IP addresses find the building while ports (80, 443, 22) route data to the right app door.",
-    image: "/images/networks/ports-and-sockets.png",
+    image: "/images/networks/ports-and-sockets.webp",
     imageAlt:
       "Beginner illustration of a building marked with an IP address and numbered doors for Port 80 HTTP, padlocked Port 443 HTTPS, and Port 22 SSH",
     intro:
@@ -204,7 +204,7 @@ export const NETWORK_MODULE_1_SECTIONS: NetworkBeginnerSection[] = [
     title: "How a Connection Happens: TCP vs. UDP",
     cardSummary:
       "Compare TCP's polite phone call with UDP's fast paper airplanes—and how floods target handshakes.",
-    image: "/images/networks/tcp-vs-udp.png",
+    image: "/images/networks/tcp-vs-udp.webp",
     imageAlt:
       "Beginner split illustration comparing TCP as a three-step phone call delivering numbered packets in order against UDP throwing fast paper airplanes",
     intro:
@@ -254,7 +254,7 @@ export const NETWORK_MODULE_1_SECTIONS: NetworkBeginnerSection[] = [
     title: "The OSI Layers & Where Security Lives",
     cardSummary:
       "Tour the 7-floor internet building model and see how firewalls and encryption lock multiple floors.",
-    image: "/images/networks/osi-layers-security.png",
+    image: "/images/networks/osi-layers-security.webp",
     imageAlt:
       "Beginner cutaway illustration of a 7-floor building representing OSI layers, showing top app firewalls, middle encryption locks, and bottom network switches",
     intro:
@@ -305,7 +305,7 @@ export const NETWORK_MODULE_1_SECTIONS: NetworkBeginnerSection[] = [
     title: "HTTP vs. HTTPS",
     cardSummary:
       "Learn the difference between an open postcard (HTTP) and a padlocked safe (HTTPS) on public Wi-Fi.",
-    image: "/images/networks/http-vs-https.png",
+    image: "/images/networks/http-vs-https.webp",
     imageAlt:
       "Beginner comparison illustration showing HTTP as an open postcard readable by snoopers versus HTTPS as a locked steel safe verified by a TLS certificate",
     intro:
@@ -358,7 +358,7 @@ export const NETWORK_MODULE_2_SECTIONS: NetworkBeginnerSection[] = [
     title: "How DNS Works",
     cardSummary:
       "Discover how the internet's giant phonebook turns easy website names like youtube.com into IP numbers in milliseconds.",
-    image: "/images/networks/how-dns-works.png",
+    image: "/images/networks/how-dns-works.webp",
     imageAlt:
       "Beginner illustration showing a browser asking a giant DNS Phonebook server to look up youtube.com and returning IP 142.250.195.46 in milliseconds",
     intro:
@@ -408,7 +408,7 @@ export const NETWORK_MODULE_2_SECTIONS: NetworkBeginnerSection[] = [
     title: "Switches vs. Routers vs. NAT",
     cardSummary:
       "Learn how switches connect one room, routers connect the world, and NAT lets all your home devices share one public IP.",
-    image: "/images/networks/switches-routers-nat.png",
+    image: "/images/networks/switches-routers-nat.webp",
     imageAlt:
       "Beginner illustration showing a local room switch, a front-door router, and NAT mapping private 192.168.1.x devices behind one shared public IP street address",
     intro:
@@ -459,7 +459,7 @@ export const NETWORK_MODULE_2_SECTIONS: NetworkBeginnerSection[] = [
     title: "Firewalls Explained",
     cardSummary:
       "See how a firewall acts as a digital security guard—checking every packet against a rule list before letting it inside.",
-    image: "/images/networks/firewalls-explained.png",
+    image: "/images/networks/firewalls-explained.webp",
     imageAlt:
       "Beginner illustration of a friendly firewall shield guard at a fortress gate allowing clean Port 443 web packets and blocking suspicious Port 22 traffic",
     intro:
@@ -509,7 +509,7 @@ export const NETWORK_MODULE_2_SECTIONS: NetworkBeginnerSection[] = [
     title: "Proxies & VPNs",
     cardSummary:
       "Understand the difference between a proxy (a middleman for one app) and a VPN (an encrypted tunnel for everything).",
-    image: "/images/networks/proxies-and-vpns.png",
+    image: "/images/networks/proxies-and-vpns.webp",
     imageAlt:
       "Beginner split illustration comparing a single-app proxy middleman mask against a full-device encrypted VPN tunnel across public cafe Wi-Fi",
     intro:
@@ -559,7 +559,7 @@ export const NETWORK_MODULE_2_SECTIONS: NetworkBeginnerSection[] = [
     title: "Ping & Traceroute",
     cardSummary:
       "Learn how two simple tools check if a server is awake (Ping) and reveal every router stop along the road (Traceroute).",
-    image: "/images/networks/ping-and-traceroute.png",
+    image: "/images/networks/ping-and-traceroute.webp",
     imageAlt:
       "Beginner illustration showing Ping as an echo sonar check returning 15ms and Traceroute mapping Hop 1, Hop 2, Hop 3, and Hop 4 routers along a road",
     intro:
@@ -609,7 +609,7 @@ export const NETWORK_MODULE_2_SECTIONS: NetworkBeginnerSection[] = [
     title: "Common Network Attacks",
     cardSummary:
       "See how DDoS, Man-in-the-Middle, and Port Scanning work visually—and which defenses stop each one.",
-    image: "/images/networks/common-network-attacks.png",
+    image: "/images/networks/common-network-attacks.webp",
     imageAlt:
       "Beginner three-panel cartoon illustration showing DDoS floods stopped by rate limits, Man-in-the-Middle spies stopped by HTTPS, and Port Scans stopped by firewalls",
     intro:
@@ -662,7 +662,7 @@ export const NETWORK_MODULE_3_SECTIONS: NetworkBeginnerSection[] = [
     title: "Public vs. Private IP Addresses",
     cardSummary:
       "Learn why your home devices use private 192.168.x.x numbers inside while the outside internet only sees one public IP.",
-    image: "/images/networks/public-vs-private-ip.png",
+    image: "/images/networks/public-vs-private-ip.webp",
     imageAlt:
       "Beginner illustration comparing private inside home IP addresses (192.168.1.2, .3, .4) with one shared public street address IP (203.0.113.10) outside",
     intro:
@@ -712,7 +712,7 @@ export const NETWORK_MODULE_3_SECTIONS: NetworkBeginnerSection[] = [
     title: "Wi-Fi Security Locks",
     cardSummary:
       "See how Wi-Fi travels through the air and which security locks (WPA2 and WPA3) keep neighbors from peeking at your data.",
-    image: "/images/networks/wifi-security-wpa2-wpa3.png",
+    image: "/images/networks/wifi-security-wpa2-wpa3.webp",
     imageAlt:
       "Beginner comparison illustration of Open Wi-Fi, WPA2 with a silver padlock, and WPA3 with a glowing golden super-shield padlock",
     intro:
@@ -762,7 +762,7 @@ export const NETWORK_MODULE_3_SECTIONS: NetworkBeginnerSection[] = [
     title: "Bandwidth vs. Latency",
     cardSummary:
       "Understand the difference between how much data fits on the road (Bandwidth) and how fast a reply arrives (Latency).",
-    image: "/images/networks/bandwidth-vs-latency.png",
+    image: "/images/networks/bandwidth-vs-latency.webp",
     imageAlt:
       "Beginner split illustration comparing wide 4-lane Bandwidth highway capacity against one fast car measuring 15ms Latency",
     intro:
@@ -812,7 +812,7 @@ export const NETWORK_MODULE_3_SECTIONS: NetworkBeginnerSection[] = [
     title: "Cookies & Sessions",
     cardSummary:
       "Discover how websites hand you a tiny digital wristband (a cookie) so you stay logged in as you click from page to page.",
-    image: "/images/networks/cookies-and-sessions.png",
+    image: "/images/networks/cookies-and-sessions.webp",
     imageAlt:
       "Beginner three-stage illustration showing logging in, receiving a golden VIP session cookie wristband, and returning seamlessly while a shield blocks session spies",
     intro:
@@ -862,7 +862,7 @@ export const NETWORK_MODULE_3_SECTIONS: NetworkBeginnerSection[] = [
     title: "Encryption Basics: Symmetric vs. Asymmetric",
     cardSummary:
       "Learn the two key-locking tricks behind HTTPS and private messaging—one shared key vs. a public padlock and private key.",
-    image: "/images/networks/encryption-basics.png",
+    image: "/images/networks/encryption-basics.webp",
     imageAlt:
       "Beginner split illustration comparing symmetric encryption (one shared golden key) with asymmetric encryption (blue public padlock plus secret coral private key)",
     intro:
@@ -912,7 +912,7 @@ export const NETWORK_MODULE_3_SECTIONS: NetworkBeginnerSection[] = [
     title: "What Happens When You Type a URL",
     cardSummary:
       "Tie Modules 1, 2, and 3 together by following one single click from typing a website name to seeing the page load.",
-    image: "/images/networks/what-happens-url.png",
+    image: "/images/networks/what-happens-url.webp",
     imageAlt:
       "Beginner five-step journey illustration showing URL click moving through DNS phonebook, TCP handshake, HTTPS lock, firewall gate, and happy website server",
     intro:

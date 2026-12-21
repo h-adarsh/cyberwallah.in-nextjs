@@ -504,7 +504,7 @@ export function DictionaryExplorer() {
             role="tab"
             aria-selected={mode === "dictionary"}
             onClick={() => setMode("dictionary")}
-            className={`inline-flex min-h-[38px] items-center gap-2 px-3.5 text-[13px] ${
+            className={`inline-flex min-h-[40px] items-center gap-2 px-3.5 text-[13px] ${
               mode === "dictionary" ? "ray-btn-mist" : "ray-btn-dark"
             }`}
           >
@@ -517,7 +517,7 @@ export function DictionaryExplorer() {
             role="tab"
             aria-selected={mode === "flashcards"}
             onClick={() => setMode("flashcards")}
-            className={`inline-flex min-h-[38px] items-center gap-2 px-3.5 text-[13px] ${
+            className={`inline-flex min-h-[40px] items-center gap-2 px-3.5 text-[13px] ${
               mode === "flashcards" ? "ray-btn-mist" : "ray-btn-dark"
             }`}
           >
@@ -530,7 +530,7 @@ export function DictionaryExplorer() {
             role="tab"
             aria-selected={mode === "compare"}
             onClick={() => setMode("compare")}
-            className={`inline-flex min-h-[38px] items-center gap-2 px-3.5 text-[13px] ${
+            className={`inline-flex min-h-[40px] items-center gap-2 px-3.5 text-[13px] ${
               mode === "compare" ? "ray-btn-mist" : "ray-btn-dark"
             }`}
           >
@@ -977,7 +977,7 @@ export function DictionaryExplorer() {
                           onClick={() => toggleSlugInStorage(SAVED_KEY, item.slug)}
                           aria-label={isSaved ? `Remove ${item.term} from saved` : `Save ${item.term}`}
                           aria-pressed={isSaved}
-                          className={`inline-flex h-8 w-8 items-center justify-center rounded-[7px] border transition-colors ${
+                          className={`inline-flex h-10 w-10 items-center justify-center rounded-[7px] border transition-colors ${
                             isSaved
                               ? "border-[#ff3d8b]/50 bg-[#ff3d8b]/15 text-[#ff3d8b]"
                               : "border-[#242527] bg-[#111214] text-[#9c9c9d] hover:text-white"
@@ -992,7 +992,7 @@ export function DictionaryExplorer() {
                             isMastered ? `Unmark ${item.term} mastered` : `Mark ${item.term} mastered`
                           }
                           aria-pressed={isMastered}
-                          className={`inline-flex h-8 w-8 items-center justify-center rounded-[7px] border transition-colors ${
+                          className={`inline-flex h-10 w-10 items-center justify-center rounded-[7px] border transition-colors ${
                             isMastered
                               ? "border-[#59d499]/50 bg-[#59d499]/15 text-[#59d499]"
                               : "border-[#242527] bg-[#111214] text-[#9c9c9d] hover:text-white"

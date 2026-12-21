@@ -12,6 +12,18 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://cyberwallah.in/learn",
   },
+  openGraph: {
+    title: "Learn Computer Networks, DNS, HTTP & QUIC — Interactive Modules | Cyberwallah",
+    description:
+      "Interactive computer networks & protocols curriculum from fetch() to QUIC.",
+    url: "https://cyberwallah.in/learn",
+    images: [{ url: "/og/heroes/learn-hero.jpg", width: 1200, height: 675 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Learn Computer Networks, DNS, HTTP & QUIC — Interactive Modules | Cyberwallah",
+    images: ["/og/heroes/learn-hero.jpg"],
+  },
 };
 
 export default function LearnPage() {
@@ -77,11 +89,13 @@ export default function LearnPage() {
         <div className="lg:col-span-6">
           <div className="max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10 lg:ml-auto lg:max-w-lg">
             <Image
-              src="/images/heroes/learn-hero.png"
+              src="/images/heroes/learn-hero.webp"
               alt="Interactive illustration of computer networks, layered protocols, routers, and developers tracing data packets"
               width={2688}
               height={1512}
-              priority
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="h-auto w-full object-cover"
             />
           </div>

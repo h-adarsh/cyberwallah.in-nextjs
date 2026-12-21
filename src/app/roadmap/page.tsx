@@ -2,11 +2,27 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, Clock, Compass, ShieldAlert } from "lucide-react";
+import { GLOSSARY_TERMS } from "@/data/glossary";
 
 export const metadata: Metadata = {
   title: "4-Phase Platform Roadmap",
   description:
     "How Cyberwallah (cyberwallah.in) grows from the A–Z Cybersecurity Dictionary into beginner study guides, student accounts, and interactive attack-defense labs.",
+  alternates: {
+    canonical: "https://cyberwallah.in/roadmap",
+  },
+  openGraph: {
+    title: "4-Phase Platform Roadmap",
+    description:
+      "How Cyberwallah grows across visual basics, interactive labs, and real-world breach post-mortems.",
+    url: "https://cyberwallah.in/roadmap",
+    images: [{ url: "/og/heroes/roadmap-hero.jpg", width: 1200, height: 675 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "4-Phase Platform Roadmap",
+    images: ["/og/heroes/roadmap-hero.jpg"],
+  },
 };
 
 const PHASES = [
@@ -16,7 +32,7 @@ const PHASES = [
     icon: CheckCircle2,
     title: "A–Z Cyber & Networking Studio + Interactive Diagrams",
     summary:
-      "Remove terminology roadblocks while studying. Search 201 foundational terms from A to Z with plain English, exam definitions, real-world use cases, interactive diagrams, and flashcards.",
+      `Remove terminology roadblocks while studying. Search ${GLOSSARY_TERMS.length} foundational terms from A to Z with plain English, exam definitions, real-world use cases, interactive diagrams, and flashcards.`,
     deliverables: [
       "Complete A–Z coverage across Web, API, LLM/AI, Mobile, Thick & Thin Clients, Network & Cloud",
       "15 interactive step-by-step protocol & security architecture diagrams",
@@ -96,11 +112,13 @@ export default function RoadmapPage() {
         <div className="lg:col-span-6">
           <div className="max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10 lg:ml-auto lg:max-w-lg">
             <Image
-              src="/images/heroes/roadmap-hero.png"
+              src="/images/heroes/roadmap-hero.webp"
               alt="Floating isometric stepping stones path leading from beginner laptop and Wi-Fi router through security lock to summit flag"
               width={2688}
               height={1512}
-              priority
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="h-auto w-full object-cover"
             />
           </div>

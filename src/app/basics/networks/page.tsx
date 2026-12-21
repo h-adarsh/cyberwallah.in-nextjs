@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass, ShieldCheck } from "lucide-react";
+import {
+  JsonLdScript,
+  buildBreadcrumbJsonLd,
+  buildLearningResourceJsonLd,
+} from "@/components/JsonLd";
 import { NetworkIllustration } from "@/components/NetworkIllustration";
 import {
   NETWORK_HERO_META,
@@ -15,13 +20,39 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://cyberwallah.in/basics/networks",
   },
+  openGraph: {
+    title: "Networks for Beginners — How the Internet & Security Work | Cyberwallah",
+    description:
+      "Learn how the internet works in plain English across 18 visual lessons and 3 modules.",
+    url: "https://cyberwallah.in/basics/networks",
+    images: [{ url: "/og/networks/how-data-travels.jpg", width: 1200, height: 675 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Networks for Beginners — How the Internet & Security Work | Cyberwallah",
+    images: ["/og/networks/how-data-travels.jpg"],
+  },
 };
 
 export default function NetworksPage() {
   const firstSection = NETWORK_MODULE_1_SECTIONS[0];
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Basics", url: "https://cyberwallah.in/basics" },
+    { name: "Networking Basics", url: "https://cyberwallah.in/basics/networks" },
+  ]);
+  const learningResourceJsonLd = buildLearningResourceJsonLd({
+    name: NETWORK_HERO_META.title,
+    description: NETWORK_HERO_META.subtitle,
+    url: "https://cyberwallah.in/basics/networks",
+    imageUrl: "https://cyberwallah.in/og/networks/how-data-travels.jpg",
+    learningResourceType: "Course Module Collection",
+  });
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-14 px-4 pt-10 pb-20 sm:px-6 lg:px-8">
+      <JsonLdScript data={breadcrumbJsonLd} />
+      <JsonLdScript data={learningResourceJsonLd} />
       {/* Hero */}
       <header className="max-w-3xl">
         <nav
@@ -112,7 +143,7 @@ export default function NetworksPage() {
                   >
                     <div className="space-y-4">
                       {/* Illustration Preview */}
-                      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-[#070b14]">
+                      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#070b14]">
                         <NetworkIllustration
                           section={section}
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

@@ -11,6 +11,17 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://cyberwallah.in/dictionary",
   },
+  openGraph: {
+    title: "A–Z Cybersecurity & Networking Dictionary",
+    description: `Browse and search ${GLOSSARY_TERMS.length} cybersecurity and networking terms from A to Z.`,
+    url: "https://cyberwallah.in/dictionary",
+    images: [{ url: "/og/heroes/dictionary-hero.jpg", width: 1200, height: 675 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "A–Z Cybersecurity & Networking Dictionary",
+    images: ["/og/heroes/dictionary-hero.jpg"],
+  },
 };
 
 export default function DictionaryPage() {
@@ -68,11 +79,13 @@ export default function DictionaryPage() {
         <div className="lg:col-span-6">
           <div className="max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10 lg:ml-auto lg:max-w-lg">
             <Image
-              src="/images/heroes/dictionary-hero.png"
+              src="/images/heroes/dictionary-hero.webp"
               alt="Open encyclopedia book surrounded by glowing cybersecurity icons, shields, keys, and reference cards"
               width={2688}
               height={1512}
-              priority
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="h-auto w-full object-cover"
             />
           </div>

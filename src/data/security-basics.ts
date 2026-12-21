@@ -53,7 +53,7 @@ export const SECURITY_MODULE_1_SECTIONS: SecurityBeginnerSection[] = [
     title: "The CIA Triad",
     cardSummary:
       "Learn the three golden rules behind every security tool, policy, and defense: Confidentiality, Integrity, and Availability.",
-    image: "/images/security-basics/cia-triad.png",
+    image: "/images/security-basics/cia-triad.webp",
     imageAlt:
       "Beginner illustration showing the three pillars of the CIA Triad: Confidentiality as a locked safe, Integrity as a verified seal, and Availability as healthy online servers",
     intro:
@@ -103,7 +103,7 @@ export const SECURITY_MODULE_1_SECTIONS: SecurityBeginnerSection[] = [
     title: "Encoding vs. Hashing vs. Encryption",
     cardSummary:
       "Stop confusing these three! See why Encoding is for format, Hashing is one-way fingerprints, and Encryption uses a key.",
-    image: "/images/security-basics/encoding-hashing-encryption.png",
+    image: "/images/security-basics/encoding-hashing-encryption.webp",
     imageAlt:
       "Beginner three-way comparison illustration separating reversible Encoding (format translator), one-way Hashing (digital fingerprint), and key-based Encryption (padlocked box)",
     intro:
@@ -153,7 +153,7 @@ export const SECURITY_MODULE_1_SECTIONS: SecurityBeginnerSection[] = [
     title: "Phishing & Social Engineering",
     cardSummary:
       "See why attackers trick humans with urgent fake emails and lookalike links instead of breaking tough firewalls.",
-    image: "/images/security-basics/phishing-social-engineering.png",
+    image: "/images/security-basics/phishing-social-engineering.webp",
     imageAlt:
       "Beginner illustration of a sneaky phishing hook baiting an urgent message box with a lookalike paypa1.com link while a smart shield checks the sender",
     intro:
@@ -203,7 +203,7 @@ export const SECURITY_MODULE_1_SECTIONS: SecurityBeginnerSection[] = [
     title: "Types of Malware",
     cardSummary:
       "Meet the four classic digital troublemakers—Viruses, Worms, Trojans, and Ransomware—and how each one spreads.",
-    image: "/images/security-basics/malware-types.png",
+    image: "/images/security-basics/malware-types.webp",
     imageAlt:
       "Beginner four-character illustration comparing a Virus hiding in a file, a Worm spreading across cables alone, a Trojan fake gift box, and Ransomware locking files",
     intro:
@@ -254,7 +254,7 @@ export const SECURITY_MODULE_1_SECTIONS: SecurityBeginnerSection[] = [
     title: "Authentication vs. Authorization",
     cardSummary:
       "Understand the difference between proving who you are (AuthN) and deciding what you are allowed to touch (AuthZ).",
-    image: "/images/security-basics/authn-vs-authz.png",
+    image: "/images/security-basics/authn-vs-authz.webp",
     imageAlt:
       "Beginner comparison illustration showing AuthN checking an ID badge and 2FA code at the front desk, then AuthZ unlocking only the Student room while blocking Admin",
     intro:
@@ -304,7 +304,7 @@ export const SECURITY_MODULE_1_SECTIONS: SecurityBeginnerSection[] = [
     title: "CWE, CVE & CVSS",
     cardSummary:
       "Learn the simple naming and scoring system security teams use to talk about software bugs without confusion.",
-    image: "/images/security-basics/cwe-cve-cvss.png",
+    image: "/images/security-basics/cwe-cve-cvss.webp",
     imageAlt:
       "Beginner three-part illustration explaining CWE as the flaw category (CWE-89), CVE as a specific bug ID card (CVE-2026-1234), and CVSS as a 0-to-10 danger meter",
     intro:
@@ -358,7 +358,7 @@ export const SECURITY_MODULE_2_SECTIONS: SecurityBeginnerSection[] = [
     title: "Defense in Depth",
     cardSummary:
       "Learn why smart defenders never rely on just one lock—layering firewalls, passwords, updates, and encryption together.",
-    image: "/images/security-basics/defense-in-depth.png",
+    image: "/images/security-basics/defense-in-depth.webp",
     imageAlt:
       "Beginner castle illustration showing four layered rings of Defense in Depth around your data: Firewall, Passwords and 2FA, Updates and Antivirus, and Encryption and Backups",
     intro:
@@ -408,7 +408,7 @@ export const SECURITY_MODULE_2_SECTIONS: SecurityBeginnerSection[] = [
     title: "The 3-2-1 Backup Rule",
     cardSummary:
       "Discover the simple 3-2-1 formula that keeps your photos, schoolwork, and company files safe from crashes and ransomware.",
-    image: "/images/security-basics/backups-3-2-1-rule.png",
+    image: "/images/security-basics/backups-3-2-1-rule.webp",
     imageAlt:
       "Beginner three-card illustration of the 3-2-1 Backup Rule: 3 Total Copies, 2 Storage Types, and 1 Offsite or Offline safe copy",
     intro:
@@ -458,7 +458,7 @@ export const SECURITY_MODULE_2_SECTIONS: SecurityBeginnerSection[] = [
     title: "Updates & Patching",
     cardSummary:
       "Understand why those 'Restart to Update' popups aren't annoying interruptions—they're patches sealing real hacker doors.",
-    image: "/images/security-basics/updates-and-patching.png",
+    image: "/images/security-basics/updates-and-patching.webp",
     imageAlt:
       "Beginner three-step story showing a software bug found, an automatic patch update arriving to seal the crack, and a sparkling laptop with auto-updates enabled",
     intro:
@@ -508,7 +508,7 @@ export const SECURITY_MODULE_2_SECTIONS: SecurityBeginnerSection[] = [
     title: "Password Managers & 2FA",
     cardSummary:
       "Stop reusing one password everywhere—see how a password manager and 2FA protect every account effortlessly.",
-    image: "/images/security-basics/password-managers-2fa.png",
+    image: "/images/security-basics/password-managers-2fa.webp",
     imageAlt:
       "Beginner illustration showing one strong passphrase unlocking a blue password vault sending unique random keys to apps while a 2FA app shield blocks thieves",
     intro:
@@ -558,7 +558,7 @@ export const SECURITY_MODULE_2_SECTIONS: SecurityBeginnerSection[] = [
     title: "Zero Trust Basics",
     cardSummary:
       "Learn the modern security mindset replacing old 'inside = safe' office networks: Never Trust, Always Verify.",
-    image: "/images/security-basics/zero-trust-basics.png",
+    image: "/images/security-basics/zero-trust-basics.webp",
     imageAlt:
       "Beginner split illustration comparing an old castle open inside with Zero Trust checking ID, device health, and permissions at every single door",
     intro:
@@ -608,7 +608,7 @@ export const SECURITY_MODULE_2_SECTIONS: SecurityBeginnerSection[] = [
     title: "Incident Response: What to Do If You Get Hacked",
     cardSummary:
       "Follow the 5 calm steps defenders use when an account is compromised or a device gets infected with malware.",
-    image: "/images/security-basics/incident-response-steps.png",
+    image: "/images/security-basics/incident-response-steps.webp",
     imageAlt:
       "Beginner five-step stepping-stone illustration for Incident Response: Spot and Pause, Disconnect, Clean, Restore, and Learn",
     intro:
@@ -661,7 +661,7 @@ export const SECURITY_MODULE_3_SECTIONS: SecurityBeginnerSection[] = [
     title: "Sessions vs. Tokens / JWT",
     cardSummary:
       "See the two ways modern websites and mobile apps remember you after login: server-side Sessions vs. signed Tokens (JWT).",
-    image: "/images/security-basics/sessions-vs-tokens-jwt.png",
+    image: "/images/security-basics/sessions-vs-tokens-jwt.webp",
     imageAlt:
       "Beginner comparison illustration showing server-side Sessions as a coat-check ticket stored in a database versus JWT Tokens as a signed VIP passport badge",
     intro:
@@ -711,7 +711,7 @@ export const SECURITY_MODULE_3_SECTIONS: SecurityBeginnerSection[] = [
     title: "Permissions & Roles: Least Privilege",
     cardSummary:
       "Learn how Role-Based Access Control (RBAC) ensures students, teachers, and admins only see the buttons they actually need.",
-    image: "/images/security-basics/permissions-and-roles.png",
+    image: "/images/security-basics/permissions-and-roles.webp",
     imageAlt:
       "Beginner illustration of Role-Based Access Control showing Student, Teacher, and Admin keycards opening only the doors matching Least Privilege",
     intro:
@@ -761,7 +761,7 @@ export const SECURITY_MODULE_3_SECTIONS: SecurityBeginnerSection[] = [
     title: "Safe Browsing Basics",
     cardSummary:
       "Understand browser security warnings, sneaky fake popups, and why installing too many extensions creates hidden risks.",
-    image: "/images/security-basics/safe-browsing-basics.png",
+    image: "/images/security-basics/safe-browsing-basics.webp",
     imageAlt:
       "Beginner browser safety illustration showing red deceptive site warning alerts, fake scare popups blocked, and audited browser extensions",
     intro:
@@ -811,7 +811,7 @@ export const SECURITY_MODULE_3_SECTIONS: SecurityBeginnerSection[] = [
     title: "Email Safety: SPF, DKIM & DMARC",
     cardSummary:
       "Learn in plain English how email providers check whether a message really came from your bank—or a scammer in disguise.",
-    image: "/images/security-basics/email-safety-spf-dkim-dmarc.png",
+    image: "/images/security-basics/email-safety-spf-dkim-dmarc.webp",
     imageAlt:
       "Beginner three-step email authentication illustration showing SPF sender check, DKIM wax seal signature, and DMARC inbox gatekeeper",
     intro:
@@ -861,7 +861,7 @@ export const SECURITY_MODULE_3_SECTIONS: SecurityBeginnerSection[] = [
     title: "Cloud & Data Privacy Basics",
     cardSummary:
       "Understand what 'the cloud' actually is, the Shared Responsibility model, and why public folder links leak private files.",
-    image: "/images/security-basics/cloud-and-data-privacy.png",
+    image: "/images/security-basics/cloud-and-data-privacy.webp",
     imageAlt:
       "Beginner illustration of the cloud as real data center servers showing Shared Responsibility between the cloud building guard and your private folder locks",
     intro:
@@ -911,7 +911,7 @@ export const SECURITY_MODULE_3_SECTIONS: SecurityBeginnerSection[] = [
     title: "Your First Security Checklist",
     cardSummary:
       "Wrap up all 18 Security Basics lessons with 6 simple everyday habits that block the majority of common cyberattacks.",
-    image: "/images/security-basics/security-checklist-finale.png",
+    image: "/images/security-basics/security-checklist-finale.webp",
     imageAlt:
       "Beginner celebration infographic summarizing six daily security habits: 2FA locks, auto-updates, pausing before clicks, 3-2-1 backups, HTTPS/Wi-Fi safety, and trimming permissions",
     intro:

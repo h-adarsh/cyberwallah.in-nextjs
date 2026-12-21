@@ -12,6 +12,18 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://cyberwallah.in/cases",
   },
+  openGraph: {
+    title: "Real-World Breach Lab",
+    description:
+      "Visual breach storyboards, interactive kill-chain diagrams, and spot-the-flaw labs for real cyber incidents.",
+    url: "https://cyberwallah.in/cases",
+    images: [{ url: "/og/heroes/cases-hero.jpg", width: 1200, height: 675 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Real-World Breach Lab",
+    images: ["/og/heroes/cases-hero.jpg"],
+  },
 };
 
 export default function CasesPage() {
@@ -98,11 +110,13 @@ export default function CasesPage() {
           <div className="lg:col-span-6">
             <div className="max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10 lg:ml-auto lg:max-w-lg">
               <Image
-                src="/images/heroes/cases-hero.png"
+                src="/images/heroes/cases-hero.webp"
                 alt="Detective investigation board showing security incident clues, server icons, magnifying glass, and attack timelines"
                 width={2688}
                 height={1512}
-                priority
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className="h-auto w-full object-cover"
               />
             </div>

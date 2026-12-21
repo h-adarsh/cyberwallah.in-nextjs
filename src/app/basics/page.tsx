@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Network, ShieldCheck } from "lucide-react";
+import { ImageLightbox } from "@/components/ImageLightbox";
+import {
+  JsonLdScript,
+  buildBreadcrumbJsonLd,
+  buildLearningResourceJsonLd,
+} from "@/components/JsonLd";
 import { NETWORK_BEGINNER_SECTIONS, NETWORK_MODULES } from "@/data/networks";
 import {
   SECURITY_BEGINNER_SECTIONS,
@@ -15,17 +20,47 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://cyberwallah.in/basics",
   },
+  openGraph: {
+    title: "Learn the Basics — Networking & Security for Beginners | Cyberwallah",
+    description:
+      "Plain-English Networking Basics & Security Basics with visual diagrams, memory tricks, and real-world takeaways.",
+    url: "https://cyberwallah.in/basics",
+    images: [{ url: "/og/basics-hero.jpg", width: 1024, height: 576 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Learn the Basics — Networking & Security for Beginners | Cyberwallah",
+    description:
+      "Plain-English Networking Basics & Security Basics with visual diagrams, memory tricks, and real-world takeaways.",
+    images: ["/og/basics-hero.jpg"],
+  },
 };
 
 export default function BasicsPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Basics", url: "https://cyberwallah.in/basics" },
+  ]);
+
+  const learningResourceJsonLd = buildLearningResourceJsonLd({
+    name: "Learn the Basics — Networking & Security for Beginners",
+    description:
+      "Plain-English Networking Basics and Security Basics tracks with visual diagrams, memory tricks, and cybersecurity takeaways.",
+    url: "https://cyberwallah.in/basics",
+    imageUrl: "https://cyberwallah.in/og/basics-hero.jpg",
+    learningResourceType: "Curriculum Hub",
+  });
+
   return (
-    <div className="mx-auto w-full max-w-7xl px-4 pt-10 pb-20 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-7xl px-4 pt-5 pb-14 sm:px-6 lg:px-8">
+      <JsonLdScript data={breadcrumbJsonLd} />
+      <JsonLdScript data={learningResourceJsonLd} />
       {/* Compact Side-by-Side Hero */}
-      <header className="mb-8 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+      <header className="mb-6 grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <nav
             aria-label="Breadcrumb"
-            className="mb-5 flex flex-wrap items-center gap-2 text-xs text-slate-400"
+            className="mb-3.5 flex flex-wrap items-center gap-2 text-xs text-slate-400"
           >
             <Link href="/" className="transition-colors hover:text-cyan-300">
               Home
@@ -34,7 +69,7 @@ export default function BasicsPage() {
             <span className="text-white">Basics</span>
           </nav>
 
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
             <span
               className="h-1.5 w-1.5 rounded-full bg-[#22d3ee]"
               aria-hidden="true"
@@ -42,11 +77,11 @@ export default function BasicsPage() {
             <span>START HERE · BEGINNER TRACKS</span>
           </span>
 
-          <h1 className="mb-4 font-sans text-4xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 className="mb-3 font-sans text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[44px]">
             Learn the Basics, Visually.
           </h1>
 
-          <p className="max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+          <p className="max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
             Zero heavy jargon—choose a beginner track below to explore plain-English
             networking and cybersecurity with cute isometric diagrams, memory tricks,
             and real-world security takeaways.
@@ -54,14 +89,18 @@ export default function BasicsPage() {
         </div>
 
         <div className="lg:col-span-6">
-          <div className="max-w-lg overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10 lg:ml-auto">
-            <Image
-              src="/images/basics-hero.png"
+          <div className="max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10 lg:ml-auto lg:max-w-[440px]">
+            <ImageLightbox
+              src="/images/basics-hero.webp"
               alt="Students learning networking and cybersecurity visually on Cyberwallah"
               width={1024}
               height={576}
-              priority
-              className="h-auto w-full object-cover"
+              caption="Learn Networking & Cybersecurity Visually on Cyberwallah"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              imageClassName="h-auto w-full object-cover"
+              buttonAriaLabel="Zoom Basics hero illustration"
             />
           </div>
         </div>
@@ -70,10 +109,10 @@ export default function BasicsPage() {
       {/* Two Big Track Cards */}
       <section
         aria-label="Beginner curriculum tracks"
-        className="grid grid-cols-1 gap-6 md:grid-cols-2"
+        className="grid grid-cols-1 gap-5 md:grid-cols-2"
       >
         {/* Networking Basics Card */}
-        <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0b101b]/80 p-6 backdrop-blur-xl transition-colors hover:border-cyan-500/30 sm:p-7">
+        <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0b101b]/80 p-5 backdrop-blur-xl transition-colors hover:border-cyan-500/30 sm:p-6">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-500/25 bg-cyan-500/10 text-cyan-300">
@@ -108,7 +147,7 @@ export default function BasicsPage() {
         </article>
 
         {/* Security Basics Card */}
-        <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0b101b]/80 p-6 backdrop-blur-xl transition-colors hover:border-cyan-500/30 sm:p-7">
+        <article className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0b101b]/80 p-5 backdrop-blur-xl transition-colors hover:border-cyan-500/30 sm:p-6">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#818cf8]/30 bg-[#6366f1]/15 text-[#a5b4fc]">

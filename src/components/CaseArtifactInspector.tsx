@@ -32,7 +32,7 @@ export function CaseArtifactInspector({
   return (
     <section
       aria-label="Spot the Flaw Artifact Inspector"
-      className="ray-card ray-card-edge p-5 sm:p-6"
+      className="ray-card ray-card-edge min-w-0 p-5 sm:p-6"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -54,7 +54,7 @@ export function CaseArtifactInspector({
           <button
             type="button"
             onClick={() => setShowFix((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
               showFix
                 ? "border-[#59d499]/40 bg-[#59d499]/15 text-[#59d499]"
                 : "border-white/15 bg-white/[0.04] text-white hover:bg-white/[0.08]"
@@ -111,7 +111,7 @@ export function CaseArtifactInspector({
                       key={`${idx}-${line.code}`}
                       type="button"
                       onClick={() => handleLineClick(idx)}
-                      className={`flex w-full items-start gap-3 px-4 py-2.5 text-left transition-colors ${rowStyle}`}
+                      className={`flex min-h-[40px] w-full items-start gap-3 px-4 py-2.5 text-left transition-colors ${rowStyle}`}
                     >
                       <span className="w-5 shrink-0 select-none text-right text-[#6b6b70]">
                         {idx + 1}

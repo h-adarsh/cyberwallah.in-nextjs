@@ -8,7 +8,13 @@ import {
   Lightbulb,
   ShieldAlert,
 } from "lucide-react";
+import {
+  JsonLdScript,
+  buildBreadcrumbJsonLd,
+  buildLearningResourceJsonLd,
+} from "@/components/JsonLd";
 import { SecurityIllustration } from "@/components/SecurityIllustration";
+import { toOgImagePath } from "@/data/image-dimensions";
 import {
   SECURITY_BEGINNER_SECTIONS,
   getSecuritySectionBySlug,
@@ -32,11 +38,24 @@ export async function generateMetadata({
   if (!section) {
     return { title: "Section Not Found" };
   }
+  const ogImage = toOgImagePath(section.image);
   return {
     title: `${section.number} ${section.title} — Security Basics`,
     description: section.intro,
     alternates: {
       canonical: `https://cyberwallah.in/basics/security/${section.slug}`,
+    },
+    openGraph: {
+      title: `${section.number} ${section.title} — Security Basics`,
+      description: section.intro,
+      url: `https://cyberwallah.in/basics/security/${section.slug}`,
+      images: [{ url: ogImage, width: 1200, height: 675, alt: section.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${section.number} ${section.title} — Security Basics`,
+      description: section.intro,
+      images: [ogImage],
     },
   };
 }
@@ -64,8 +83,25 @@ export default async function SecuritySectionPage({
   const isEnteringNextModule =
     Boolean(nextSection) && nextSection?.module !== section.module;
 
+  const lessonUrl = `https://cyberwallah.in/basics/security/${section.slug}`;
+  const ogImageUrl = `https://cyberwallah.in${toOgImagePath(section.image)}`;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Basics", url: "https://cyberwallah.in/basics" },
+    { name: "Security Basics", url: "https://cyberwallah.in/basics/security" },
+    { name: `Module ${section.module} · Section ${section.number}`, url: lessonUrl },
+  ]);
+  const learningResourceJsonLd = buildLearningResourceJsonLd({
+    name: `${section.number} — ${section.title}`,
+    description: section.intro,
+    url: lessonUrl,
+    imageUrl: ogImageUrl,
+  });
+
   return (
     <article className="mx-auto w-full max-w-5xl space-y-8 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
+      <JsonLdScript data={breadcrumbJsonLd} />
+      <JsonLdScript data={learningResourceJsonLd} />
       {/* 1. Breadcrumb + Title + Short Intro */}
       <header>
         <nav
@@ -107,14 +143,14 @@ export default async function SecuritySectionPage({
 
       {/* 2. Rounded Hero Illustration Container */}
       <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-black/40">
-        <div className="relative aspect-video w-full">
-          <SecurityIllustration
-            section={section}
-            priority
-            sizes="(max-width: 1024px) 100vw, 1024px"
-            className="object-cover"
-          />
-        </div>
+        <SecurityIllustration
+          section={section}
+          priority
+          zoomable
+          caption={`${section.number} — ${section.title}`}
+          sizes="(max-width: 1024px) 100vw, 1024px"
+          className="object-cover"
+        />
       </div>
 
       {/* 3. 2x2 Step-by-Step Cards */}

@@ -856,7 +856,7 @@ export function TermDiagram({ diagramId, compact = false }: TermDiagramProps) {
             type="button"
             onClick={handleTogglePlay}
             aria-pressed={playing}
-            className={`inline-flex min-h-[32px] items-center gap-1.5 px-3 text-xs ${
+            className={`inline-flex min-h-[40px] items-center gap-1.5 px-3 text-xs ${
               playing ? "ray-btn-mist" : "ray-btn-dark"
             }`}
           >
@@ -880,7 +880,7 @@ export function TermDiagram({ diagramId, compact = false }: TermDiagramProps) {
               setPlaying(false);
               setActiveStep((prev) => (prev <= 0 ? totalSteps - 1 : prev - 1));
             }}
-            className="ray-btn-dark inline-flex h-8 w-8 items-center justify-center"
+            className="ray-btn-dark inline-flex h-10 w-10 items-center justify-center"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -892,7 +892,7 @@ export function TermDiagram({ diagramId, compact = false }: TermDiagramProps) {
               setPlaying(false);
               setActiveStep((prev) => (prev + 1 >= totalSteps ? 0 : prev + 1));
             }}
-            className="ray-btn-dark inline-flex h-8 w-8 items-center justify-center"
+            className="ray-btn-dark inline-flex h-10 w-10 items-center justify-center"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -905,7 +905,7 @@ export function TermDiagram({ diagramId, compact = false }: TermDiagramProps) {
                 setPlaying(false);
                 setActiveStep(-1);
               }}
-              className="ray-btn-dark inline-flex h-8 items-center gap-1 px-2.5 text-[11px]"
+              className="ray-btn-dark inline-flex h-10 items-center gap-1 px-3 text-[11px]"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               <span>All</span>

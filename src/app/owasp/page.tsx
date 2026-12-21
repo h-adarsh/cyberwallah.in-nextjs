@@ -34,6 +34,21 @@ export const metadata: Metadata = {
   title: "OWASP Top 10 & VAPT Command Hub",
   description:
     "Learn what OWASP Top 10 is, why global companies use it for VAPT and compliance audits, and explore Web, API, LLM/GenAI, and Mobile OWASP Top 10 mapped directly to Cyberwallah glossary entries.",
+  alternates: {
+    canonical: "https://cyberwallah.in/owasp",
+  },
+  openGraph: {
+    title: "OWASP Top 10 & VAPT Command Hub",
+    description:
+      "Explore Web, API, LLM/GenAI, Mobile, CI/CD, and Docker OWASP Top 10 security frameworks.",
+    url: "https://cyberwallah.in/owasp",
+    images: [{ url: "/og/heroes/owasp-hero.jpg", width: 1200, height: 675 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "OWASP Top 10 & VAPT Command Hub",
+    images: ["/og/heroes/owasp-hero.jpg"],
+  },
 };
 
 export default function OwaspHubPage() {
@@ -107,11 +122,13 @@ export default function OwaspHubPage() {
           <div className="lg:col-span-6">
             <div className="max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10 lg:ml-auto lg:max-w-lg">
               <Image
-                src="/images/heroes/owasp-hero.png"
+                src="/images/heroes/owasp-hero.webp"
                 alt="Fortress web browser defended by a glowing cyber shield blocking attack bugs and inspecting application vulnerabilities"
                 width={2688}
                 height={1512}
-                priority
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className="h-auto w-full object-cover"
               />
             </div>

@@ -73,7 +73,7 @@ export function SiteHeader() {
         {/* Mobile Menu Trigger */}
         <button
           type="button"
-          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 text-[13px] font-medium text-slate-200 transition-colors hover:bg-white/[0.08] hover:text-white lg:hidden"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 text-[13px] font-medium text-slate-200 transition-colors hover:bg-white/[0.08] hover:text-white lg:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-primary-menu"
           onClick={() => setMobileOpen((prev) => !prev)}

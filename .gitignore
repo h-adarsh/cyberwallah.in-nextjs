@@ -46,3 +46,8 @@ next-env.d.ts
 # runtime feedback & local scratch data
 /data/
 *.jsonl
+
+# unoptimized original illustrations kept locally outside deploy
+/image-originals/
+/cases/
+

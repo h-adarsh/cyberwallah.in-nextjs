@@ -45,12 +45,21 @@ export const metadata: Metadata = {
     url: "https://cyberwallah.in",
     siteName: "Cyberwallah",
     type: "website",
+    images: [
+      {
+        url: "/og/basics-hero.jpg",
+        width: 1024,
+        height: 576,
+        alt: "Cyberwallah — Cybersecurity & Networking in Plain English",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Cyberwallah (cyberwallah.in) — Cybersecurity & Networking in Plain English",
     description:
       "Searchable A–Z cybersecurity & OWASP Top 10 learning hub built for students, exam prep, and aspiring security engineers.",
+    images: ["/og/basics-hero.jpg"],
   },
 };
 

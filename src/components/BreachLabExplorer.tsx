@@ -132,7 +132,7 @@ export function BreachLabExplorer({ cases }: BreachLabExplorerProps) {
               <button
                 type="button"
                 onClick={() => updateFilters("All", activeVector)}
-                className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                className={`min-h-[40px] rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
                   activeRegion === "All"
                     ? "border-white/30 bg-white text-[#07080a]"
                     : "border-white/10 bg-white/[0.03] text-[#c7c7c9] hover:border-white/25 hover:text-white"
@@ -149,7 +149,7 @@ export function BreachLabExplorer({ cases }: BreachLabExplorerProps) {
                     key={region}
                     type="button"
                     onClick={() => updateFilters(region, activeVector)}
-                    className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                    className={`min-h-[40px] rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
                       isSelected
                         ? isIndia
                           ? "border-[#59d499]/50 bg-[#59d499]/20 text-[#59d499]"
@@ -169,7 +169,7 @@ export function BreachLabExplorer({ cases }: BreachLabExplorerProps) {
               <button
                 type="button"
                 onClick={() => updateFilters("All", "All")}
-                className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-[#9c9c9d] transition-colors hover:border-white/25 hover:text-white"
+                className="inline-flex min-h-[40px] w-fit items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-[#9c9c9d] transition-colors hover:border-white/25 hover:text-white"
               >
                 <RotateCcw className="h-3 w-3" />
                 Reset filters
@@ -186,7 +186,7 @@ export function BreachLabExplorer({ cases }: BreachLabExplorerProps) {
             <button
               type="button"
               onClick={() => updateFilters(activeRegion, "All")}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+              className={`min-h-[40px] rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
                 activeVector === "All"
                   ? "border-white/30 bg-white text-[#07080a]"
                   : "border-white/10 bg-white/[0.03] text-[#c7c7c9] hover:border-white/25 hover:text-white"
@@ -203,7 +203,7 @@ export function BreachLabExplorer({ cases }: BreachLabExplorerProps) {
                   key={vector}
                   type="button"
                   onClick={() => updateFilters(activeRegion, vector)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
                     isSelected
                       ? VECTOR_ACCENTS[vector]
                       : "border-white/10 bg-white/[0.03] text-[#c7c7c9] hover:border-white/25 hover:text-white"

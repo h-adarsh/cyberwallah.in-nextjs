@@ -12,6 +12,18 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://cyberwallah.in/standards",
   },
+  openGraph: {
+    title: "Security Standards & Compliance Hub",
+    description:
+      "Compare ISO 27001, NIST CSF 2.0, SOC 2, PCI DSS, HIPAA, GDPR, India DPDP Act 2023, and OWASP ASVS.",
+    url: "https://cyberwallah.in/standards",
+    images: [{ url: "/og/heroes/standards-hero.jpg", width: 1200, height: 675 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Security Standards & Compliance Hub",
+    images: ["/og/heroes/standards-hero.jpg"],
+  },
 };
 
 const SUMMARY_STATS = [
@@ -98,11 +110,13 @@ export default function StandardsPage() {
           <div className="lg:col-span-6">
             <div className="max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10 lg:ml-auto lg:max-w-lg">
               <Image
-                src="/images/heroes/standards-hero.png"
+                src="/images/heroes/standards-hero.webp"
                 alt="Isometric compliance clipboard, security certification seal, framework books, and shield"
                 width={2688}
                 height={1512}
-                priority
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 className="h-auto w-full object-cover"
               />
             </div>

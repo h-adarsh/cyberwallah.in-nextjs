@@ -8,7 +8,13 @@ import {
   Lightbulb,
   ShieldAlert,
 } from "lucide-react";
+import {
+  JsonLdScript,
+  buildBreadcrumbJsonLd,
+  buildLearningResourceJsonLd,
+} from "@/components/JsonLd";
 import { NetworkIllustration } from "@/components/NetworkIllustration";
+import { toOgImagePath } from "@/data/image-dimensions";
 import {
   NETWORK_BEGINNER_SECTIONS,
   getNetworkSectionBySlug,
@@ -32,11 +38,24 @@ export async function generateMetadata({
   if (!section) {
     return { title: "Section Not Found" };
   }
+  const ogImage = toOgImagePath(section.image);
   return {
     title: `${section.number} ${section.title} — Networks for Beginners`,
     description: section.intro,
     alternates: {
       canonical: `https://cyberwallah.in/basics/networks/${section.slug}`,
+    },
+    openGraph: {
+      title: `${section.number} ${section.title} — Networks for Beginners`,
+      description: section.intro,
+      url: `https://cyberwallah.in/basics/networks/${section.slug}`,
+      images: [{ url: ogImage, width: 1200, height: 675, alt: section.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${section.number} ${section.title} — Networks for Beginners`,
+      description: section.intro,
+      images: [ogImage],
     },
   };
 }
@@ -65,8 +84,25 @@ export default async function NetworkSectionPage({
   const isEnteringNextModule =
     Boolean(nextSection) && nextSection?.module !== section.module;
 
+  const lessonUrl = `https://cyberwallah.in/basics/networks/${section.slug}`;
+  const ogImageUrl = `https://cyberwallah.in${toOgImagePath(section.image)}`;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Basics", url: "https://cyberwallah.in/basics" },
+    { name: "Networking Basics", url: "https://cyberwallah.in/basics/networks" },
+    { name: `Module ${section.module} · Section ${section.number}`, url: lessonUrl },
+  ]);
+  const learningResourceJsonLd = buildLearningResourceJsonLd({
+    name: `${section.number} — ${section.title}`,
+    description: section.intro,
+    url: lessonUrl,
+    imageUrl: ogImageUrl,
+  });
+
   return (
     <article className="mx-auto w-full max-w-5xl space-y-8 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
+      <JsonLdScript data={breadcrumbJsonLd} />
+      <JsonLdScript data={learningResourceJsonLd} />
       {/* 1. Breadcrumb + Title + Short Intro */}
       <header>
         <nav
@@ -105,14 +141,14 @@ export default async function NetworkSectionPage({
 
         {/* 2. Rounded Hero Illustration Container */}
         <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-black/40">
-          <div className="relative aspect-video w-full">
-            <NetworkIllustration
-              section={section}
-              priority
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              className="object-cover"
-            />
-          </div>
+          <NetworkIllustration
+            section={section}
+            priority
+            zoomable
+            caption={`${section.number} — ${section.title}`}
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="object-cover"
+          />
         </div>
 
         {/* 3. Step-by-Step Cards */}

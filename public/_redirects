@@ -1,6 +1,10 @@
 /glossary /dictionary 301
 /glossary/* /dictionary/:splat 301
 /blog /cases 301
-/blog/* /cases 301
+/blog/* /cases/:splat 301
 /resources /standards 301
 /resources/* /standards 301
+/networks /basics/networks 301
+/networks/* /basics/networks/:splat 301
+/security-basics /basics/security 301
+/security-basics/* /basics/security/:splat 301

@@ -216,7 +216,7 @@ export default function StandardsHubExplorer() {
                 onClick={() =>
                   updateQueryParams({ region: null, industry: null, type: null })
                 }
-                className="rounded-lg border border-[#2f3031] bg-[#141619] px-2.5 py-1 text-xs font-medium text-[#e4e4e7] transition hover:border-[#22d3ee]/50 hover:text-white"
+                className="min-h-[40px] rounded-lg border border-[#2f3031] bg-[#141619] px-3 py-2 text-xs font-medium text-[#e4e4e7] transition hover:border-[#22d3ee]/50 hover:text-white"
               >
                 Clear filters
               </button>
@@ -239,7 +239,7 @@ export default function StandardsHubExplorer() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => updateQueryParams({ region })}
-                    className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                    className={`min-h-[40px] rounded-lg border px-3 py-2 text-xs font-medium transition ${
                       active
                         ? "border-[#22d3ee]/60 bg-[#22d3ee]/15 text-[#67e8f9]"
                         : "border-[#232528] bg-[#0e1013] text-[#a1a1aa] hover:border-[#34373c] hover:text-white"
@@ -295,7 +295,7 @@ export default function StandardsHubExplorer() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => updateQueryParams({ type: typeOption })}
-                    className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                    className={`min-h-[40px] rounded-lg border px-3 py-2 text-xs font-medium transition ${
                       active
                         ? "border-[#59d499]/60 bg-[#59d499]/15 text-[#9ae6b4]"
                         : "border-[#232528] bg-[#0e1013] text-[#a1a1aa] hover:border-[#34373c] hover:text-white"

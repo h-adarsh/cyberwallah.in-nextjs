@@ -14,6 +14,7 @@ const MIME_TYPES = {
   ".xml": "application/xml; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".webp": "image/webp",
   ".jpg": "image/jpeg",
   ".woff2": "font/woff2",
   ".woff": "font/woff",
@@ -78,6 +79,28 @@ const server = http.createServer((req, res) => {
     rawPathname.startsWith("/resources/")
   ) {
     res.writeHead(301, { Location: "/standards", ...SECURITY_HEADERS });
+    res.end();
+    return;
+  }
+  if (rawPathname === "/networks" || rawPathname === "/networks/") {
+    res.writeHead(301, { Location: "/basics/networks", ...SECURITY_HEADERS });
+    res.end();
+    return;
+  }
+  if (rawPathname.startsWith("/networks/")) {
+    const rest = rawPathname.slice("/networks/".length);
+    res.writeHead(301, { Location: `/basics/networks/${rest}`, ...SECURITY_HEADERS });
+    res.end();
+    return;
+  }
+  if (rawPathname === "/security-basics" || rawPathname === "/security-basics/") {
+    res.writeHead(301, { Location: "/basics/security", ...SECURITY_HEADERS });
+    res.end();
+    return;
+  }
+  if (rawPathname.startsWith("/security-basics/")) {
+    const rest = rawPathname.slice("/security-basics/".length);
+    res.writeHead(301, { Location: `/basics/security/${rest}`, ...SECURITY_HEADERS });
     res.end();
     return;
   }

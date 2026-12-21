@@ -1,11 +1,15 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
+import { ImageLightbox } from "@/components/ImageLightbox";
+import { getImageDimensions } from "@/data/image-dimensions";
 import type { NetworkBeginnerSection } from "@/data/networks";
 
 interface NetworkIllustrationProps {
   section: NetworkBeginnerSection;
   priority?: boolean;
+  zoomable?: boolean;
+  caption?: string;
   sizes: string;
   className?: string;
 }
@@ -74,6 +78,8 @@ const SLUG_VISUALS: Record<
 export function NetworkIllustration({
   section,
   priority = false,
+  zoomable = false,
+  caption,
   sizes,
   className = "object-cover",
 }: NetworkIllustrationProps) {
@@ -85,14 +91,39 @@ export function NetworkIllustration({
   const fileExists = existsSync(diskPath);
 
   if (fileExists) {
+    const { width, height } = getImageDimensions(section.image);
+    const loading = priority ? "eager" : "lazy";
+    const fetchPriority = priority ? "high" : undefined;
+
+    if (zoomable) {
+      return (
+        <ImageLightbox
+          src={section.image}
+          alt={section.imageAlt}
+          width={width}
+          height={height}
+          caption={caption ?? `${section.number} — ${section.title}`}
+          loading={loading}
+          fetchPriority={fetchPriority}
+          decoding="async"
+          sizes={sizes}
+          imageClassName={`h-auto w-full ${className}`}
+          buttonAriaLabel={`Zoom diagram: ${section.title}`}
+        />
+      );
+    }
+
     return (
       <Image
         src={section.image}
         alt={section.imageAlt}
-        fill
-        priority={priority}
+        width={width}
+        height={height}
+        loading={loading}
+        fetchPriority={fetchPriority}
+        decoding="async"
         sizes={sizes}
-        className={className}
+        className={`h-auto w-full ${className}`}
       />
     );
   }

@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Compass, ShieldCheck } from "lucide-react";
+import {
+  JsonLdScript,
+  buildBreadcrumbJsonLd,
+  buildLearningResourceJsonLd,
+} from "@/components/JsonLd";
 import { SecurityIllustration } from "@/components/SecurityIllustration";
 import {
   SECURITY_HERO_META,
@@ -15,13 +20,39 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://cyberwallah.in/basics/security",
   },
+  openGraph: {
+    title: "Security Basics for Beginners — Cybersecurity Foundations | Cyberwallah",
+    description:
+      "Learn cybersecurity foundations in plain English across 18 visual lessons and 3 modules.",
+    url: "https://cyberwallah.in/basics/security",
+    images: [{ url: "/og/security-basics/cia-triad.jpg", width: 1200, height: 675 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Security Basics for Beginners — Cybersecurity Foundations | Cyberwallah",
+    images: ["/og/security-basics/cia-triad.jpg"],
+  },
 };
 
 export default function SecurityBasicsPage() {
   const firstSection = SECURITY_MODULE_1_SECTIONS[0];
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Basics", url: "https://cyberwallah.in/basics" },
+    { name: "Security Basics", url: "https://cyberwallah.in/basics/security" },
+  ]);
+  const learningResourceJsonLd = buildLearningResourceJsonLd({
+    name: SECURITY_HERO_META.title,
+    description: SECURITY_HERO_META.subtitle,
+    url: "https://cyberwallah.in/basics/security",
+    imageUrl: "https://cyberwallah.in/og/security-basics/cia-triad.jpg",
+    learningResourceType: "Course Module Collection",
+  });
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-14 px-4 pt-10 pb-20 sm:px-6 lg:px-8">
+      <JsonLdScript data={breadcrumbJsonLd} />
+      <JsonLdScript data={learningResourceJsonLd} />
       {/* Hero */}
       <header className="max-w-3xl">
         <nav
@@ -111,7 +142,7 @@ export default function SecurityBasicsPage() {
                   className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0b101b]/80 p-4 backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-500/30"
                 >
                   <div className="space-y-4">
-                    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-[#070b14]">
+                    <div className="overflow-hidden rounded-xl border border-white/10 bg-[#070b14]">
                       <SecurityIllustration
                         section={section}
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
