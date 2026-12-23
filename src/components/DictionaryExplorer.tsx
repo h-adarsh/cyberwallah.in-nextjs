@@ -680,7 +680,7 @@ export function DictionaryExplorer() {
                   </span>
                 )}
                 {selectedLetter !== "ALL" && (
-                  <span className="rounded-[6px] border border-[#ff3d8b]/40 bg-[#2a1220] px-2.5 py-1 font-mono font-medium text-white">
+                  <span className="rounded-[6px] border border-[#ff3d8b]/40 bg-[#2a1220] px-2.5 py-1 font-sans font-medium text-white">
                     Letter: {selectedLetter}
                   </span>
                 )}

@@ -21,11 +21,11 @@ import { DIAGRAM_LIST } from "@/data/diagrams";
 import { DPDPA_MODULES } from "@/data/dpdpa-basics";
 import { GLOSSARY_TERMS, getTermBySlug } from "@/data/glossary";
 import { getImageDimensions } from "@/data/image-dimensions";
+import { NETWORK_BEGINNER_SECTIONS, NETWORK_MODULE_1_SECTIONS } from "@/data/networks";
 import {
-  NETWORK_BEGINNER_SECTIONS,
-  NETWORK_MODULE_1_SECTIONS,
-} from "@/data/networks";
-import { SECURITY_BEGINNER_SECTIONS } from "@/data/security-basics";
+  SECURITY_BEGINNER_SECTIONS,
+  SECURITY_MODULE_1_SECTIONS,
+} from "@/data/security-basics";
 import { SECURITY_STANDARDS } from "@/data/standards";
 import { EYEBROW_PILL, PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
 
@@ -72,10 +72,12 @@ export default function HomePage() {
   const standardsCount = SECURITY_STANDARDS.length;
 
   const networkLesson1 = NETWORK_MODULE_1_SECTIONS[0];
+  const securityLesson1 = SECURITY_MODULE_1_SECTIONS[0];
   const dpdpaModule1 = DPDPA_MODULES[0];
   const featuredCase = CYBER_CASES[0];
 
   const networkLesson1Dims = getImageDimensions(networkLesson1.image);
+  const securityLesson1Dims = getImageDimensions(securityLesson1.image);
   const dpdpaModule1Dims = getImageDimensions(dpdpaModule1.image);
   const litellmStoryboardSrc =
     featuredCase.storyboardImage ?? "/images/cases/litellm-supply-chain-storyboard.webp";
@@ -396,30 +398,30 @@ export default function HomePage() {
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <Link
-            href={`/basics/networks/${networkLesson1.slug}`}
+            href={`/basics/security/${securityLesson1.slug}`}
             className={`${SURFACES.primaryCardHover} group flex flex-col p-4`}
           >
-            <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070b14]">
+            <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0b101b]">
               <Image
-                src={networkLesson1.image}
-                alt={networkLesson1.imageAlt}
-                width={networkLesson1Dims.width}
-                height={networkLesson1Dims.height}
+                src={securityLesson1.image}
+                alt={securityLesson1.imageAlt}
+                width={securityLesson1Dims.width}
+                height={securityLesson1Dims.height}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className="h-full w-full object-contain"
               />
             </div>
             <div className="mt-4 flex flex-1 flex-col justify-between px-1">
               <div>
-                <span className="inline-flex rounded-md border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
-                  Networking Basics
+                <span className="inline-flex rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
+                  Security Basics
                 </span>
-                <h3 className="mt-2 font-sans text-base font-semibold text-white group-hover:text-cyan-300">
-                  {networkLesson1.number} — {networkLesson1.title}
+                <h3 className="mt-2 font-sans text-base font-semibold text-white group-hover:text-indigo-300">
+                  {securityLesson1.number} — {securityLesson1.title}
                 </h3>
               </div>
-              <span className="mt-3 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-cyan-300">
+              <span className="mt-3 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-indigo-300">
                 <span>Open Visual Lesson</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
@@ -430,7 +432,7 @@ export default function HomePage() {
             href="/basics/dpdpa/foundations-and-characters"
             className={`${SURFACES.primaryCardHover} group flex flex-col p-4`}
           >
-            <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070b14]">
+            <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0b101b]">
               <Image
                 src="/images/dpdpa/foundations-and-characters.webp"
                 alt={dpdpaModule1.imageAlt}
@@ -438,7 +440,7 @@ export default function HomePage() {
                 height={dpdpaModule1Dims.height}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className="h-full w-full object-contain"
               />
             </div>
             <div className="mt-4 flex flex-1 flex-col justify-between px-1">
@@ -461,7 +463,7 @@ export default function HomePage() {
             href={`/cases/${featuredCase.slug}`}
             className={`${SURFACES.primaryCardHover} group flex flex-col p-4`}
           >
-            <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070b14]">
+            <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0b101b]">
               <Image
                 src={litellmStoryboardSrc}
                 alt={`Visual breach storyboard for ${featuredCase.title}`}
@@ -469,19 +471,19 @@ export default function HomePage() {
                 height={litellmStoryboardDims.height}
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className="h-full w-full object-contain"
               />
             </div>
             <div className="mt-4 flex flex-1 flex-col justify-between px-1">
               <div>
-                <span className="inline-flex rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
+                <span className="inline-flex rounded-md border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
                   Breach Lab Storyboard
                 </span>
-                <h3 className="mt-2 font-sans text-base font-semibold text-white group-hover:text-indigo-300">
+                <h3 className="mt-2 font-sans text-base font-semibold text-white group-hover:text-cyan-300">
                   {featuredCase.title}
                 </h3>
               </div>
-              <span className="mt-3 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-indigo-300">
+              <span className="mt-3 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-cyan-300">
                 <span>Read Post-Mortem</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>

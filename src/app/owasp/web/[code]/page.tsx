@@ -179,7 +179,7 @@ async function OwaspWebRiskBody({
           <div className="grid gap-4 lg:grid-cols-2">
             {risk.examples && risk.examples.length > 0 && (
               <div className="ray-card-edge p-5 sm:p-6">
-                <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#ff3d8b] uppercase">
+                <p className="font-sans text-xs font-semibold tracking-wider text-[#ff3d8b] uppercase">
                   Common Real-World Examples &amp; Scenarios
                 </p>
                 <ul className="mt-3 space-y-2.5 text-sm leading-[1.65] text-[#e6e6e6] sm:text-[15px]">
@@ -197,14 +197,14 @@ async function OwaspWebRiskBody({
 
             {risk.tools && risk.tools.length > 0 && (
               <div className="ray-card-edge p-5 sm:p-6">
-                <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
+                <p className="font-sans text-xs font-semibold tracking-wider text-[#22d3ee] uppercase">
                   Industry Tools &amp; Platforms
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {risk.tools.map((tool) => (
                     <span
                       key={tool}
-                      className="rounded-[6px] border border-[#2f3031] bg-[#111214] px-3 py-1.5 font-mono text-xs font-medium text-white sm:text-sm"
+                      className="rounded-[6px] border border-[#2f3031] bg-[#111214] px-3 py-1.5 font-sans text-xs font-medium text-white sm:text-sm"
                     >
                       {tool}
                     </span>
@@ -218,7 +218,7 @@ async function OwaspWebRiskBody({
             <div className="grid gap-4 lg:grid-cols-3">
               {risk.attackCodeBlocks.map((block) => (
                 <div key={block.label} className="ray-card-edge min-w-0 p-4 sm:p-5">
-                  <p className="font-mono text-xs font-medium tracking-[0.06em] text-[#ff3d8b] uppercase">
+                  <p className="font-sans text-xs font-semibold tracking-wider text-[#ff3d8b] uppercase">
                     {block.label}
                   </p>
                   <pre className="mt-2.5 overflow-x-auto rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] p-3.5 font-mono text-xs leading-relaxed text-[#22d3ee] sm:text-[13px]">
@@ -314,7 +314,7 @@ async function OwaspWebRiskBody({
       {risk.subTopics.length > 0 && (
         <section aria-labelledby="subtopics-heading" className="space-y-5">
           <div>
-            <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-[#22d3ee] uppercase">
+            <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wider text-[#22d3ee] uppercase">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Deep-Dive Sub-Vulnerabilities
             </span>
@@ -337,13 +337,13 @@ async function OwaspWebRiskBody({
                   <h3 className="text-xl font-medium text-white sm:text-2xl">
                     {sub.title}
                   </h3>
-                  <span className="ray-badge border border-[#2f3031] px-2.5 py-1 font-mono text-xs text-[#ff3d8b]">
+                  <span className="ray-badge border border-[#2f3031] px-2.5 py-1 font-sans text-xs font-medium text-[#ff3d8b]">
                     {sub.badge}
                   </span>
                 </div>
 
                 <div>
-                  <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
+                  <p className="font-sans text-xs font-semibold tracking-wider text-[#22d3ee] uppercase">
                     In Plain English — What is it?
                   </p>
                   <p className="mt-2 text-[15px] leading-[1.7] text-[#e6e6e6] sm:text-base">
@@ -355,12 +355,12 @@ async function OwaspWebRiskBody({
                   <div className="grid gap-4 lg:grid-cols-2">
                     {sub.examples && sub.examples.length > 0 && (
                       <div className="min-w-0 rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4 sm:p-5">
-                        <p className="font-mono text-xs font-medium tracking-[0.06em] text-[#9c9c9d] uppercase">
+                        <p className="font-sans text-xs font-semibold tracking-wider text-[#9c9c9d] uppercase">
                           Real-World Examples
                         </p>
                         <ul className="mt-2.5 space-y-2 text-sm leading-[1.6] text-[#e6e6e6] sm:text-[15px]">
                           {sub.examples.map((ex) => (
-                            <li key={ex} className="font-mono text-xs break-words sm:text-sm">
+                            <li key={ex} className="break-words">
                               • <FormattedText text={ex} />
                             </li>
                           ))}
@@ -369,7 +369,7 @@ async function OwaspWebRiskBody({
                     )}
                     {sub.variants && sub.variants.length > 0 && (
                       <div className="min-w-0 rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4 sm:p-5">
-                        <p className="font-mono text-xs font-medium tracking-[0.06em] text-[#ff3d8b] uppercase">
+                        <p className="font-sans text-xs font-semibold tracking-wider text-[#ff3d8b] uppercase">
                           Common Types / Variants
                         </p>
                         <ul className="mt-2.5 space-y-2 text-sm leading-[1.6] text-[#e6e6e6] sm:text-[15px]">
@@ -388,7 +388,7 @@ async function OwaspWebRiskBody({
                   <div className="grid gap-4 lg:grid-cols-2">
                     {sub.codeBlock && (
                       <div className="min-w-0 rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4 sm:p-5">
-                        <p className="font-mono text-xs font-medium tracking-[0.06em] text-[#9c9c9d] uppercase">
+                        <p className="font-sans text-xs font-semibold tracking-wider text-[#9c9c9d] uppercase">
                           Real Probe / Example Pattern
                         </p>
                         <pre className="mt-2.5 overflow-x-auto font-mono text-xs leading-relaxed text-[#22d3ee] sm:text-[13px]">
@@ -402,7 +402,7 @@ async function OwaspWebRiskBody({
                           key={block.label}
                           className="min-w-0 rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4 sm:p-5"
                         >
-                          <p className="font-mono text-xs font-medium tracking-[0.06em] text-[#22d3ee] uppercase">
+                          <p className="font-sans text-xs font-semibold tracking-wider text-[#22d3ee] uppercase">
                             {block.label}
                           </p>
                           <pre className="mt-2.5 overflow-x-auto font-mono text-xs leading-relaxed text-[#e6e6e6] sm:text-[13px]">
@@ -415,7 +415,7 @@ async function OwaspWebRiskBody({
 
                 <div className="grid gap-4 lg:grid-cols-3">
                   <div className="min-w-0 rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4 sm:p-5">
-                    <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#ff3d8b] uppercase">
+                    <p className="font-sans text-xs font-semibold tracking-wider text-[#ff3d8b] uppercase">
                       How the Attack Works
                     </p>
                     <ul className="mt-2.5 space-y-2 text-sm leading-[1.65] text-[#e6e6e6] sm:text-[15px]">
@@ -440,7 +440,7 @@ async function OwaspWebRiskBody({
                   </div>
 
                   <div className="rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4 sm:p-5">
-                    <p className="font-mono text-xs font-semibold tracking-[0.06em] text-amber-300 uppercase">
+                    <p className="font-sans text-xs font-semibold tracking-wider text-amber-300 uppercase">
                       Impact
                     </p>
                     <ul className="mt-2.5 space-y-2 text-sm leading-[1.65] text-[#e6e6e6] sm:text-[15px]">
@@ -453,7 +453,7 @@ async function OwaspWebRiskBody({
                   </div>
 
                   <div className="rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4 sm:p-5">
-                    <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#59d499] uppercase">
+                    <p className="font-sans text-xs font-semibold tracking-wider text-[#59d499] uppercase">
                       Prevent
                     </p>
                     <ul className="mt-2.5 space-y-2 text-sm leading-[1.65] text-[#e6e6e6] sm:text-[15px]">
@@ -468,13 +468,13 @@ async function OwaspWebRiskBody({
 
                 {sub.tools && sub.tools.length > 0 && (
                   <div className="flex flex-wrap items-center gap-2 border-t border-[#1b1c1e] pt-4 text-sm">
-                    <span className="font-mono text-xs tracking-[0.06em] text-[#22d3ee] uppercase">
+                    <span className="font-sans text-xs font-semibold tracking-wider text-[#22d3ee] uppercase">
                       Tools:
                     </span>
                     {sub.tools.map((tool) => (
                       <span
                         key={tool}
-                        className="rounded-[5px] border border-[#2f3031] bg-[#111214] px-2.5 py-1 font-mono text-xs text-white"
+                        className="rounded-[5px] border border-[#2f3031] bg-[#111214] px-2.5 py-1 font-sans text-xs font-medium text-white"
                       >
                         {tool}
                       </span>
@@ -504,7 +504,7 @@ async function OwaspWebRiskBody({
                 href={getDictionaryTermHref(term.slug)}
                 className="ray-card-edge block p-4 transition-colors hover:border-[#22d3ee]/50 sm:p-5"
               >
-                <p className="font-mono text-xs text-[#ff3d8b]">
+                <p className={`text-xs text-[#ff3d8b] ${term.owaspRef ? "font-mono" : "font-sans font-semibold"}`}>
                   {term.owaspRef ?? term.category}
                 </p>
                 <p className="mt-1.5 text-base font-medium text-white">

@@ -8,7 +8,7 @@ export default function NotFoundPage() {
         <ShieldAlert className="h-6 w-6 text-[#ff3d8b]" aria-hidden="true" />
       </span>
 
-      <p className="mt-4 font-mono text-xs tracking-[0.08em] text-[#22d3ee] uppercase">
+      <p className="mt-4 font-sans text-xs font-semibold tracking-wider text-cyan-300 uppercase">
         404 · Page Not Found
       </p>
 

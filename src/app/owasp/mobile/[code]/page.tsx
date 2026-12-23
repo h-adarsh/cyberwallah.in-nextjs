@@ -197,7 +197,7 @@ async function OwaspMobileRiskBody({
       <section aria-labelledby="mobile-tools-heading" className="ray-card-edge p-6">
         <h2
           id="mobile-tools-heading"
-          className="font-mono text-xs tracking-[0.06em] text-[#22d3ee] uppercase"
+          className="font-sans text-xs font-semibold tracking-wider text-[#22d3ee] uppercase"
         >
           Common Tools &amp; Technologies Used
         </h2>
@@ -205,7 +205,7 @@ async function OwaspMobileRiskBody({
           {risk.tools.map((tool) => (
             <span
               key={tool}
-              className="rounded-[6px] border border-[#2f3031] bg-[#111214] px-3.5 py-1.5 font-mono text-sm text-white"
+              className="rounded-[6px] border border-[#2f3031] bg-[#111214] px-3.5 py-1.5 font-sans text-sm font-medium text-white"
             >
               {tool}
             </span>
@@ -230,7 +230,7 @@ async function OwaspMobileRiskBody({
                 href={getDictionaryTermHref(term.slug)}
                 className="ray-card-edge block p-5 transition-colors hover:border-[#22d3ee]/50"
               >
-                <p className="font-mono text-xs text-[#ff3d8b]">
+                <p className={`text-xs text-[#ff3d8b] ${term.owaspRef ? "font-mono" : "font-sans font-semibold"}`}>
                   {term.owaspRef ?? term.category}
                 </p>
                 <p className="mt-1.5 text-base font-medium text-white">{term.term}</p>

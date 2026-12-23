@@ -148,7 +148,7 @@ export default function OwaspLlmTop10Page() {
                     key={step}
                     className="rounded-lg border border-white/10 bg-[#070b14] p-3 text-xs leading-snug text-slate-200 sm:text-sm"
                   >
-                    <span className="block font-mono text-xs text-cyan-300">
+                    <span className="block font-sans text-xs font-semibold tabular-nums text-cyan-300">
                       0{idx + 1}
                     </span>
                     <span className="mt-1 block leading-snug">{step}</span>

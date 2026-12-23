@@ -266,7 +266,7 @@ async function OwaspApiRiskBody({
                 href={getDictionaryTermHref(term.slug)}
                 className="ray-card-edge block p-4 transition-colors hover:border-[#22d3ee]/50 sm:p-5"
               >
-                <p className="font-mono text-xs text-[#ff3d8b]">
+                <p className={`text-xs text-[#ff3d8b] ${term.owaspRef ? "font-mono" : "font-sans font-semibold"}`}>
                   {term.owaspRef ?? term.category}
                 </p>
                 <p className="mt-1.5 text-base font-medium text-white">{term.term}</p>

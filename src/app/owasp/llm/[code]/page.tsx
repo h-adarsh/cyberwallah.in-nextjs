@@ -164,7 +164,7 @@ async function OwaspLlmRiskBody({
         <section aria-labelledby="llm-examples-heading" className="ray-card-edge p-5 sm:p-6">
           <h2
             id="llm-examples-heading"
-            className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase"
+            className="font-sans text-xs font-semibold tracking-wider text-cyan-300 uppercase"
           >
             Real-World Example
           </h2>
@@ -263,7 +263,7 @@ async function OwaspLlmRiskBody({
           <div className="grid gap-4 lg:grid-cols-3">
             {risk.preventionGroups.map((grp) => (
               <div key={grp.group} className="ray-card-edge p-4 sm:p-5">
-                <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#59d499] uppercase">
+                <p className="font-sans text-xs font-semibold tracking-wider text-[#59d499] uppercase">
                   {grp.group}
                 </p>
                 <ul className="mt-2.5 space-y-2 text-sm leading-[1.65] text-[#e6e6e6] sm:text-[15px]">
@@ -284,7 +284,7 @@ async function OwaspLlmRiskBody({
         <section aria-labelledby="llm-deepdive-heading" className="ray-card space-y-5 p-6 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1b1c1e] pb-4">
             <div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-[#22d3ee] uppercase">
+              <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wider text-[#22d3ee] uppercase">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
                 {risk.deepDiveSection.subtitle}
               </span>
@@ -308,7 +308,7 @@ async function OwaspLlmRiskBody({
                   key={st.step}
                   className="rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4 sm:p-5"
                 >
-                  <p className="font-mono text-xs font-semibold text-[#ff3d8b] uppercase">
+                  <p className="font-sans text-xs font-semibold text-[#ff3d8b] uppercase">
                     {st.step}
                   </p>
                   <p className="mt-1 text-[15px] font-medium text-white">{st.title}</p>
@@ -324,14 +324,14 @@ async function OwaspLlmRiskBody({
 
           {risk.deepDiveSection.example && (
             <div className="rounded-[10px] border border-[#2f3031] bg-[#111214] p-4 text-sm leading-[1.68] text-[#e6e6e6] sm:text-[15px]">
-              <strong className="font-mono text-[#22d3ee]">Example: </strong>
+              <strong className="font-sans text-[#22d3ee]">Example: </strong>
               {risk.deepDiveSection.example}
             </div>
           )}
 
           <div className="grid gap-4 lg:grid-cols-2">
             <div className="rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4 sm:p-5">
-              <p className="font-mono text-xs font-semibold text-amber-300 uppercase">Impact</p>
+              <p className="font-sans text-xs font-semibold tracking-wider text-amber-300 uppercase">Impact</p>
               <ul className="mt-2 space-y-2 text-sm leading-[1.65] text-[#e6e6e6] sm:text-[15px]">
                 {risk.deepDiveSection.impacts.map((imp) => (
                   <li key={imp}>• {imp}</li>
@@ -339,7 +339,7 @@ async function OwaspLlmRiskBody({
               </ul>
             </div>
             <div className="rounded-[10px] border border-[#1b1c1e] bg-[#0b0c0e] p-4 sm:p-5">
-              <p className="font-mono text-xs font-semibold text-[#59d499] uppercase">Prevent</p>
+              <p className="font-sans text-xs font-semibold tracking-wider text-[#59d499] uppercase">Prevent</p>
               <ul className="mt-2 space-y-2 text-sm leading-[1.65] text-[#e6e6e6] sm:text-[15px]">
                 {risk.deepDiveSection.prevention.map((fix) => (
                   <li key={fix}>• {fix}</li>
@@ -369,7 +369,7 @@ async function OwaspLlmRiskBody({
                     {sc.title}
                   </h3>
                   {sc.badge && (
-                    <span className="ray-badge border border-[#ff3d8b]/40 bg-[#ff3d8b]/10 px-2.5 py-0.5 font-mono text-xs text-[#ff3d8b]">
+                    <span className="ray-badge border border-[#ff3d8b]/40 bg-[#ff3d8b]/10 px-2.5 py-0.5 font-sans text-xs font-medium text-[#ff3d8b]">
                       {sc.badge}
                     </span>
                   )}
@@ -383,12 +383,12 @@ async function OwaspLlmRiskBody({
                       </span>
                     )}
                     {sc.reported && (
-                      <span className="rounded-[5px] border border-[#2f3031] bg-[#111214] px-2.5 py-0.5 font-mono">
+                      <span className="rounded-[5px] border border-[#2f3031] bg-[#111214] px-2.5 py-0.5 font-sans">
                         Reported: {sc.reported}
                       </span>
                     )}
                     {sc.severityLabel && (
-                      <span className="rounded-[5px] border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 font-mono text-amber-300">
+                      <span className="rounded-[5px] border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 font-sans font-medium text-amber-300">
                         {sc.severityLabel}
                       </span>
                     )}
@@ -411,14 +411,14 @@ async function OwaspLlmRiskBody({
 
                 {sc.keyLesson && (
                   <div className="rounded-[8px] border border-[#2f3031] bg-[#111214] p-3.5 text-sm leading-[1.65] text-[#e6e6e6]">
-                    <strong className="font-mono text-[#ff3d8b]">Key Lesson: </strong>
+                    <strong className="font-sans text-[#ff3d8b]">Key Lesson: </strong>
                     <FormattedText text={sc.keyLesson} />
                   </div>
                 )}
 
                 {sc.fix && (
                   <div className="rounded-[8px] border border-[#59d499]/30 bg-[#59d499]/10 p-3.5 text-sm leading-[1.65] text-[#e6e6e6]">
-                    <strong className="font-mono text-[#59d499]">Fix: </strong>
+                    <strong className="font-sans text-[#59d499]">Fix: </strong>
                     <FormattedText text={sc.fix} />
                   </div>
                 )}
@@ -468,7 +468,7 @@ async function OwaspLlmRiskBody({
                 href={getDictionaryTermHref(term.slug)}
                 className="ray-card-edge block p-4 transition-colors hover:border-[#22d3ee]/50 sm:p-5"
               >
-                <p className="font-mono text-xs text-[#ff3d8b]">
+                <p className={`text-xs text-[#ff3d8b] ${term.owaspRef ? "font-mono" : "font-sans font-semibold"}`}>
                   {term.owaspRef ?? term.category}
                 </p>
                 <p className="mt-1.5 text-base font-medium text-white">{term.term}</p>

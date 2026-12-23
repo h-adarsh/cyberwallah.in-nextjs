@@ -39,8 +39,8 @@ export function DetailPageHeader({
         accentHover={accent}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2 font-sans text-xs">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1 font-sans text-xs">
           {metaLeft}
         </div>
 
@@ -48,7 +48,7 @@ export function DetailPageHeader({
           <CopyLinkButton
             url={copyUrl}
             label={copyLabel}
-            className="min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-medium"
+            className="shrink-0 self-start min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-medium"
           />
         )}
       </div>

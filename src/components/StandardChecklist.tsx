@@ -136,15 +136,15 @@ export default function StandardChecklist({
       aria-labelledby="checklist-heading"
       className="ray-card-edge relative overflow-hidden p-5 sm:p-6"
     >
-      <div className="flex flex-col gap-4 border-b border-[#1b1c1e] pb-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#59d499]">
+          <p className="font-sans text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
             Interactive Readiness Checklist
           </p>
-          <h2 id="checklist-heading" className="mt-1 text-base font-medium text-white sm:text-lg">
+          <h2 id="checklist-heading" className="mt-1 font-sans text-base font-medium text-white sm:text-lg">
             How It Is Implemented Step by Step
           </h2>
-          <p className="mt-1 text-xs text-[#9c9c9d]">
+          <p className="mt-1 font-sans text-xs text-slate-400">
             Check off steps as you study or audit a project. Progress saves locally in your browser.
           </p>
         </div>
@@ -153,7 +153,7 @@ export default function StandardChecklist({
           <button
             type="button"
             onClick={exportMarkdown}
-            className="inline-flex min-h-[40px] items-center rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 px-3.5 py-2 text-xs font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
+            className="inline-flex min-h-[40px] items-center rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 px-3.5 py-2 font-sans text-xs font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
           >
             Download Checklist (.md)
           </button>
@@ -161,7 +161,7 @@ export default function StandardChecklist({
             type="button"
             onClick={resetChecklist}
             disabled={completedCount === 0}
-            className="inline-flex min-h-[40px] items-center rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex min-h-[40px] items-center rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2 font-sans text-xs font-medium text-slate-200 transition hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-45"
           >
             Reset
           </button>
@@ -170,12 +170,12 @@ export default function StandardChecklist({
 
       {/* Progress summary bar */}
       <div className="mt-4">
-        <div className="mb-1.5 flex items-center justify-between text-xs">
-          <span className="font-medium text-[#d4d4d5]">
-            <span className="font-mono text-[#59d499]">{completedCount}</span> of{" "}
-            <span className="font-mono text-white">{totalCount}</span> steps checked
+        <div className="mb-1.5 flex items-center justify-between font-sans text-xs">
+          <span className="font-medium text-slate-300 tabular-nums">
+            <span className="font-semibold text-emerald-300">{completedCount}</span> of{" "}
+            <span className="font-semibold text-white">{totalCount}</span> steps checked
           </span>
-          <span className="font-mono text-[#9c9c9d]">{percentage}%</span>
+          <span className="font-medium text-slate-400 tabular-nums">{percentage}%</span>
         </div>
         <div className="h-2 w-full overflow-hidden rounded-full bg-[#15171a]">
           <div
@@ -206,7 +206,7 @@ export default function StandardChecklist({
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-[11px] text-[#808285]">
+                    <span className="font-sans text-[11px] font-medium tabular-nums text-slate-400">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span

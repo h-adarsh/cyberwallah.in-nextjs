@@ -206,7 +206,7 @@ export default function StandardsHubExplorer() {
             </h2>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-xs text-[#9c9c9d]">
+            <span className="font-sans text-xs tabular-nums text-[#9c9c9d]">
               Showing <strong className="text-white">{filteredStandards.length}</strong> of{" "}
               {SECURITY_STANDARDS.length} standards
             </span>

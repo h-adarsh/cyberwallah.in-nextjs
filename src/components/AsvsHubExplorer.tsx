@@ -359,8 +359,8 @@ export function AsvsHubExplorer() {
                         </p>
 
                         {match.firstMatchId && (
-                          <p className="font-mono text-xs text-cyan-300/90">
-                            Match: {match.firstMatchId}
+                          <p className="font-sans text-xs text-cyan-300/90">
+                            Match: <span className="font-mono">{match.firstMatchId}</span>
                           </p>
                         )}
                       </div>

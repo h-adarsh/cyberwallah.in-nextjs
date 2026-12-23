@@ -178,10 +178,10 @@ export default async function StandardProfilePage({
         }
       >
         <div className={`${CALLOUT_TONES.cyan} mt-2 max-w-4xl p-5 sm:p-6`}>
-          <p className="font-sans text-[11px] font-semibold tracking-wide text-cyan-300 uppercase">
+          <p className="font-sans text-[11px] font-semibold tracking-wider text-cyan-300 uppercase">
             Overview &amp; Purpose
           </p>
-          <p className="mt-2 text-base leading-[1.7] text-slate-100 sm:text-lg">
+          <p className="mt-2 font-sans text-base leading-[1.7] text-slate-100 sm:text-lg">
             {standard.overview}
           </p>
         </div>
@@ -240,18 +240,18 @@ export default async function StandardProfilePage({
         {/* One-line + How It Is Used */}
         <div className="grid gap-4 lg:grid-cols-2">
           <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
-            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-cyan-300 uppercase">
+            <p className="font-sans text-[11px] font-semibold tracking-wider text-cyan-300 uppercase">
               In One Line
             </p>
-            <p className="mt-2 text-[15px] leading-[1.68] text-slate-200 sm:text-base">
+            <p className="mt-2 font-sans text-[15px] leading-[1.68] text-slate-200 sm:text-base">
               {standard.tagline}
             </p>
           </div>
           <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
-            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-emerald-300 uppercase">
+            <p className="font-sans text-[11px] font-semibold tracking-wider text-emerald-300 uppercase">
               How It Is Used
             </p>
-            <p className="mt-2 text-[15px] leading-[1.68] text-slate-200 sm:text-base">
+            <p className="mt-2 font-sans text-[15px] leading-[1.68] text-slate-200 sm:text-base">
               {standard.howUsedSummary}
             </p>
           </div>
@@ -283,65 +283,69 @@ export default async function StandardProfilePage({
 
       {/* Issuing Body / Scope & Certification — matches CWEs & CVEs two-column layout */}
       <section aria-labelledby="authority-cert-heading" className="grid gap-4 lg:grid-cols-2">
-        <div className="ray-card-edge p-5 sm:p-6">
+        <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
           <h2
             id="authority-cert-heading"
-            className="flex items-center gap-2 text-base font-medium text-white"
+            className="flex items-center gap-2 font-sans text-base font-medium text-white"
           >
-            <Building2 className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
+            <Building2 className="h-4 w-4 text-cyan-300" aria-hidden="true" />
             <span>Issuing Body &amp; Where It Is Used</span>
           </h2>
-          <div className="mt-3 space-y-2.5 text-sm text-[#e6e6e6]">
-            <div className="rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#22d3ee]">
+          <div className="mt-3 space-y-2.5">
+            <div className={`${SURFACES.nestedCard} px-3.5 py-3`}>
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
                 Issuing Body
               </p>
-              <p className="mt-1 leading-relaxed">{standard.issuingBody}</p>
+              <p className="mt-1 font-sans text-sm leading-relaxed text-slate-300">
+                {standard.issuingBody}
+              </p>
             </div>
-            <div className="rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#22d3ee]">
+            <div className={`${SURFACES.nestedCard} px-3.5 py-3`}>
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
                 Where It Is Used
               </p>
-              <p className="mt-1 leading-relaxed">{standard.whereUsed}</p>
+              <p className="mt-1 font-sans text-sm leading-relaxed text-slate-300">
+                {standard.whereUsed}
+              </p>
             </div>
-            <div className="rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#9c9c9d]">
+            <div className={`${SURFACES.nestedCard} px-3.5 py-3`}>
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Target Industries &amp; Regions
               </p>
-              <p className="mt-1 font-mono text-xs text-[#d4d4d8]">
+              <p className="mt-1 font-sans text-sm leading-relaxed text-slate-300">
                 {standard.regions.join(" · ")} — {standard.industries.join(", ")}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="ray-card-edge p-5 sm:p-6">
-          <h2 className="flex items-center gap-2 text-base font-medium text-white">
-            <Award className="h-4 w-4 text-[#59d499]" aria-hidden="true" />
+        <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
+          <h2 className="flex items-center gap-2 font-sans text-base font-medium text-white">
+            <Award className="h-4 w-4 text-emerald-300" aria-hidden="true" />
             <span>Certification, Auditing &amp; Licensing</span>
           </h2>
-          <div className="mt-3 space-y-2.5 text-sm text-[#e6e6e6]">
-            <div className="rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#59d499]">
+          <div className="mt-3 space-y-2.5">
+            <div className={`${SURFACES.nestedCard} px-3.5 py-3`}>
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
                 Who Audits or Enforces
               </p>
-              <p className="mt-1 leading-relaxed">
+              <p className="mt-1 font-sans text-sm leading-relaxed text-slate-300">
                 {standard.certificationAndLicensing.whoAudits}
               </p>
             </div>
-            <div className="rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#59d499]">
+            <div className={`${SURFACES.nestedCard} px-3.5 py-3`}>
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
                 How Organizations Comply / Certify
               </p>
-              <p className="mt-1 leading-relaxed">
+              <p className="mt-1 font-sans text-sm leading-relaxed text-slate-300">
                 {standard.certificationAndLicensing.howCertified}
               </p>
             </div>
-            <div className="rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-3.5 py-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#9c9c9d]">
+            <div className={`${SURFACES.nestedCard} px-3.5 py-3`}>
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Document &amp; Audit Cost Model
               </p>
-              <p className="mt-1 leading-relaxed">
+              <p className="mt-1 font-sans text-sm leading-relaxed text-slate-300">
                 {standard.certificationAndLicensing.costModel}
               </p>
             </div>
@@ -351,25 +355,25 @@ export default async function StandardProfilePage({
 
       {/* Penalties vs Benefits — two-column matching cards */}
       <section aria-labelledby="impact-heading" className="grid gap-4 lg:grid-cols-2">
-        <div className="ray-card-edge p-5 sm:p-6">
+        <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
           <h2
             id="impact-heading"
-            className="flex items-center gap-2 text-base font-medium text-white"
+            className="flex items-center gap-2 font-sans text-base font-medium text-white"
           >
-            <ShieldAlert className="h-4 w-4 text-[#ff3d8b]" aria-hidden="true" />
+            <ShieldAlert className="h-4 w-4 text-rose-400" aria-hidden="true" />
             <span>Penalties &amp; Consequences of Non-Compliance</span>
           </h2>
-          <div className="mt-3 rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-4 py-3.5 text-sm leading-relaxed text-[#e6e6e6]">
+          <div className={`${SURFACES.nestedCard} mt-3 px-4 py-3.5 font-sans text-sm leading-relaxed text-slate-300`}>
             {standard.penaltiesAndBenefits.penalties}
           </div>
         </div>
 
-        <div className="ray-card-edge p-5 sm:p-6">
-          <h2 className="flex items-center gap-2 text-base font-medium text-white">
-            <TrendingUp className="h-4 w-4 text-[#59d499]" aria-hidden="true" />
+        <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
+          <h2 className="flex items-center gap-2 font-sans text-base font-medium text-white">
+            <TrendingUp className="h-4 w-4 text-emerald-300" aria-hidden="true" />
             <span>Benefits &amp; Strategic Business Trust</span>
           </h2>
-          <div className="mt-3 rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] px-4 py-3.5 text-sm leading-relaxed text-[#e6e6e6]">
+          <div className={`${SURFACES.nestedCard} mt-3 px-4 py-3.5 font-sans text-sm leading-relaxed text-slate-300`}>
             {standard.penaltiesAndBenefits.benefits}
           </div>
         </div>
