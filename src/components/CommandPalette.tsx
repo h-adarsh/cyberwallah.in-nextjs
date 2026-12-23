@@ -17,7 +17,7 @@ const CATEGORIES: ("All" | SearchCategory)[] = [
   "All",
   "Basics",
   "Dictionary",
-  "Learn",
+  "Lessons",
   "OWASP",
   "ASVS",
   "Cases",
@@ -88,7 +88,7 @@ const CATEGORY_PRIORITY: Record<SearchCategory, number> = {
   OWASP: 6,
   Dictionary: 5,
   Standards: 4,
-  Learn: 3,
+  Lessons: 3,
   Diagrams: 2,
   ASVS: 1,
 };

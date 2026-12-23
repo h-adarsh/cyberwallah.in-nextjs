@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Compass } from "lucide-react";
 import { CurriculumRoadmapBrowser } from "@/components/CurriculumRoadmapBrowser";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import { HubHero } from "@/components/ui/HubHero";
 import { PAGE_CONTAINER } from "@/lib/ui-tokens";
@@ -35,10 +36,16 @@ export default function LearnPage() {
     0,
   );
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Lessons", url: "https://cyberwallah.in/learn" },
+  ]);
+
   return (
     <div className={PAGE_CONTAINER.hub}>
+      <JsonLdScript data={breadcrumbJsonLd} />
       <HubHero
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Learn" }]}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Lessons" }]}
         eyebrow={
           <>
             <span className="sm:hidden">

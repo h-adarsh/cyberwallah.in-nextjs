@@ -8,7 +8,7 @@ import { CyberwallahLogo } from "@/components/CyberwallahLogo";
 import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 
 const NAV_ITEMS = [
-  { href: "/learn", label: "Learn" },
+  { href: "/learn", label: "Lessons" },
   { href: "/basics", label: "Basics" },
   { href: "/dictionary", label: "Dictionary" },
   { href: "/owasp", label: "OWASP" },

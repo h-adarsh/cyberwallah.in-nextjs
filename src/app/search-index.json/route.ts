@@ -118,16 +118,16 @@ export function GET() {
     });
   }
 
-  // 2. Learn (Guided Deep-Dive Lessons & Labs)
+  // 2. Lessons (Guided Deep-Dive Lessons & Labs)
   items.push({
     id: "hub-learn",
-    title: "Guided Deep-Dive Lessons & Protocol Labs",
+    title: "Lessons: Guided Deep-Dive Curriculum & Protocol Labs",
     subtitle:
       "Interactive networking, TLS, HTTP/2, DNS, BGP, and Wireshark labs.",
-    category: "Learn",
+    category: "Lessons",
     href: "/learn",
     badge: "Hub",
-    keywords: "curriculum deep dive labs tcp wireshark encapsulation",
+    keywords: "learn lessons curriculum deep dive labs tcp wireshark encapsulation",
   });
 
   for (const lesson of ALL_CURRICULUM_LESSONS) {
@@ -135,10 +135,11 @@ export function GET() {
       id: `learn-${lesson.slug}`,
       title: lesson.title,
       subtitle: clip(lesson.subtitle || lesson.hook),
-      category: "Learn",
+      category: "Lessons",
       href: `/learn/${lesson.slug}`,
       badge: `Lesson ${lesson.number}`,
       keywords: [
+        "learn lessons",
         lesson.slug.replace(/-/g, " "),
         lesson.labTitle,
         ...lesson.relatedGlossarySlugs,

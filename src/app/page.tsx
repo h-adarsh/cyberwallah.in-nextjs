@@ -109,7 +109,7 @@ export default function HomePage() {
       stat: `${learnLessons} lessons · ${diagramCount} diagrams`,
       summary: "Packet bytes, CIDR, ARP 3D, TLS handshakes, HTTP/2 & QUIC step by step.",
       href: "/learn",
-      cta: "Explore Learn",
+      cta: "Explore Lessons",
     },
     {
       step: "03",

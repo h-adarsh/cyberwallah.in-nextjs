@@ -1,7 +1,7 @@
 export type SearchCategory =
   | "Basics"
   | "Dictionary"
-  | "Learn"
+  | "Lessons"
   | "OWASP"
   | "ASVS"
   | "Cases"

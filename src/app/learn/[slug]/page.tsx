@@ -8,6 +8,7 @@ import {
   Lightbulb,
   ShieldAlert,
 } from "lucide-react";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { GatewayArp3DLoader } from "@/components/GatewayArp3DLoader";
 import { Http1VsHttp2Lab } from "@/components/Http1VsHttp2Lab";
 import { IcmpTracerouteLab } from "@/components/IcmpTracerouteLab";
@@ -126,14 +127,31 @@ export default async function LearnLessonPage({
       ? ALL_CURRICULUM_LESSONS[currentIndex + 1]
       : null;
 
+  const moduleLabel = currentModule
+    ? currentModule.badge.split(" · ")[0]
+    : "Module 1";
+  const modulePath = currentModule
+    ? `/learn#${currentModule.id}-roadmap`
+    : "/learn";
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Lessons", url: "https://cyberwallah.in/learn" },
+    { name: moduleLabel, url: `https://cyberwallah.in${modulePath}` },
+    {
+      name: `Lesson ${lesson.number}`,
+      url: `https://cyberwallah.in/learn/${lesson.slug}`,
+    },
+  ]);
+
   return (
     <article className={`${PAGE_CONTAINER.detail} space-y-10`}>
+      <JsonLdScript data={breadcrumbJsonLd} />
       <DetailPageHeader
         breadcrumbs={[
-          { label: "Learn", href: "/learn" },
+          { label: "Lessons", href: "/learn" },
           {
-            label: currentModule ? currentModule.badge.split(" · ")[0] : "Module 1",
-            href: currentModule ? `/learn#${currentModule.id}-roadmap` : "/learn",
+            label: moduleLabel,
+            href: modulePath,
           },
           { label: `Lesson ${lesson.number}` },
         ]}
