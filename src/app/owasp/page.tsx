@@ -55,63 +55,62 @@ export const metadata: Metadata = {
 
 export default function OwaspHubPage() {
   return (
-    <div className={`${PAGE_CONTAINER.hub} space-y-12`}>
+    <div className={PAGE_CONTAINER.hub}>
       {/* Header / What is OWASP */}
-      <div className="space-y-8">
-        <HubHero
-          breadcrumbs={[{ label: "Home", href: "/" }, { label: "OWASP" }]}
-          eyebrow="Global Application Security Standard"
-          title="OWASP Top 10 & VAPT Hub"
-          subtitle={
-            <>
-              <strong className="font-medium text-white">OWASP</strong> (Open Worldwide
-              Application Security Project) is a nonprofit foundation producing free, open,
-              vendor-neutral security standards across{" "}
-              <strong className="font-medium text-white">Web</strong>,{" "}
-              <strong className="font-medium text-white">API</strong>,{" "}
-              <strong className="font-medium text-white">LLM / GenAI</strong>,{" "}
-              <strong className="font-medium text-white">Mobile</strong>,{" "}
-              <strong className="font-medium text-white">CI/CD</strong>, and{" "}
-              <strong className="font-medium text-white">Docker</strong>.
-            </>
-          }
-          actions={
-            <>
-              <PrimaryCtaLink
-                href="/owasp/web"
-                leadingIcon={<ShieldCheck className="h-4 w-4" aria-hidden="true" />}
-              >
-                Explore Web Top 10
-              </PrimaryCtaLink>
-              <SecondaryCtaLink href="/dictionary/vapt">What is VAPT?</SecondaryCtaLink>
-              <SecondaryCtaLink href="/owasp/asvs#asvs-vs-top10">
-                OWASP ASVS vs Top 10
-              </SecondaryCtaLink>
-            </>
-          }
-          image={{
-            src: "/images/heroes/owasp-hero.webp",
-            alt: "Fortress web browser defended by a glowing cyber shield blocking attack bugs and inspecting application vulnerabilities",
-            width: 2688,
-            height: 1512,
-          }}
-        />
+      <HubHero
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "OWASP" }]}
+        eyebrow="Global Application Security Standard"
+        title="OWASP Top 10 & VAPT Hub"
+        subtitle={
+          <>
+            <strong className="font-medium text-white">OWASP</strong> (Open Worldwide
+            Application Security Project) is a nonprofit foundation producing free, open,
+            vendor-neutral security standards across{" "}
+            <strong className="font-medium text-white">Web</strong>,{" "}
+            <strong className="font-medium text-white">API</strong>,{" "}
+            <strong className="font-medium text-white">LLM / GenAI</strong>,{" "}
+            <strong className="font-medium text-white">Mobile</strong>,{" "}
+            <strong className="font-medium text-white">CI/CD</strong>, and{" "}
+            <strong className="font-medium text-white">Docker</strong>.
+          </>
+        }
+        actions={
+          <>
+            <PrimaryCtaLink
+              href="/owasp/web"
+              leadingIcon={<ShieldCheck className="h-4 w-4" aria-hidden="true" />}
+            >
+              Explore Web Top 10
+            </PrimaryCtaLink>
+            <SecondaryCtaLink href="/dictionary/vapt">What is VAPT?</SecondaryCtaLink>
+            <SecondaryCtaLink href="/owasp/asvs#asvs-vs-top10">
+              OWASP ASVS vs Top 10
+            </SecondaryCtaLink>
+          </>
+        }
+        image={{
+          src: "/images/heroes/owasp-hero.webp",
+          alt: "Fortress web browser defended by a glowing cyber shield blocking attack bugs and inspecting application vulnerabilities",
+          width: 2688,
+          height: 1512,
+        }}
+      />
 
+      <div className="space-y-12">
         {/* 2025 OWASP Data Snapshot */}
         <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
           {OWASP_2025_STATS.map((stat) => (
-            <div key={stat.label} className={`${SURFACES.primaryCardHover} p-4`}>
+            <div key={stat.label} className={`${SURFACES.primaryCardHover} flex flex-col p-4`}>
               <p className="font-sans text-xl font-bold text-white sm:text-2xl">
                 {stat.value}
               </p>
               <p className="mt-1 text-sm font-medium text-[#e6e6e6]">
                 {stat.label}
               </p>
-              <p className="mt-0.5 text-xs text-slate-400">{stat.note}</p>
+              <p className="mt-auto pt-1 text-xs text-slate-400">{stat.note}</p>
             </div>
           ))}
         </div>
-      </div>
 
       {/* Why Every Big Company Uses OWASP + Beginner & Career Context */}
       <section aria-labelledby="why-owasp-heading">
@@ -258,6 +257,7 @@ export default function OwaspHubPage() {
           })}
         </div>
       </section>
+      </div>
     </div>
   );
 }

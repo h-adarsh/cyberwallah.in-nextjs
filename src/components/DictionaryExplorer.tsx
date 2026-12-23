@@ -496,7 +496,7 @@ export function DictionaryExplorer() {
       {/* Mode Switcher + Progress Pill */}
       <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div
-          className="flex flex-wrap items-center gap-2"
+          className="grid grid-cols-3 gap-1.5 rounded-xl border border-white/10 bg-[#080c15] p-1 sm:inline-flex sm:items-center sm:gap-2 sm:border-0 sm:bg-transparent sm:p-0"
           role="tablist"
           aria-label="Study modes"
         >
@@ -505,12 +505,15 @@ export function DictionaryExplorer() {
             role="tab"
             aria-selected={mode === "dictionary"}
             onClick={() => setMode("dictionary")}
-            className={`inline-flex min-h-[40px] items-center gap-2 px-3.5 text-[13px] ${
-              mode === "dictionary" ? "ray-btn-mist" : "ray-btn-dark"
+            className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-2 py-2 font-sans text-xs transition sm:rounded-xl sm:px-3.5 sm:text-[13px] ${
+              mode === "dictionary"
+                ? "border border-cyan-400/45 bg-cyan-500/15 font-semibold text-cyan-200 shadow-sm shadow-cyan-500/10"
+                : "border border-transparent bg-transparent font-medium text-slate-300 hover:bg-white/[0.05] hover:text-white sm:border-white/12 sm:bg-white/[0.04] sm:hover:border-white/25"
             }`}
           >
-            <BookOpen className="h-4 w-4" aria-hidden="true" />
-            <span>Dictionary Studio</span>
+            <BookOpen className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+            <span className="sm:hidden">Dictionary</span>
+            <span className="hidden sm:inline">Dictionary Studio</span>
           </button>
 
           <button
@@ -518,12 +521,15 @@ export function DictionaryExplorer() {
             role="tab"
             aria-selected={mode === "flashcards"}
             onClick={() => setMode("flashcards")}
-            className={`inline-flex min-h-[40px] items-center gap-2 px-3.5 text-[13px] ${
-              mode === "flashcards" ? "ray-btn-mist" : "ray-btn-dark"
+            className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-2 py-2 font-sans text-xs transition sm:rounded-xl sm:px-3.5 sm:text-[13px] ${
+              mode === "flashcards"
+                ? "border border-cyan-400/45 bg-cyan-500/15 font-semibold text-cyan-200 shadow-sm shadow-cyan-500/10"
+                : "border border-transparent bg-transparent font-medium text-slate-300 hover:bg-white/[0.05] hover:text-white sm:border-white/12 sm:bg-white/[0.04] sm:hover:border-white/25"
             }`}
           >
-            <Layers className="h-4 w-4" aria-hidden="true" />
-            <span>Flashcard Revision</span>
+            <Layers className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+            <span className="sm:hidden">Flashcards</span>
+            <span className="hidden sm:inline">Flashcard Revision</span>
           </button>
 
           <button
@@ -531,12 +537,15 @@ export function DictionaryExplorer() {
             role="tab"
             aria-selected={mode === "compare"}
             onClick={() => setMode("compare")}
-            className={`inline-flex min-h-[40px] items-center gap-2 px-3.5 text-[13px] ${
-              mode === "compare" ? "ray-btn-mist" : "ray-btn-dark"
+            className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-2 py-2 font-sans text-xs transition sm:rounded-xl sm:px-3.5 sm:text-[13px] ${
+              mode === "compare"
+                ? "border border-cyan-400/45 bg-cyan-500/15 font-semibold text-cyan-200 shadow-sm shadow-cyan-500/10"
+                : "border border-transparent bg-transparent font-medium text-slate-300 hover:bg-white/[0.05] hover:text-white sm:border-white/12 sm:bg-white/[0.04] sm:hover:border-white/25"
             }`}
           >
-            <Scale className="h-4 w-4" aria-hidden="true" />
-            <span>Compare Exam Traps</span>
+            <Scale className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+            <span className="sm:hidden">Exam Traps</span>
+            <span className="hidden sm:inline">Compare Exam Traps</span>
           </button>
         </div>
 

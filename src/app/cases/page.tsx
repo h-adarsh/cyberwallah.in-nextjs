@@ -34,12 +34,12 @@ export default function CasesPage() {
   const summaryStats = [
     {
       value: String(CYBER_CASES.length),
-      label: "Curated Post-Mortems",
-      note: "2025–2026 verified incidents",
+      label: "Post-Mortems",
+      note: "Real 2025–2026 incidents",
     },
     {
       value: String(indiaCount),
-      label: "India Focus Cases",
+      label: "India Cases",
       note: "AI agents, banking & PKI",
     },
     {
@@ -55,7 +55,7 @@ export default function CasesPage() {
   ];
 
   return (
-    <div className={`${PAGE_CONTAINER.hub} space-y-12`}>
+    <div className={PAGE_CONTAINER.hub}>
       <HubHero
         breadcrumbs={[{ label: "Cases" }]}
         eyebrow="Real-World Breach Lab · Post-Mortem Hub"
@@ -84,26 +84,27 @@ export default function CasesPage() {
         }}
       />
 
-      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-        {summaryStats.map((stat) => (
-          <div
-            key={stat.label}
-            className={`${SURFACES.primaryCardHover} p-4`}
-          >
-            <p className="font-sans text-xl font-bold text-white sm:text-2xl">
-              {stat.value}
-            </p>
-            <p className="mt-1 text-sm font-medium text-[#e6e6e6]">
-              {stat.label}
-            </p>
-            <p className="mt-0.5 text-xs text-slate-400">{stat.note}</p>
-          </div>
-        ))}
-      </div>
+      <div className="space-y-12">
+        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+          {summaryStats.map((stat) => (
+            <div
+              key={stat.label}
+              className={`${SURFACES.primaryCardHover} flex flex-col p-4`}
+            >
+              <p className="font-sans text-xl font-bold text-white sm:text-2xl">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-sm font-medium text-[#e6e6e6]">
+                {stat.label}
+              </p>
+              <p className="mt-auto pt-1 text-xs text-slate-400">{stat.note}</p>
+            </div>
+          ))}
+        </div>
 
-      <BreachLabExplorer cases={CYBER_CASES} />
+        <BreachLabExplorer cases={CYBER_CASES} />
 
-      <footer className={`${SURFACES.primaryCard} p-6`}>
+        <footer className={`${SURFACES.primaryCard} p-6`}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-[#22d3ee]">
@@ -137,7 +138,8 @@ export default function CasesPage() {
             </PrimaryCtaLink>
           </div>
         </div>
-      </footer>
+        </footer>
+      </div>
     </div>
   );
 }

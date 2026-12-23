@@ -61,16 +61,16 @@ const MODULE_ICONS: Record<string, (typeof BookOpen)[]> = {
 
 const MODULE_CARD_SUMMARIES: Record<
   ActiveModuleId,
-  { eyebrow: string; title: string; blurb: string }
+  { moduleLabel: string; title: string; blurb: string }
 > = {
   "module-1": {
-    eyebrow: "MODULE 01 · 15 LESSONS · 8 INTERACTIVE LABS",
+    moduleLabel: "MODULE 01",
     title: "Computer Networks: From fetch() to Physical Wire",
     blurb:
       "Sockets, IPv4 & MAC addresses, DHCP, CIDR subnet math, 3D ARP gateways, multi-hop NAT routing, ICMP, UDP/TCP anatomy, handshakes, and Netcat.",
   },
   "module-2": {
-    eyebrow: "MODULE 02 · 10 LESSONS · 2 INTERACTIVE LABS",
+    moduleLabel: "MODULE 02",
     title: "Transport Reliability, DNS & HTTP/2–3 Protocols",
     blurb:
       "TCP Flow & Congestion Control (rwnd/cwnd), Wireshark traces, recursive DNS & SPF/DKIM/DMARC/PTR, HTTP/1.1 HoL & Slowloris, HTTP/2 binary frames & HPACK, and QUIC.",
@@ -131,6 +131,8 @@ export function CurriculumRoadmapBrowser() {
           const isSelected = activeModuleId === modId;
           const cardMeta = MODULE_CARD_SUMMARIES[modId];
           const isModule1 = modId === "module-1";
+          const lessonCount = mod.lessons.length;
+          const labCount = mod.lessons.filter((l) => Boolean(l.labId)).length;
 
           return (
             <button
@@ -139,7 +141,7 @@ export function CurriculumRoadmapBrowser() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => handleSelectModule(modId)}
-              className={`ray-card flex flex-col justify-between p-6 text-left transition-all ${
+              className={`ray-card flex flex-col justify-between p-5 text-left transition-all sm:p-6 ${
                 isSelected
                   ? isModule1
                     ? "border-[#22d3ee] bg-[#22d3ee]/[0.06] ring-2 ring-[#22d3ee]/40"
@@ -148,21 +150,22 @@ export function CurriculumRoadmapBrowser() {
               }`}
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`font-sans text-[11px] font-semibold uppercase tracking-[0.06em] ${
+                    className={`truncate font-sans text-[11px] font-semibold uppercase tracking-[0.06em] ${
                       isModule1 ? "text-[#22d3ee]" : "text-[#ff86b7]"
                     }`}
                   >
-                    {cardMeta.eyebrow}
+                    {cardMeta.moduleLabel} · {lessonCount} LESSONS
+                    <span className="hidden sm:inline"> · {labCount} LABS</span>
                   </span>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                    className={`shrink-0 rounded-full px-2.5 py-0.5 font-sans text-[11px] font-medium ${
                       isSelected
                         ? isModule1
                           ? "bg-[#22d3ee]/20 text-[#67e8f9]"
                           : "bg-[#ff3d8b]/20 text-[#ff86b7]"
-                        : "bg-white/5 text-[#8e9094]"
+                        : "bg-white/5 text-slate-300"
                     }`}
                   >
                     {isSelected ? "Active" : "Switch"}

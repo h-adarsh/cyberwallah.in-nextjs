@@ -39,9 +39,18 @@ export default function LearnPage() {
     <div className={PAGE_CONTAINER.hub}>
       <HubHero
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Learn" }]}
-        eyebrow={`Cyberwallah Curriculum · ${totalLessons} Lessons · ${totalLabs} Interactive Labs`}
+        eyebrow={
+          <>
+            <span className="sm:hidden">
+              {totalLessons} Lessons · {totalLabs} Labs
+            </span>
+            <span className="hidden sm:inline">
+              Cyberwallah Curriculum · {totalLessons} Lessons · {totalLabs} Interactive Labs
+            </span>
+          </>
+        }
         title="Computer Networks, DNS & HTTP Protocols"
-        subtitle="Beginner-first, purely interactive, zero logins or cookies. Start at Module 1 to trace a browser fetch() down to physical bits, then master TCP congestion, Wireshark, DNS spoofing defenses, HTTP/2 multiplexing, and QUIC in Module 2."
+        subtitle="Beginner-first, purely interactive, zero logins. Trace a browser fetch() down to physical bits in Module 1, then master TCP congestion, Wireshark, DNS security, HTTP/2, and QUIC in Module 2."
         actions={
           <>
             {firstLesson && (

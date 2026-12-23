@@ -9,7 +9,7 @@ import { EYEBROW_PILL, type UiAccent } from "@/lib/ui-tokens";
 
 interface HubHeroProps {
   breadcrumbs: BreadcrumbItem[];
-  eyebrow: string;
+  eyebrow: ReactNode;
   accent?: UiAccent;
   title: ReactNode;
   subtitle: ReactNode;
@@ -40,9 +40,9 @@ export function HubHero({
 
       <header className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <span className={`mb-3 ${EYEBROW_PILL[accent]}`}>
+          <span className={`mb-3 max-w-full whitespace-nowrap ${EYEBROW_PILL[accent]}`}>
             <span
-              className="h-1.5 w-1.5 rounded-full bg-current"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-current"
               aria-hidden="true"
             />
             <span>{eyebrow}</span>
@@ -57,7 +57,7 @@ export function HubHero({
           </p>
 
           {actions && (
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center [&>*]:w-full sm:[&>*]:w-auto">
               {actions}
             </div>
           )}

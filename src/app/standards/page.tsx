@@ -52,7 +52,7 @@ const SUMMARY_STATS = [
 
 export default function StandardsPage() {
   return (
-    <div className={`${PAGE_CONTAINER.hub} space-y-12`}>
+    <div className={PAGE_CONTAINER.hub}>
       <HubHero
         breadcrumbs={[{ label: "Standards" }]}
         eyebrow="Compliance Laws & Security Frameworks"
@@ -91,22 +91,24 @@ export default function StandardsPage() {
         }}
       />
 
-      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-        {SUMMARY_STATS.map((stat) => (
-          <div
-            key={stat.label}
-            className={`${SURFACES.primaryCardHover} p-4`}
-          >
-            <p className="font-sans text-xl font-bold text-white sm:text-2xl">
-              {stat.value}
-            </p>
-            <p className="mt-1 text-sm font-medium text-[#e6e6e6]">{stat.label}</p>
-            <p className="mt-0.5 text-xs text-slate-400">{stat.note}</p>
-          </div>
-        ))}
-      </div>
+      <div className="space-y-12">
+        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+          {SUMMARY_STATS.map((stat) => (
+            <div
+              key={stat.label}
+              className={`${SURFACES.primaryCardHover} flex flex-col p-4`}
+            >
+              <p className="font-sans text-xl font-bold text-white sm:text-2xl">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-sm font-medium text-[#e6e6e6]">{stat.label}</p>
+              <p className="mt-auto pt-1 text-xs text-slate-400">{stat.note}</p>
+            </div>
+          ))}
+        </div>
 
-      <StandardsHubExplorer />
+        <StandardsHubExplorer />
+      </div>
     </div>
   );
 }
