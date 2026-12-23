@@ -6,7 +6,6 @@ import {
   Compass,
   GraduationCap,
   Layers,
-  Map,
   Scale,
   ShieldAlert,
   ShieldCheck,
@@ -88,11 +87,11 @@ export default function HomePage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/roadmap"
+                href="/basics"
                 className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08] hover:text-white sm:w-auto"
               >
-                <Map className="h-4 w-4 text-[#ff3d8b]" aria-hidden="true" />
-                <span>Follow the Roadmap</span>
+                <Compass className="h-4 w-4 text-amber-300" aria-hidden="true" />
+                <span>Explore Visual Basics</span>
               </Link>
             </div>
           </div>

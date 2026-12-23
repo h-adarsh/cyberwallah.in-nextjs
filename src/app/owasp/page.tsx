@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,6 +13,9 @@ import {
   Webhook,
 } from "lucide-react";
 import { TermDiagram } from "@/components/TermDiagram";
+import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
+import { HubHero } from "@/components/ui/HubHero";
+import { PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
 import {
   OWASP_TRACKS,
   OWASP_WHY_CARDS,
@@ -53,95 +55,52 @@ export const metadata: Metadata = {
 
 export default function OwaspHubPage() {
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-12 px-4 pt-6 pb-16 sm:px-6 lg:px-8">
+    <div className={`${PAGE_CONTAINER.hub} space-y-12`}>
       {/* Header / What is OWASP */}
-      <header className="space-y-8">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-400"
-        >
-          <Link href="/" className="transition-colors hover:text-cyan-300">
-            Home
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-white">OWASP Hub</span>
-        </nav>
-
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-[#22d3ee]"
-                aria-hidden="true"
-              />
-              Global Application Security Standard
-            </span>
-
-            <h1 className="mb-4 font-sans text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              OWASP Top 10 &amp; VAPT Hub
-            </h1>
-
-            <p className="mb-7 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-              <strong className="font-medium text-white">OWASP</strong> (Open
-              Worldwide Application Security Project) is a nonprofit foundation
-              producing free, open, vendor-neutral security standards. Its flagship{" "}
-              <strong className="font-medium text-white">OWASP Top 10</strong> lists
-              the ten most critical real-world vulnerabilities across{" "}
+      <div className="space-y-8">
+        <HubHero
+          breadcrumbs={[{ label: "Home", href: "/" }, { label: "OWASP" }]}
+          eyebrow="Global Application Security Standard"
+          title="OWASP Top 10 & VAPT Hub"
+          subtitle={
+            <>
+              <strong className="font-medium text-white">OWASP</strong> (Open Worldwide
+              Application Security Project) is a nonprofit foundation producing free, open,
+              vendor-neutral security standards across{" "}
               <strong className="font-medium text-white">Web</strong>,{" "}
               <strong className="font-medium text-white">API</strong>,{" "}
               <strong className="font-medium text-white">LLM / GenAI</strong>,{" "}
               <strong className="font-medium text-white">Mobile</strong>,{" "}
               <strong className="font-medium text-white">CI/CD</strong>, and{" "}
               <strong className="font-medium text-white">Docker</strong>.
-            </p>
-
-            <div className="flex flex-wrap gap-3">
-              <Link
+            </>
+          }
+          actions={
+            <>
+              <PrimaryCtaLink
                 href="/owasp/web"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
+                leadingIcon={<ShieldCheck className="h-4 w-4" aria-hidden="true" />}
               >
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                <span>Explore Web Top 10</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/dictionary/vapt"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08]"
-              >
-                <span>What is VAPT?</span>
-              </Link>
-              <Link
-                href="/standards/owasp-web-asvs"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08]"
-              >
-                <span>OWASP ASVS vs Top 10</span>
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10 lg:ml-auto lg:max-w-lg">
-              <Image
-                src="/images/heroes/owasp-hero.webp"
-                alt="Fortress web browser defended by a glowing cyber shield blocking attack bugs and inspecting application vulnerabilities"
-                width={2688}
-                height={1512}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="h-auto w-full object-cover"
-              />
-            </div>
-          </div>
-        </div>
+                Explore Web Top 10
+              </PrimaryCtaLink>
+              <SecondaryCtaLink href="/dictionary/vapt">What is VAPT?</SecondaryCtaLink>
+              <SecondaryCtaLink href="/owasp/asvs#asvs-vs-top10">
+                OWASP ASVS vs Top 10
+              </SecondaryCtaLink>
+            </>
+          }
+          image={{
+            src: "/images/heroes/owasp-hero.webp",
+            alt: "Fortress web browser defended by a glowing cyber shield blocking attack bugs and inspecting application vulnerabilities",
+            width: 2688,
+            height: 1512,
+          }}
+        />
 
         {/* 2025 OWASP Data Snapshot */}
         <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
           {OWASP_2025_STATS.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-2xl border border-white/[0.08] bg-[#0b101b]/80 p-4 transition-colors hover:border-cyan-500/30"
-            >
+            <div key={stat.label} className={`${SURFACES.primaryCardHover} p-4`}>
               <p className="font-sans text-xl font-bold text-white sm:text-2xl">
                 {stat.value}
               </p>
@@ -152,7 +111,7 @@ export default function OwaspHubPage() {
             </div>
           ))}
         </div>
-      </header>
+      </div>
 
       {/* Why Every Big Company Uses OWASP + Beginner & Career Context */}
       <section aria-labelledby="why-owasp-heading">
@@ -200,6 +159,32 @@ export default function OwaspHubPage() {
             actual security testing &amp; auditing engagement companies run
             using those standards.
           </p>
+        </div>
+
+        {/* Interactive OWASP ASVS v5.0.0 Spotlight Card */}
+        <div className="mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-cyan-500/25 bg-gradient-to-br from-cyan-500/[0.08] via-[#0b101b]/95 to-indigo-500/[0.08] p-5 sm:flex-row sm:items-center sm:p-6">
+          <div className="space-y-1.5">
+            <span className="inline-flex items-center rounded-full border border-cyan-500/25 bg-cyan-500/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
+              Engineering Checklist · May 2025
+            </span>
+            <h3 className="font-sans text-lg font-bold text-white sm:text-xl">
+              OWASP ASVS v5.0.0 (345 Controls · V1–V17) &amp; Appendix C Crypto
+            </h3>
+            <p className="max-w-2xl text-sm leading-relaxed text-slate-300">
+              Turn OWASP awareness into sprint-ready L1/L2/L3 verification checklists
+              with browser-saved audit progress and the Approved vs. Legacy vs.
+              Disallowed crypto reference.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2.5 sm:shrink-0">
+            <PrimaryCtaLink href="/owasp/asvs">Open ASVS v5.0.0</PrimaryCtaLink>
+            <SecondaryCtaLink
+              href="/owasp/asvs/crypto"
+              className="border-amber-400/35 bg-amber-500/10 text-amber-200 hover:border-amber-400/55 hover:bg-amber-500/20"
+            >
+              Appendix C Crypto
+            </SecondaryCtaLink>
+          </div>
         </div>
       </section>
 

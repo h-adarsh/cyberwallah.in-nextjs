@@ -50,7 +50,7 @@ export function CaseAttackDiagram({ diagram }: CaseAttackDiagramProps) {
           <button
             type="button"
             onClick={() => setMode("attack")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
               mode === "attack"
                 ? "bg-[#ff3d8b]/20 text-[#ff86b7] ring-1 ring-[#ff3d8b]/40"
                 : "text-[#9c9c9d] hover:text-white"
@@ -62,7 +62,7 @@ export function CaseAttackDiagram({ diagram }: CaseAttackDiagramProps) {
           <button
             type="button"
             onClick={() => setMode("defense")}
-            className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
               mode === "defense"
                 ? "bg-[#59d499]/20 text-[#59d499] ring-1 ring-[#59d499]/40"
                 : "text-[#9c9c9d] hover:text-white"
@@ -170,7 +170,7 @@ export function CaseAttackDiagram({ diagram }: CaseAttackDiagramProps) {
               type="button"
               onClick={() => setStepIndex((i) => Math.max(0, i - 1))}
               disabled={stepIndex === 0}
-              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               Prev
@@ -181,7 +181,7 @@ export function CaseAttackDiagram({ diagram }: CaseAttackDiagramProps) {
                 setStepIndex((i) => Math.min(totalSteps - 1, i + 1))
               }
               disabled={stepIndex >= totalSteps - 1}
-              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Next
               <ChevronRight className="h-3.5 w-3.5" />
@@ -191,7 +191,7 @@ export function CaseAttackDiagram({ diagram }: CaseAttackDiagramProps) {
                 type="button"
                 aria-label="Reset attack playback"
                 onClick={() => setStepIndex(0)}
-                className="inline-flex items-center rounded-lg border border-white/10 bg-white/[0.04] p-1.5 text-[#9c9c9d] hover:text-white"
+                className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] p-2 text-slate-400 hover:text-white"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
               </button>

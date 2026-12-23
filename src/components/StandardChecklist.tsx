@@ -153,7 +153,7 @@ export default function StandardChecklist({
           <button
             type="button"
             onClick={exportMarkdown}
-            className="ray-btn-mist rounded-lg px-3 py-1.5 text-xs font-semibold transition"
+            className="inline-flex min-h-[40px] items-center rounded-xl bg-gradient-to-r from-cyan-400 to-sky-500 px-3.5 py-2 text-xs font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
           >
             Download Checklist (.md)
           </button>
@@ -161,7 +161,7 @@ export default function StandardChecklist({
             type="button"
             onClick={resetChecklist}
             disabled={completedCount === 0}
-            className="ray-btn-dark rounded-lg border border-[#2f3031] px-3 py-1.5 text-xs font-medium text-[#d4d4d5] transition disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex min-h-[40px] items-center rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-45"
           >
             Reset
           </button>

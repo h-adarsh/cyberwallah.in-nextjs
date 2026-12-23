@@ -117,7 +117,7 @@ export function PacketEncapsulationLab() {
             type="button"
             onClick={() => setStageIndex((i) => Math.max(0, i - 1))}
             disabled={stageIndex === 0}
-            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-0"
+            className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             Prev
@@ -126,7 +126,7 @@ export function PacketEncapsulationLab() {
             type="button"
             onClick={() => setStageIndex((i) => Math.min(STAGES.length - 1, i + 1))}
             disabled={stageIndex >= STAGES.length - 1}
-            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-0"
+            className="inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40"
           >
             Next
             <ChevronRight className="h-3.5 w-3.5" />
@@ -136,7 +136,7 @@ export function PacketEncapsulationLab() {
               type="button"
               aria-label="Reset encapsulation steps"
               onClick={() => setStageIndex(0)}
-              className="col-span-2 inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] p-1.5 text-xs text-[#9c9c9d] hover:text-white sm:col-span-1 sm:min-h-0"
+              className="col-span-2 inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-slate-300 hover:text-white sm:col-span-1"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span className="sm:hidden">Reset Steps</span>
@@ -251,7 +251,7 @@ export function PacketEncapsulationLab() {
                 key={key}
                 type="button"
                 onClick={() => setMedium(key)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`min-h-[40px] rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
                   medium === key
                     ? "bg-[#59d499]/20 text-[#59d499] ring-1 ring-[#59d499]/40"
                     : "bg-white/[0.04] text-[#9c9c9d] hover:text-white"

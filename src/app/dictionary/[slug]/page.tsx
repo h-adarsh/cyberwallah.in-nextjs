@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   TermDetailContent,
   type MatchingCaseSummary,
 } from "@/components/TermDetailContent";
+import { BreadcrumbBar } from "@/components/ui/BreadcrumbBar";
+import { PrevNextNav } from "@/components/ui/Button";
 import { CYBER_CASES } from "@/data/cases";
 import {
   getDictionaryTermHref,
@@ -17,6 +17,7 @@ import {
   getNeighborTerms,
   getTermBySlug,
 } from "@/data/glossary";
+import { PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
 import type { GlossaryTerm } from "@/types/glossary";
 
 export const dynamicParams = false;
@@ -175,68 +176,44 @@ async function DictionaryTermBody({
         }}
       />
 
-      {/* Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="mb-5 flex flex-wrap items-center gap-2 text-xs text-slate-400"
-      >
-        <Link
-          href="/dictionary"
-          className="inline-flex items-center gap-1 transition-colors hover:text-cyan-300"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Dictionary</span>
-        </Link>
-        <span aria-hidden="true">/</span>
-        <Link
-          href={`/dictionary?letter=${term.letter}`}
-          className="transition-colors hover:text-cyan-300"
-        >
-          {term.category}
-        </Link>
-        <span aria-hidden="true">/</span>
-        <span className="text-white">{term.term}</span>
-      </nav>
+      <BreadcrumbBar
+        items={[
+          { label: "Dictionary", href: "/dictionary" },
+          {
+            label: term.category,
+            href: `/dictionary?letter=${term.letter}`,
+          },
+          { label: term.term },
+        ]}
+      />
 
-      <div className="ray-card p-6 sm:p-8">
+      <div className={`${SURFACES.primaryCard} p-6 sm:p-8`}>
         <TermDetailContent term={term} matchingCases={matchingCases} />
       </div>
 
-      {/* Previous / Next Navigation */}
-      <nav
-        aria-label="Adjacent dictionary terms"
-        className="mt-8 grid gap-4 border-t border-[#1b1c1e] pt-6 sm:grid-cols-2"
-      >
-        {prev ? (
-          <Link
-            href={getDictionaryTermHref(prev.slug)}
-            className="ray-card-edge flex items-center gap-3 p-4 transition-colors hover:border-[#565759]"
-          >
-            <ArrowLeft className="h-4 w-4 shrink-0 text-[#22d3ee]" aria-hidden="true" />
-            <div className="min-w-0">
-              <p className="text-xs text-[#6a6b6c]">Previous Term</p>
-              <p className="truncate font-medium text-white">{prev.term}</p>
-            </div>
-          </Link>
-        ) : (
-          <div />
-        )}
-
-        {next ? (
-          <Link
-            href={getDictionaryTermHref(next.slug)}
-            className="ray-card-edge flex items-center justify-end gap-3 p-4 text-right transition-colors hover:border-[#565759]"
-          >
-            <div className="min-w-0">
-              <p className="text-xs text-[#6a6b6c]">Next Term</p>
-              <p className="truncate font-medium text-white">{next.term}</p>
-            </div>
-            <ArrowRight className="h-4 w-4 shrink-0 text-[#ff3d8b]" aria-hidden="true" />
-          </Link>
-        ) : (
-          <div />
-        )}
-      </nav>
+      <div className="mt-8">
+        <PrevNextNav
+          ariaLabel="Adjacent dictionary terms"
+          prev={
+            prev
+              ? {
+                  href: getDictionaryTermHref(prev.slug),
+                  kicker: "Previous Term",
+                  title: prev.term,
+                }
+              : null
+          }
+          next={
+            next
+              ? {
+                  href: getDictionaryTermHref(next.slug),
+                  kicker: "Next Term",
+                  title: next.term,
+                }
+              : null
+          }
+        />
+      </div>
     </>
   );
 }
@@ -247,7 +224,7 @@ export default function DictionaryTermPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <article className="mx-auto w-full max-w-5xl px-4 pt-8 pb-20 sm:px-6 lg:px-8">
+    <article className={PAGE_CONTAINER.detail}>
       <Suspense
         fallback={
           <div className="ray-card p-8 text-sm text-[#9c9c9d]">

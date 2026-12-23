@@ -97,8 +97,8 @@
 
 /* Frosted-dark Cyberwallah card surface */
 .ray-card {
-  background-color: rgba(11, 16, 27, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(11, 16, 27, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   backdrop-filter: blur(12px);
   box-shadow:
@@ -108,8 +108,8 @@
 }
 
 .ray-card-edge {
-  background-color: rgba(11, 16, 27, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(11, 16, 27, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   backdrop-filter: blur(12px);
   box-shadow: rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset;

@@ -2,20 +2,28 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
   ArrowRight,
   Award,
+  BookOpen,
   Building2,
+  CalendarClock,
   Scale,
   ShieldAlert,
   ShieldCheck,
   TrendingUp,
 } from "lucide-react";
 import StandardChecklist from "@/components/StandardChecklist";
-import CopyLinkButton from "@/components/CopyLinkButton";
+import { PrevNextNav, PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
+import { DetailPageHeader } from "@/components/ui/DetailPageHeader";
 import { getDictionaryTermHref } from "@/data/dictionary-redirects";
+import {
+  DPDPA_DISCLAIMER,
+  DPDPA_MODULES,
+  DPDPA_PHASED_TIMELINE,
+} from "@/data/dpdpa-basics";
 import { getTermBySlug } from "@/data/glossary";
 import { SECURITY_STANDARDS, getStandardBySlug } from "@/data/standards";
+import { CALLOUT_TONES, PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
 
 export const dynamicParams = false;
 
@@ -29,9 +37,9 @@ const STANDARDS_SEO_OVERRIDES: Record<
       "Learn the 12 PCI DSS requirements, scoping basics, cardholder data protection, penalties, and an interactive readiness checklist in plain English.",
   },
   "dpdp-act": {
-    title: "DPDP Act (DPDPA) 2023 Compliance Guide | Cyberwallah",
+    title: "DPDP Act 2023 & DPDP Rules 2025 Guide | Cyberwallah",
     description:
-      "Plain-English guide to India's DPDP Act 2023: Data Fiduciary duties, consent notices, breach reporting, ₹250 Cr penalties, and a readiness checklist.",
+      "What is DPDP / DPDPA? Complete guide to India's DPDP Act 2023 & DPDP Rules 2025: 13 Nov 2025 to 13 May 2027 timeline, Data Fiduciary consent, Rule 6 security, ₹250 Cr fines & checklist.",
   },
   "soc-2": {
     title: "SOC 2 Certification & Trust Criteria Guide | Cyberwallah",
@@ -114,137 +122,161 @@ export default async function StandardProfilePage({
     .filter((term): term is NonNullable<typeof term> => Boolean(term));
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-10 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
-      {/* Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="mb-5 flex flex-wrap items-center gap-2 text-xs text-slate-400"
+    <div className={`${PAGE_CONTAINER.detail} space-y-10`}>
+      <DetailPageHeader
+        breadcrumbs={[
+          { label: "Standards", href: "/standards" },
+          { label: standard.group, href: "/standards" },
+          { label: standard.shortName },
+        ]}
+        copyUrl={`/standards/${standard.slug}`}
+        metaLeft={
+          <>
+            <span className="inline-flex items-center rounded-md border border-rose-500/35 bg-rose-500/15 px-2.5 py-1 font-sans text-[11px] font-semibold tracking-wide text-white">
+              {standard.code} · {standard.regions.join(" / ")}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-cyan-300">
+              Type: {isMandatory ? "Mandatory Law" : "Voluntary Framework"}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-slate-200">
+              {standard.latestVersion}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-slate-300">
+              {standard.keyControlMetric}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-emerald-300">
+              {standard.group}
+            </span>
+          </>
+        }
+        title={
+          standard.slug === "dpdp-act"
+            ? "DPDP Act 2023 & DPDP Rules 2025: Complete Guide for Beginners & Devs"
+            : standard.name
+        }
+        actions={
+          <>
+            <PrimaryCtaLink
+              href="#checklist"
+              showArrow={false}
+              leadingIcon={<ShieldCheck className="h-4 w-4" aria-hidden="true" />}
+            >
+              Open Interactive Checklist
+            </PrimaryCtaLink>
+            <SecondaryCtaLink
+              href={`/standards?left=${standard.slug}#compare`}
+              leadingIcon={<Scale className="h-4 w-4 text-cyan-300" aria-hidden="true" />}
+            >
+              Compare Against Another Standard
+            </SecondaryCtaLink>
+            {standard.owaspHubHref && (
+              <SecondaryCtaLink href={standard.owaspHubHref}>
+                Explore OWASP
+              </SecondaryCtaLink>
+            )}
+          </>
+        }
       >
-        <Link
-          href="/standards"
-          className="transition-colors hover:text-cyan-300"
-        >
-          Standards
-        </Link>
-        <span aria-hidden="true">/</span>
-        <Link
-          href="/standards"
-          className="inline-flex items-center gap-1 transition-colors hover:text-cyan-300"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>{standard.group}</span>
-        </Link>
-        <span aria-hidden="true">/</span>
-        <span className="text-white">{standard.shortName}</span>
-      </nav>
-
-      {/* Open Hero + Key Metrics Strip */}
-      <header className="space-y-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-[6px] border border-[#ff3d8b]/45 bg-[#2a1220]/85 px-2.5 py-1 font-sans text-[11px] font-semibold tracking-wide text-white">
-            {standard.code} · {standard.regions.join(" / ")}
-          </span>
-          <span className="ray-badge border border-white/10 px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-[#22d3ee]">
-            Type: {isMandatory ? "Mandatory Law" : "Voluntary Framework"}
-          </span>
-          <span className="ray-badge border border-white/10 px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-[#e6e6e6]">
-            {standard.latestVersion}
-          </span>
-          <span className="ray-badge border border-white/10 px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-[#d4d4d8]">
-            {standard.keyControlMetric}
-          </span>
-          <span className="ray-badge border border-[#59d499]/35 bg-[#59d499]/10 px-3 py-1 font-sans text-[11px] font-semibold tracking-wide text-[#59d499]">
-            {standard.group}
-          </span>
-        </div>
-
-        <h1 className="font-sans text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          {standard.name}
-        </h1>
-
-        <div className="ray-card-edge max-w-4xl p-5 sm:p-6">
-          <p className="font-sans text-[11px] font-semibold tracking-wide text-[#22d3ee] uppercase">
+        <div className={`${CALLOUT_TONES.cyan} mt-2 max-w-4xl p-5 sm:p-6`}>
+          <p className="font-sans text-[11px] font-semibold tracking-wide text-cyan-300 uppercase">
             Overview &amp; Purpose
           </p>
-          <p className="mt-2 text-base leading-[1.7] text-[#e6e6e6] sm:text-lg">
+          <p className="mt-2 text-base leading-[1.7] text-slate-100 sm:text-lg">
             {standard.overview}
           </p>
         </div>
 
+        {standard.slug === "dpdp-act" && (
+          <section
+            aria-labelledby="dpdp-act-timeline-heading"
+            className={`${SURFACES.primaryCard} max-w-4xl p-5 sm:p-6`}
+          >
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <h2
+                id="dpdp-act-timeline-heading"
+                className="flex items-center gap-2 font-sans text-base font-semibold text-white"
+              >
+                <CalendarClock className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+                <span>DPDP Act 2023 &amp; DPDP Rules 2025 Enforcement Timeline</span>
+              </h2>
+              <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-sans text-[11px] font-semibold text-slate-300">
+                Status as of Dec 2026
+              </span>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+                <thead>
+                  <tr className={`border-b ${SURFACES.divider} text-xs font-semibold uppercase tracking-wider text-slate-400`}>
+                    <th className="py-2 pr-4 font-sans">Date</th>
+                    <th className="py-2 pr-4 font-sans">Milestone</th>
+                    <th className="py-2 pr-4 font-sans">Status</th>
+                    <th className="py-2 font-sans">What Applies</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06] text-xs sm:text-sm">
+                  {DPDPA_PHASED_TIMELINE.map((row) => (
+                    <tr key={row.date} className="align-top">
+                      <td className="py-2.5 pr-4 font-semibold whitespace-nowrap text-cyan-300">
+                        {row.date}
+                      </td>
+                      <td className="py-2.5 pr-4 font-medium text-white">
+                        {row.phase}
+                      </td>
+                      <td className="py-2.5 pr-4 whitespace-nowrap text-slate-300">
+                        {row.status}
+                      </td>
+                      <td className="py-2.5 leading-relaxed text-slate-300">
+                        {row.summary}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
         {/* One-line + How It Is Used */}
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="ray-card p-5 sm:p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
+          <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-cyan-300 uppercase">
               In One Line
             </p>
-            <p className="mt-2 text-[15px] leading-[1.68] text-[#e6e6e6] sm:text-base">
+            <p className="mt-2 text-[15px] leading-[1.68] text-slate-200 sm:text-base">
               {standard.tagline}
             </p>
           </div>
-          <div className="ray-card p-5 sm:p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#59d499] uppercase">
+          <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-emerald-300 uppercase">
               How It Is Used
             </p>
-            <p className="mt-2 text-[15px] leading-[1.68] text-[#e6e6e6] sm:text-base">
+            <p className="mt-2 text-[15px] leading-[1.68] text-slate-200 sm:text-base">
               {standard.howUsedSummary}
             </p>
           </div>
         </div>
-
-        <div className="flex flex-wrap gap-3 pt-1">
-          <a
-            href="#checklist"
-            className="ray-btn-mist inline-flex min-h-[40px] items-center gap-2 px-4 text-xs font-semibold"
-          >
-            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            <span>Open Interactive Checklist</span>
-          </a>
-          <Link
-            href={`/standards?left=${standard.slug}#compare`}
-            className="ray-btn-dark inline-flex min-h-[40px] items-center gap-2 px-4 text-xs font-medium"
-          >
-            <Scale className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
-            <span>Compare Against Another Standard</span>
-          </Link>
-          <CopyLinkButton
-            url={`/standards/${standard.slug}`}
-            className="min-h-[40px] px-4 text-xs font-medium"
-          />
-          {standard.owaspHubHref && (
-            <Link
-              href={standard.owaspHubHref}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[#ff3d8b]/40 bg-[#ff3d8b]/10 px-4 text-xs font-semibold text-[#ff9ec4] transition hover:bg-[#ff3d8b]/20"
-            >
-              <span>Explore OWASP Command Hub</span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          )}
-        </div>
-      </header>
+      </DetailPageHeader>
 
       {/* OWASP Hub Bridge Callout when applicable */}
       {standard.owaspHubHref && (
-        <section className="ray-card-edge p-5 sm:p-6">
+        <section className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#ff3d8b]">
+              <p className="font-sans text-xs font-semibold uppercase tracking-[0.06em] text-rose-400">
                 Live Technical Risks on Cyberwallah
               </p>
               <h2 className="mt-1.5 text-lg font-medium text-white">
                 Pair OWASP ASVS v5.0 (May 2025) with OWASP Top 10:2025
               </h2>
-              <p className="mt-1 text-sm text-[#9c9c9d]">
+              <p className="mt-1 text-sm text-slate-400">
                 Inspect every individual Web (2025), API Security, LLM / GenAI, and Mobile
-                OWASP Top 10 vulnerability category inside our dedicated OWASP Command Hub.
+                OWASP Top 10 vulnerability category inside our dedicated OWASP hub.
               </p>
             </div>
-            <Link
-              href={standard.owaspHubHref}
-              className="ray-btn-mist inline-flex min-h-[40px] shrink-0 items-center gap-2 px-4 text-xs font-semibold"
-            >
-              <span>Open /owasp Hub</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <PrimaryCtaLink href={standard.owaspHubHref} className="shrink-0">
+              Open OWASP
+            </PrimaryCtaLink>
           </div>
         </section>
       )}
@@ -352,9 +384,58 @@ export default async function StandardProfilePage({
         items={standard.readinessChecklist}
       />
 
+      {/* Bi-directional Links to DPDPA Basics Visual Track */}
+      {standard.slug === "dpdp-act" && (
+        <section
+          aria-labelledby="dpdpa-basics-track-heading"
+          className={`${SURFACES.primaryCard} space-y-4 p-5 sm:p-6`}
+        >
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+                Visual Companion Track · LAW vs. PRACTICE
+              </p>
+              <h2
+                id="dpdpa-basics-track-heading"
+                className="mt-1 flex items-center gap-2 font-sans text-lg font-semibold text-white"
+              >
+                <BookOpen className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+                <span>Learn Step-by-Step in DPDPA Basics (6 Modules)</span>
+              </h2>
+            </div>
+            <PrimaryCtaLink href="/basics/dpdpa" accent="amber" className="shrink-0">
+              Open DPDPA Basics
+            </PrimaryCtaLink>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {DPDPA_MODULES.map((mod) => (
+              <Link
+                key={mod.slug}
+                href={`/basics/dpdpa/${mod.slug}`}
+                className={`${SURFACES.nestedCard} group min-h-[44px] p-3.5 transition hover:border-cyan-400/50`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-sans text-[11px] font-semibold uppercase tracking-wide text-cyan-300">
+                    {mod.badge}
+                  </span>
+                  <ArrowRight
+                    className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-cyan-300"
+                    aria-hidden="true"
+                  />
+                </div>
+                <p className="mt-1 text-sm font-medium text-white transition group-hover:text-cyan-300">
+                  {mod.title}
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Related Glossary Concepts */}
       {relatedTerms.length > 0 && (
-        <section aria-labelledby="related-terms-heading" className="ray-card-edge space-y-4 p-5 sm:p-6">
+        <section aria-labelledby="related-terms-heading" className={`${SURFACES.primaryCard} space-y-4 p-5 sm:p-6`}>
           <div>
             <h2
               id="related-terms-heading"
@@ -362,7 +443,7 @@ export default async function StandardProfilePage({
             >
               Connected Dictionary Concepts
             </h2>
-            <p className="mt-1 text-xs text-[#9c9c9d]">
+            <p className="mt-1 text-xs text-slate-400">
               Review the exact underlying cybersecurity concepts linked directly inside the
               Cyberwallah dictionary.
             </p>
@@ -373,67 +454,55 @@ export default async function StandardProfilePage({
               <Link
                 key={term.slug}
                 href={getDictionaryTermHref(term.slug)}
-                className="group rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] p-3.5 transition hover:border-[#22d3ee]/50"
+                className={`${SURFACES.nestedCard} group min-h-[44px] p-3.5 transition hover:border-cyan-400/50`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-medium text-white transition group-hover:text-[#67e8f9]">
+                  <span className="text-sm font-medium text-white transition group-hover:text-cyan-300">
                     {term.term}
                   </span>
                   <ArrowRight
-                    className="h-3.5 w-3.5 shrink-0 text-[#808285] transition group-hover:translate-x-0.5 group-hover:text-[#67e8f9]"
+                    className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-cyan-300"
                     aria-hidden="true"
                   />
                 </div>
-                <p className="mt-1 line-clamp-2 text-xs text-[#9c9c9d]">{term.plainEnglish}</p>
+                <p className="mt-1 line-clamp-2 text-xs text-slate-400">{term.plainEnglish}</p>
               </Link>
             ))}
           </div>
         </section>
       )}
 
-      {/* Prev / Next Standard Navigation */}
-      <nav
-        aria-label="Other standards"
-        className="flex flex-col gap-3 border-t border-[#1b1c1e] pt-6 sm:flex-row sm:items-center sm:justify-between"
-      >
-        {prevStandard ? (
-          <Link
-            href={`/standards/${prevStandard.slug}`}
-            className="ray-card-edge inline-flex items-center gap-2.5 px-4 py-3 text-sm text-[#d4d4d8] transition hover:border-[#36393f] hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
-            <span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#808285]">
-                Previous Standard
-              </span>
-              <span className="font-medium text-white">{prevStandard.shortName}</span>
-            </span>
-          </Link>
-        ) : (
-          <Link
-            href="/standards"
-            className="ray-card-edge inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-[#d4d4d8] transition hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to All Standards</span>
-          </Link>
-        )}
+      <PrevNextNav
+        ariaLabel="Other standards"
+        prev={
+          prevStandard
+            ? {
+                href: `/standards/${prevStandard.slug}`,
+                kicker: "Previous Standard",
+                title: prevStandard.shortName,
+              }
+            : {
+                href: "/standards",
+                kicker: "Overview",
+                title: "Back to All Standards",
+              }
+        }
+        next={
+          nextStandard
+            ? {
+                href: `/standards/${nextStandard.slug}`,
+                kicker: "Next Standard",
+                title: nextStandard.shortName,
+              }
+            : null
+        }
+      />
 
-        {nextStandard && (
-          <Link
-            href={`/standards/${nextStandard.slug}`}
-            className="ray-card-edge inline-flex items-center justify-between gap-2.5 px-4 py-3 text-right text-sm text-[#d4d4d8] transition hover:border-[#36393f] hover:text-white sm:justify-end"
-          >
-            <span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#808285]">
-                Next Standard
-              </span>
-              <span className="font-medium text-white">{nextStandard.shortName}</span>
-            </span>
-            <ArrowRight className="h-4 w-4 text-[#59d499]" aria-hidden="true" />
-          </Link>
-        )}
-      </nav>
+      {standard.slug === "dpdp-act" && (
+        <p className={`border-t ${SURFACES.divider} pt-5 text-center text-xs text-slate-500`}>
+          {DPDPA_DISCLAIMER}
+        </p>
+      )}
     </div>
   );
 }

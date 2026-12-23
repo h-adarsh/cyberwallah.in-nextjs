@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowDown, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowDown, ExternalLink } from "lucide-react";
 import { BreachLabExplorer } from "@/components/BreachLabExplorer";
+import { HubHero } from "@/components/ui/HubHero";
+import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import { CASE_VECTORS, CYBER_CASES } from "@/data/cases";
+import { PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
 
 export const metadata: Metadata = {
   title: "Real-World Breach Lab",
@@ -54,96 +55,55 @@ export default function CasesPage() {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-12 px-4 pt-6 pb-16 sm:px-6 lg:px-8">
-      <header className="space-y-8">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-400"
-        >
-          <Link href="/" className="transition-colors hover:text-cyan-300">
-            Home
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-white">Cases</span>
-        </nav>
-
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-[#22d3ee]"
-                aria-hidden="true"
-              />
-              REAL-WORLD BREACH LAB · POST-MORTEM HUB
-            </span>
-
-            <h1 className="mb-4 font-sans text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              Learn Cybersecurity from Real 2025–2026 Incidents
-            </h1>
-
-            <p className="mb-7 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-              Read plain-English post-mortems of real supply chain compromises, AI
-              agent leaks, OAuth hijacks, and zero-days—complete with interactive
-              kill-chain diagrams and hands-on code flaw inspections.
-            </p>
-
-            <div className="flex flex-wrap gap-3">
-              {featured && (
-                <Link
-                  href={`/cases/${featured.slug}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
-                >
-                  <span>Read Featured Story</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              )}
-              <a
-                href="#cases-explorer"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08]"
-              >
-                <span>Browse All {CYBER_CASES.length} Cases</span>
-                <ArrowDown className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <div className="max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] shadow-2xl shadow-cyan-500/10 lg:ml-auto lg:max-w-lg">
-              <Image
-                src="/images/heroes/cases-hero.webp"
-                alt="Detective investigation board showing security incident clues, server icons, magnifying glass, and attack timelines"
-                width={2688}
-                height={1512}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="h-auto w-full object-cover"
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-          {summaryStats.map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-2xl border border-white/[0.08] bg-[#0b101b]/80 p-4 transition-colors hover:border-cyan-500/30"
+    <div className={`${PAGE_CONTAINER.hub} space-y-12`}>
+      <HubHero
+        breadcrumbs={[{ label: "Cases" }]}
+        eyebrow="Real-World Breach Lab · Post-Mortem Hub"
+        title="Learn Cybersecurity from Real 2025–2026 Incidents"
+        subtitle="Read plain-English post-mortems of real supply chain compromises, AI agent leaks, OAuth hijacks, and zero-days—complete with interactive kill-chain diagrams and hands-on code flaw inspections."
+        actions={
+          <>
+            {featured && (
+              <PrimaryCtaLink href={`/cases/${featured.slug}`}>
+                Read Featured Story
+              </PrimaryCtaLink>
+            )}
+            <SecondaryCtaLink
+              href="#cases-explorer"
+              leadingIcon={<ArrowDown className="h-4 w-4 text-cyan-300" aria-hidden="true" />}
             >
-              <p className="font-sans text-xl font-bold text-white sm:text-2xl">
-                {stat.value}
-              </p>
-              <p className="mt-1 text-sm font-medium text-[#e6e6e6]">
-                {stat.label}
-              </p>
-              <p className="mt-0.5 text-xs text-slate-400">{stat.note}</p>
-            </div>
-          ))}
-        </div>
-      </header>
+              Browse All {CYBER_CASES.length} Cases
+            </SecondaryCtaLink>
+          </>
+        }
+        image={{
+          src: "/images/heroes/cases-hero.webp",
+          alt: "Detective investigation board showing security incident clues, server icons, magnifying glass, and attack timelines",
+          width: 2688,
+          height: 1512,
+        }}
+      />
+
+      <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+        {summaryStats.map((stat) => (
+          <div
+            key={stat.label}
+            className={`${SURFACES.primaryCardHover} p-4`}
+          >
+            <p className="font-sans text-xl font-bold text-white sm:text-2xl">
+              {stat.value}
+            </p>
+            <p className="mt-1 text-sm font-medium text-[#e6e6e6]">
+              {stat.label}
+            </p>
+            <p className="mt-0.5 text-xs text-slate-400">{stat.note}</p>
+          </div>
+        ))}
+      </div>
 
       <BreachLabExplorer cases={CYBER_CASES} />
 
-      <footer className="rounded-2xl border border-white/[0.08] bg-[#0b101b]/80 p-6">
+      <footer className={`${SURFACES.primaryCard} p-6`}>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-[#22d3ee]">
@@ -169,20 +129,12 @@ export default function CasesPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
-            <Link
-              href="/owasp"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-medium text-white transition-colors hover:border-white/25 hover:bg-white/[0.08]"
-            >
-              Explore OWASP Hub
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-            <Link
-              href="/dictionary"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 px-4 py-2 text-xs font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
-            >
+            <SecondaryCtaLink href="/owasp">
+              Explore OWASP
+            </SecondaryCtaLink>
+            <PrimaryCtaLink href="/dictionary">
               Open A–Z Dictionary
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+            </PrimaryCtaLink>
           </div>
         </div>
       </footer>

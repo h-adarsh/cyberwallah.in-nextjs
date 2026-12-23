@@ -2,16 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
   BookOpen,
   Clock,
   HelpCircle,
   Lightbulb,
   ShieldAlert,
 } from "lucide-react";
-import CopyLinkButton from "@/components/CopyLinkButton";
 import { GatewayArp3DLoader } from "@/components/GatewayArp3DLoader";
 import { Http1VsHttp2Lab } from "@/components/Http1VsHttp2Lab";
 import { IcmpTracerouteLab } from "@/components/IcmpTracerouteLab";
@@ -24,6 +20,8 @@ import { RoutingNatLab } from "@/components/RoutingNatLab";
 import { SubnetBitwiseLab } from "@/components/SubnetBitwiseLab";
 import { UdpPlaygroundLab } from "@/components/UdpPlaygroundLab";
 import { WiresharkCaptureLab } from "@/components/WiresharkCaptureLab";
+import { PrevNextNav, PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
+import { DetailPageHeader } from "@/components/ui/DetailPageHeader";
 import { getCaseBySlug } from "@/data/cases";
 import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import {
@@ -32,6 +30,12 @@ import {
   getModuleForLessonSlug,
 } from "@/data/curriculum";
 import { getTermBySlug } from "@/data/glossary";
+import {
+  CALLOUT_TONES,
+  EYEBROW_PILL,
+  PAGE_CONTAINER,
+  SURFACES,
+} from "@/lib/ui-tokens";
 
 export const dynamicParams = false;
 
@@ -123,93 +127,72 @@ export default async function LearnLessonPage({
       : null;
 
   return (
-    <article className="mx-auto w-full max-w-5xl space-y-10 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
-      {/* Breadcrumb + Quick Lesson Switcher */}
-      <div className="mb-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs text-slate-400"
-        >
-          <Link
-            href="/learn"
-            className="transition-colors hover:text-cyan-300"
-          >
-            Learn
-          </Link>
-          <span aria-hidden="true">/</span>
-          <Link
-            href={currentModule ? `/learn#${currentModule.id}-roadmap` : "/learn"}
-            className="transition-colors hover:text-cyan-300"
-          >
-            {currentModule ? currentModule.badge.split(" · ")[0] : "Module 1"}
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-white">
-            Lesson {lesson.number}
-          </span>
-        </nav>
-
-        <LessonSwitcher
-          currentSlug={lesson.slug}
-          currentNumber={lesson.number}
-        />
-      </div>
-
-      {/* Story Header */}
-      <header className="ray-card ray-card-edge p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 font-sans text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
+    <article className={`${PAGE_CONTAINER.detail} space-y-10`}>
+      <DetailPageHeader
+        breadcrumbs={[
+          { label: "Learn", href: "/learn" },
+          {
+            label: currentModule ? currentModule.badge.split(" · ")[0] : "Module 1",
+            href: currentModule ? `/learn#${currentModule.id}-roadmap` : "/learn",
+          },
+          { label: `Lesson ${lesson.number}` },
+        ]}
+        breadcrumbActions={
+          <LessonSwitcher
+            currentSlug={lesson.slug}
+            currentNumber={lesson.number}
+          />
+        }
+        metaLeft={
+          <>
+            <span className={EYEBROW_PILL.cyan}>
+              <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
               Lesson {lesson.number}
             </span>
-            <span className="inline-flex items-center gap-1 text-[#9c9c9d]">
+            <span className="inline-flex items-center gap-1 text-slate-400">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               {lesson.readTime}
             </span>
-          </div>
-
-          <CopyLinkButton
-            url={`/learn/${lesson.slug}`}
-            label="Copy Lesson Link"
-            className="rounded-lg px-3 py-2 text-xs font-medium"
-          />
-        </div>
-
-        <h1 className="mt-5 text-3xl font-normal leading-[1.14] tracking-tight text-white sm:text-4xl">
-          {lesson.title}
-        </h1>
-
-        <p className="mt-3 text-base leading-[1.7] text-[#d4d4d8]">
-          {lesson.hook}
-        </p>
-
+          </>
+        }
+        copyUrl={`/learn/${lesson.slug}`}
+        copyLabel="Copy Lesson Link"
+        title={lesson.title}
+        intro={lesson.hook}
+      >
         {/* Everyday Society / Postal Analogy */}
-        <div className="mt-6 rounded-2xl border border-[#ff3d8b]/25 bg-[#ff3d8b]/[0.06] p-5">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#ff86b7]">
+        <div className={`${CALLOUT_TONES.rose} mt-2 p-5`}>
+          <div className="flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.06em] text-rose-300">
             <Lightbulb className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{lesson.analogy.title}</span>
           </div>
-          <p className="mt-2 text-sm leading-[1.7] text-[#e4e4e7]">
+          <p className="mt-2 text-sm leading-[1.7] text-slate-200">
             {lesson.analogy.body}
           </p>
         </div>
-      </header>
+      </DetailPageHeader>
 
       {/* 30-Second Jargon Decoder */}
-      <section aria-labelledby="jargon-heading" className="ray-card p-6">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#22d3ee]">
+      <section aria-labelledby="jargon-heading" className={`${SURFACES.primaryCard} p-6`}>
+        <div className="flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.06em] text-cyan-300">
           <HelpCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <h2 id="jargon-heading">30-Second Jargon Decoder</h2>
         </div>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div
+          className={`mt-4 grid gap-4 ${
+            lesson.jargonDecoder.length % 3 === 0
+              ? "md:grid-cols-3"
+              : "sm:grid-cols-2"
+          }`}
+        >
           {lesson.jargonDecoder.map((entry) => (
             <div
               key={entry.term}
-              className="rounded-xl border border-[#1b1c1e] bg-[#0b0c0e] p-4"
+              className={`${SURFACES.nestedCard} p-4`}
             >
               <h3 className="text-sm font-semibold text-white">{entry.term}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#b4b4b8]">
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
                 {entry.plainEnglish}
               </p>
             </div>
@@ -267,8 +250,8 @@ export default async function LearnLessonPage({
 
       {/* Key Takeaway + Related Dictionary & Cases */}
       <div className="grid gap-6 md:grid-cols-2">
-        <section className="rounded-2xl border border-[#59d499]/30 bg-[#59d499]/[0.07] p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#59d499]">
+        <section className={`${CALLOUT_TONES.emerald} p-6`}>
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.06em] text-emerald-300">
             Key Takeaway
           </p>
           <p className="mt-2 text-sm font-medium leading-relaxed text-white">
@@ -276,7 +259,7 @@ export default async function LearnLessonPage({
           </p>
         </section>
 
-        <section className="ray-card p-6">
+        <section className={`${SURFACES.primaryCard} p-6`}>
           <h2 className="text-sm font-semibold text-white">
             Connected Dictionary Terms &amp; Real Breaches
           </h2>
@@ -287,9 +270,9 @@ export default async function LearnLessonPage({
                 <Link
                   key={termSlug}
                   href={getDictionaryTermHref(termSlug)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#e4e4e7] transition-colors hover:border-[#22d3ee]/40 hover:text-[#22d3ee]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
                 >
-                  <BookOpen className="h-3.5 w-3.5 text-[#22d3ee]" />
+                  <BookOpen className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
                   {term?.term ?? termSlug}
                 </Link>
               );
@@ -300,11 +283,10 @@ export default async function LearnLessonPage({
                 <Link
                   key={caseSlug}
                   href={`/cases/${caseSlug}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#ff3d8b]/30 bg-[#ff3d8b]/10 px-3 py-1.5 text-xs font-medium text-[#ff86b7] transition-colors hover:border-[#ff3d8b]/50 hover:text-white"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition-colors hover:border-rose-400/50 hover:text-white"
                 >
-                  <ShieldAlert className="h-3.5 w-3.5" />
+                  <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                   {item?.title ?? caseSlug}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               );
             })}
@@ -315,113 +297,68 @@ export default async function LearnLessonPage({
       {/* Stateless 3-Question Self-Check Quiz */}
       <LessonQuiz questions={lesson.quiz} />
 
-      {/* Previous / Next Lesson Navigation */}
-      <nav
-        aria-label="Lesson navigation"
-        className="grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-2"
-      >
-        {prevLesson ? (
-          <Link
-            href={`/learn/${prevLesson.slug}`}
-            className="ray-card group flex flex-col justify-between p-5 transition-colors hover:border-[#22d3ee]/40"
-          >
-            <span className="inline-flex items-center gap-1 text-xs text-[#9c9c9d]">
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Previous Lesson
-            </span>
-            <span className="mt-1.5 text-sm font-medium text-white group-hover:text-[#22d3ee]">
-              Lesson {prevLesson.number}: {prevLesson.title}
-            </span>
-          </Link>
-        ) : (
-          <Link
-            href="/learn"
-            className="ray-card group flex flex-col justify-between p-5 transition-colors hover:border-[#22d3ee]/40"
-          >
-            <span className="inline-flex items-center gap-1 text-xs text-[#9c9c9d]">
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Module Overview
-            </span>
-            <span className="mt-1.5 text-sm font-medium text-white group-hover:text-[#22d3ee]">
-              Back to Module 1 Roadmap
-            </span>
-          </Link>
-        )}
-
-        {nextLesson ? (
-          <Link
-            href={`/learn/${nextLesson.slug}`}
-            className="ray-card ray-card-edge group flex flex-col justify-between gap-3 p-5 text-left transition-colors hover:border-[#22d3ee]/45"
-          >
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="font-semibold uppercase tracking-[0.05em] text-[#22d3ee]">
-                {currentModule && !currentModule.lessons.some((l) => l.slug === nextLesson.slug)
-                  ? "Up Next · Start Module 2"
-                  : "Up Next"}
-              </span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#22d3ee] transition-transform group-hover:translate-x-1" />
-            </div>
-            <div>
-              <p className="text-sm font-medium text-white group-hover:text-[#22d3ee]">
-                Lesson {nextLesson.number}: {nextLesson.title}
-              </p>
-              <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#9c9c9d]">
-                {nextLesson.subtitle}
-              </p>
-            </div>
-            {nextLesson.labTitle && (
-              <span className="w-fit rounded-md border border-[#ff3d8b]/30 bg-[#ff3d8b]/10 px-2 py-0.5 text-[11px] font-medium text-[#ff86b7]">
-                {nextLesson.labTitle}
-              </span>
-            )}
-          </Link>
-        ) : (
-          <Link
-            href="/learn"
-            className="ray-card group flex flex-col justify-between p-5 text-right transition-colors hover:border-[#59d499]/40"
-          >
-            <span className="inline-flex items-center justify-end gap-1 text-xs text-[#59d499]">
-              Curriculum Complete · All 25 Lessons
-              <ArrowRight className="h-3.5 w-3.5" />
-            </span>
-            <span className="mt-1.5 text-sm font-medium text-white group-hover:text-[#59d499]">
-              Review Full Module 1 &amp; 2 Roadmap
-            </span>
-          </Link>
-        )}
-      </nav>
+      <PrevNextNav
+        ariaLabel="Lesson navigation"
+        prev={
+          prevLesson
+            ? {
+                href: `/learn/${prevLesson.slug}`,
+                kicker: "Previous Lesson",
+                title: `Lesson ${prevLesson.number}: ${prevLesson.title}`,
+              }
+            : {
+                href: "/learn",
+                kicker: "Module Overview",
+                title: "Back to Module 1 Roadmap",
+              }
+        }
+        next={
+          nextLesson
+            ? {
+                href: `/learn/${nextLesson.slug}`,
+                kicker:
+                  currentModule && !currentModule.lessons.some((l) => l.slug === nextLesson.slug)
+                    ? "Up Next · Start Module 2"
+                    : "Next Lesson",
+                title: `Lesson ${nextLesson.number}: ${nextLesson.title}`,
+              }
+            : {
+                href: "/learn",
+                kicker: "Curriculum Complete · All 25 Lessons",
+                title: "Review Full Module 1 & 2 Roadmap",
+                highlight: true,
+              }
+        }
+      />
 
       {/* Final Lesson Completion Card */}
       {!nextLesson && (
         <section
           aria-label="Curriculum completion next steps"
-          className="ray-card ray-card-edge space-y-4 p-6 sm:p-8"
+          className={`${SURFACES.primaryCard} space-y-4 p-6 sm:p-8`}
         >
-          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[#59d499]">
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.06em] text-emerald-300">
             CURRICULUM MILESTONE · 25 / 25 LESSONS COMPLETE
           </p>
-          <h2 className="text-2xl font-medium tracking-tight text-white">
+          <h2 className="font-sans text-2xl font-medium tracking-tight text-white">
             Apply Your Networking &amp; Protocol Skills to Real Breaches
           </h2>
-          <p className="max-w-3xl text-sm leading-relaxed text-[#d4d4d8]">
+          <p className="max-w-3xl text-sm leading-relaxed text-slate-300">
             You have traced packets from browser fetch() and CIDR masks through Wireshark, DNS records, HTTP/2 binary frames, HPACK compression, and QUIC. Put those mental models to work inside real breach post-mortems and A–Z security terminology.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
-            <Link
+            <PrimaryCtaLink
               href="/cases"
-              className="ray-btn-mist inline-flex min-h-[42px] items-center gap-2 px-5 text-sm font-medium"
+              leadingIcon={<ShieldAlert className="h-4 w-4" aria-hidden="true" />}
             >
-              <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-              <span>Explore Real-World Breach Lab</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
+              Explore Real-World Breach Lab
+            </PrimaryCtaLink>
+            <SecondaryCtaLink
               href="/dictionary"
-              className="ray-btn-dark inline-flex min-h-[42px] items-center gap-2 border border-[#2f3031] px-5 text-sm font-medium text-[#e4e4e7] transition hover:text-white"
+              leadingIcon={<BookOpen className="h-4 w-4 text-cyan-300" aria-hidden="true" />}
             >
-              <BookOpen className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
-              <span>Browse A–Z Dictionary</span>
-            </Link>
+              Browse A–Z Dictionary
+            </SecondaryCtaLink>
           </div>
         </section>
       )}

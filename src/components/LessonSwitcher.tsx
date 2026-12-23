@@ -48,7 +48,7 @@ export function LessonSwitcher({
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="inline-flex min-h-[34px] items-center gap-2 rounded-lg border border-white/15 bg-[#090a0c] px-3 py-1.5 text-xs font-medium text-[#e4e4e7] transition-colors hover:border-[#22d3ee]/45 hover:text-white"
+        className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-white/15 bg-[#090a0c] px-3.5 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/45 hover:text-white"
       >
         <List className="h-3.5 w-3.5 text-[#22d3ee]" aria-hidden="true" />
         <span>

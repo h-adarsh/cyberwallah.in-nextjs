@@ -3,8 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
   BookOpen,
   CheckCircle2,
   Flame,
@@ -14,12 +12,15 @@ import {
   Wrench,
 } from "lucide-react";
 import { FormattedText } from "@/components/FormattedText";
+import { PrevNextNav } from "@/components/ui/Button";
+import { DetailPageHeader } from "@/components/ui/DetailPageHeader";
 import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import { getTermBySlug } from "@/data/glossary";
 import {
   OWASP_MOBILE_2024_RISKS,
   getOwaspMobileRiskBySlug,
 } from "@/data/owasp-mobile-2024";
+import { CALLOUT_TONES, PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
 
 export const dynamicParams = false;
 
@@ -70,55 +71,27 @@ async function OwaspMobileRiskBody({
 
   return (
     <div className="space-y-10">
-      {/* Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#9c9c9d]"
+      <DetailPageHeader
+        breadcrumbs={[
+          { label: "OWASP", href: "/owasp" },
+          { label: "Mobile Top 10 (2024)", href: "/owasp/mobile" },
+          { label: `${risk.code}: ${risk.title}` },
+        ]}
+        copyUrl={`https://cyberwallah.in/owasp/mobile/${risk.slug}`}
+        metaLeft={
+          <>
+            <span className="inline-flex items-center rounded-md border border-rose-500/35 bg-rose-500/15 px-3 py-1 font-mono text-xs font-semibold text-white">
+              {risk.code} · Rank #{risk.rank} (2024)
+            </span>
+            <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-sans text-xs font-medium text-cyan-300">
+              {risk.masvsCategory}
+            </span>
+          </>
+        }
+        title={`${risk.code}: ${risk.title}`}
       >
-        <Link
-          href="/owasp"
-          className="text-[#d4d4d8] transition-colors hover:text-white"
-        >
-          OWASP Hub
-        </Link>
-        <span aria-hidden="true">/</span>
-        <Link
-          href="/owasp/mobile"
-          className="inline-flex items-center gap-1.5 text-[#d4d4d8] transition-colors hover:text-white"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Mobile Top 10 (2024)</span>
-        </Link>
-        <span aria-hidden="true">/</span>
-        <span className="text-white">
-          {risk.code}: {risk.title}
-        </span>
-      </nav>
-
-      {/* Header */}
-      <header className="space-y-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-[6px] border border-[#ff3d8b]/45 bg-[#2a1220]/85 px-3 py-1 font-mono text-xs font-semibold text-white">
-            {risk.code} · Rank #{risk.rank} (2024)
-          </span>
-          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#22d3ee]">
-            {risk.masvsCategory}
-          </span>
-        </div>
-
-        <h1 className="text-3xl font-normal tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
-          {risk.code}: {risk.title}
-        </h1>
-
-        {/* Plain English Spotlight */}
-        <div
-          className="ray-card p-6 sm:p-7"
-          style={{
-            boxShadow:
-              "rgba(255,255,255,0.06) 0px 1px 0px 0px inset, rgba(34,211,238,0.32) 0px 0px 0px 1px, rgba(0,0,0,0.3) 0px -1px 0px 0px inset",
-          }}
-        >
-          <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
+        <div className={`${CALLOUT_TONES.cyan} p-6 sm:p-7`}>
+          <p className="flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.06em] text-cyan-300 uppercase">
             <Lightbulb className="h-4 w-4" aria-hidden="true" />
             <span>In Plain English</span>
           </p>
@@ -129,24 +102,24 @@ async function OwaspMobileRiskBody({
 
         {/* One-Line Summary & Main Fix */}
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="ray-card p-6">
-            <p className="font-mono text-xs tracking-[0.06em] text-[#ff3d8b] uppercase">
+          <div className={`${SURFACES.primaryCard} p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-rose-400 uppercase">
               In One Line
             </p>
-            <p className="mt-2 text-base leading-[1.65] text-[#e6e6e6]">
+            <p className="mt-2 text-base leading-[1.65] text-slate-200">
               <FormattedText text={risk.inOneLine} />
             </p>
           </div>
-          <div className="ray-card p-6">
-            <p className="font-mono text-xs tracking-[0.06em] text-[#59d499] uppercase">
+          <div className={`${SURFACES.primaryCard} p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-emerald-300 uppercase">
               Main Fix
             </p>
-            <p className="mt-2 text-base leading-[1.65] text-[#e6e6e6]">
+            <p className="mt-2 text-base leading-[1.65] text-slate-200">
               <FormattedText text={risk.mainFix} />
             </p>
           </div>
         </div>
-      </header>
+      </DetailPageHeader>
 
       {/* Real-World Scenario & Use Case */}
       <section aria-labelledby="mobile-scenarios-heading" className="grid gap-4 lg:grid-cols-2">
@@ -270,47 +243,27 @@ async function OwaspMobileRiskBody({
         </section>
       )}
 
-      {/* Prev / Next Navigation */}
-      <nav
-        aria-label="OWASP Mobile Top 10 risk navigation"
-        className="grid gap-4 border-t border-[#1b1c1e] pt-6 sm:grid-cols-2"
-      >
-        {prev ? (
-          <Link
-            href={`/owasp/mobile/${prev.slug}`}
-            className="ray-card flex items-center justify-between p-5 transition-colors hover:border-[#22d3ee]"
-          >
-            <div>
-              <p className="font-mono text-xs text-[#9c9c9d] uppercase">
-                Previous Risk
-              </p>
-              <p className="mt-1 text-base font-medium text-white">
-                {prev.code}: {prev.title}
-              </p>
-            </div>
-            <ArrowLeft className="h-4 w-4 text-[#9c9c9d]" aria-hidden="true" />
-          </Link>
-        ) : (
-          <div />
-        )}
-
-        {next && (
-          <Link
-            href={`/owasp/mobile/${next.slug}`}
-            className="ray-card flex items-center justify-between p-5 transition-colors hover:border-[#22d3ee]"
-          >
-            <div>
-              <p className="font-mono text-xs text-[#9c9c9d] uppercase">
-                Next Risk
-              </p>
-              <p className="mt-1 text-base font-medium text-white">
-                {next.code}: {next.title}
-              </p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
-          </Link>
-        )}
-      </nav>
+      <PrevNextNav
+        ariaLabel="OWASP Mobile Top 10 risk navigation"
+        prev={
+          prev
+            ? {
+                href: `/owasp/mobile/${prev.slug}`,
+                kicker: "Previous Risk",
+                title: `${prev.code}: ${prev.title}`,
+              }
+            : null
+        }
+        next={
+          next
+            ? {
+                href: `/owasp/mobile/${next.slug}`,
+                kicker: "Next Risk",
+                title: `${next.code}: ${next.title}`,
+              }
+            : null
+        }
+      />
     </div>
   );
 }
@@ -321,7 +274,7 @@ export default function OwaspMobileRiskPage({
   params: Promise<{ code: string }>;
 }) {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pt-8 pb-20 sm:px-6 lg:px-8">
+    <div className={PAGE_CONTAINER.detail}>
       <Suspense
         fallback={
           <div className="ray-card p-6 text-base text-[#d4d4d8]">

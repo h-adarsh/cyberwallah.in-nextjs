@@ -87,7 +87,7 @@ export function TermDetailContent({
                 type="button"
                 onClick={() => onToggleMastered(term.slug)}
                 aria-pressed={isMastered}
-                className={`inline-flex min-h-[34px] items-center gap-1.5 px-3 text-[12px] ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 px-3 text-[12px] ${
                   isMastered ? "ray-btn-mist" : "ray-btn-dark"
                 }`}
               >
@@ -107,7 +107,7 @@ export function TermDetailContent({
                 onClick={() => onToggleBookmark(term.slug)}
                 aria-pressed={isBookmarked}
                 aria-label={isBookmarked ? "Remove bookmark" : "Bookmark term"}
-                className={`inline-flex min-h-[34px] items-center gap-1.5 px-3 text-[12px] ${
+                className={`inline-flex min-h-[40px] items-center gap-1.5 px-3 text-[12px] ${
                   isBookmarked ? "ray-btn-mist" : "ray-btn-dark"
                 }`}
               >
@@ -124,7 +124,7 @@ export function TermDetailContent({
             {showPermalink && (
               <Link
                 href={getDictionaryTermHref(term.slug)}
-                className="ray-btn-dark inline-flex min-h-[34px] items-center gap-1.5 px-3 text-[12px]"
+                className="ray-btn-dark inline-flex min-h-[40px] items-center gap-1.5 px-3 text-[12px]"
                 title="Open standalone SEO page"
               >
                 <span>Open Page</span>
@@ -147,7 +147,7 @@ export function TermDetailContent({
           {term.owaspRef && (
             <Link
               href="/owasp"
-              className="ray-badge border border-[#ff3d8b]/40 bg-[#2a1220]/70 px-2 py-0.5 font-sans text-[11px] font-semibold tracking-wide text-[#ff86b7] transition-colors hover:text-white"
+              className="ray-badge inline-flex min-h-[40px] items-center border border-[#ff3d8b]/40 bg-[#2a1220]/70 px-3 py-1.5 font-sans text-[11px] font-semibold tracking-wide text-[#ff86b7] transition-colors hover:text-white"
             >
               {term.owaspRef}
             </Link>
@@ -206,7 +206,7 @@ export function TermDetailContent({
             <button
               type="button"
               onClick={handleCopySnippet}
-              className="ray-btn-dark inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px]"
+              className="ray-btn-dark inline-flex min-h-[40px] items-center gap-1.5 px-3 py-1.5 text-xs"
             >
               {copied ? (
                 <>
@@ -283,7 +283,7 @@ export function TermDetailContent({
                     key={rel.slug}
                     type="button"
                     onClick={() => onSelectRelatedSlug(rel.slug)}
-                    className="ray-btn-dark inline-flex min-h-[34px] items-center px-3 py-1.5 text-[13px]"
+                    className="ray-btn-dark inline-flex min-h-[40px] items-center px-3 py-1.5 text-[13px]"
                   >
                     {rel.term}
                   </button>
@@ -291,7 +291,7 @@ export function TermDetailContent({
                   <Link
                     key={rel.slug}
                     href={getDictionaryTermHref(rel.slug)}
-                    className="ray-btn-dark inline-flex min-h-[34px] items-center px-3 py-1.5 text-[13px]"
+                    className="ray-btn-dark inline-flex min-h-[40px] items-center px-3 py-1.5 text-[13px]"
                   >
                     {rel.term}
                   </Link>
@@ -311,7 +311,7 @@ export function TermDetailContent({
                   <Link
                     key={c.slug}
                     href={`/cases/${c.slug}`}
-                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#22d3ee]/25 bg-[#22d3ee]/[0.06] px-3 py-1.5 text-[13px] text-[#e4e4e7] transition-colors hover:border-[#22d3ee]/50 hover:text-white"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#22d3ee]/25 bg-[#22d3ee]/[0.06] px-3 py-1.5 text-[13px] text-[#e4e4e7] transition-colors hover:border-[#22d3ee]/50 hover:text-white"
                   >
                     <span>{c.title}</span>
                     <ArrowUpRight className="h-3.5 w-3.5 text-[#22d3ee]" aria-hidden="true" />

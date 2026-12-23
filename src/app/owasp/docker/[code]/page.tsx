@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   AlertTriangle,
-  ArrowLeft,
   ArrowRight,
   BookOpen,
   CheckCircle2,
@@ -11,12 +10,15 @@ import {
   Terminal,
 } from "lucide-react";
 import { FormattedText } from "@/components/FormattedText";
+import { PrevNextNav } from "@/components/ui/Button";
+import { DetailPageHeader } from "@/components/ui/DetailPageHeader";
 import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import { getTermBySlug } from "@/data/glossary";
 import {
   OWASP_DOCKER_CONTROLS,
   getOwaspDockerControlBySlug,
 } from "@/data/owasp-docker";
+import { PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
 
 export const dynamicParams = false;
 
@@ -65,69 +67,48 @@ export default async function OwaspDockerControlDetailPage({
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-10 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
-      {/* Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6a6b6c]"
+    <div className={`${PAGE_CONTAINER.detail} space-y-10`}>
+      <DetailPageHeader
+        breadcrumbs={[
+          { label: "OWASP", href: "/owasp" },
+          { label: "Docker Top 10", href: "/owasp/docker" },
+          { label: `${control.code}: ${control.title}` },
+        ]}
+        copyUrl={`https://cyberwallah.in/owasp/docker/${control.slug}`}
+        metaLeft={
+          <>
+            <span className="inline-flex items-center rounded-md border border-rose-500/35 bg-rose-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-white">
+              {control.code} · Control #{control.rank}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-sans text-xs font-medium text-cyan-300">
+              Severity: {control.severity}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-sans text-xs font-medium text-emerald-300">
+              OWASP Docker Top 10
+            </span>
+          </>
+        }
+        title={`${control.code}: ${control.title}`}
       >
-        <Link
-          href="/owasp"
-          className="text-[#9c9c9d] transition-colors hover:text-white"
-        >
-          OWASP Hub
-        </Link>
-        <span aria-hidden="true">/</span>
-        <Link
-          href="/owasp/docker"
-          className="inline-flex items-center gap-1 text-[#9c9c9d] transition-colors hover:text-white"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Docker Top 10</span>
-        </Link>
-        <span aria-hidden="true">/</span>
-        <span className="text-white">
-          {control.code}: {control.title}
-        </span>
-      </nav>
-
-      {/* Header + Summary */}
-      <header className="space-y-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-[6px] border border-[#ff3d8b]/45 bg-[#2a1220]/85 px-2.5 py-1 font-mono text-xs font-semibold text-white">
-            {control.code} · Control #{control.rank}
-          </span>
-          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#22d3ee]">
-            Severity: {control.severity}
-          </span>
-          <span className="ray-badge border border-[#59d499]/35 bg-[#59d499]/10 px-3 py-1 font-mono text-xs font-medium text-[#59d499]">
-            OWASP Docker Top 10
-          </span>
-        </div>
-
-        <h1 className="text-3xl font-normal tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
-          {control.code}: {control.title}
-        </h1>
-
-        <div className="grid gap-4 lg:grid-cols-2">
-          <div className="ray-card p-5 sm:p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
+        <div className="grid gap-4 pt-2 lg:grid-cols-2">
+          <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-cyan-300 uppercase">
               In One Line
             </p>
-            <p className="mt-2 text-[15px] leading-[1.68] text-[#e6e6e6] sm:text-base">
+            <p className="mt-2 text-[15px] leading-[1.68] text-slate-200 sm:text-base">
               <FormattedText text={control.oneLine} />
             </p>
           </div>
-          <div className="ray-card p-5 sm:p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#59d499] uppercase">
+          <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-emerald-300 uppercase">
               Main Fix
             </p>
-            <p className="mt-2 text-[15px] leading-[1.68] text-[#e6e6e6] sm:text-base">
+            <p className="mt-2 text-[15px] leading-[1.68] text-slate-200 sm:text-base">
               <FormattedText text={control.mainFix} />
             </p>
           </div>
         </div>
-      </header>
+      </DetailPageHeader>
 
       {/* Threat Scenarios & How to Prevent */}
       <section className="grid gap-4 lg:grid-cols-2">
@@ -222,53 +203,31 @@ export default async function OwaspDockerControlDetailPage({
         </section>
       )}
 
-      {/* Prev / Next Navigation */}
-      <nav
-        aria-label="Other Docker controls"
-        className="flex flex-col gap-3 border-t border-[#1b1c1e] pt-6 sm:flex-row sm:items-center sm:justify-between"
-      >
-        {prev ? (
-          <Link
-            href={`/owasp/docker/${prev.slug}`}
-            className="ray-card-edge inline-flex items-center gap-2.5 px-4 py-3 text-sm text-[#d4d4d8] transition hover:border-[#36393f] hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
-            <span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#808285]">
-                Previous Control
-              </span>
-              <span className="font-medium text-white">
-                {prev.code}: {prev.title}
-              </span>
-            </span>
-          </Link>
-        ) : (
-          <Link
-            href="/owasp/docker"
-            className="ray-card-edge inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-[#d4d4d8] transition hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to Docker Top 10</span>
-          </Link>
-        )}
-
-        {next && (
-          <Link
-            href={`/owasp/docker/${next.slug}`}
-            className="ray-card-edge inline-flex items-center justify-between gap-2.5 px-4 py-3 text-right text-sm text-[#d4d4d8] transition hover:border-[#36393f] hover:text-white sm:justify-end"
-          >
-            <span>
-              <span className="block text-[10px] uppercase tracking-wider text-[#808285]">
-                Next Control
-              </span>
-              <span className="font-medium text-white">
-                {next.code}: {next.title}
-              </span>
-            </span>
-            <ArrowRight className="h-4 w-4 text-[#59d499]" aria-hidden="true" />
-          </Link>
-        )}
-      </nav>
+      <PrevNextNav
+        ariaLabel="Other Docker controls"
+        prev={
+          prev
+            ? {
+                href: `/owasp/docker/${prev.slug}`,
+                kicker: "Previous Control",
+                title: `${prev.code}: ${prev.title}`,
+              }
+            : {
+                href: "/owasp/docker",
+                kicker: "Overview",
+                title: "Back to Docker Top 10",
+              }
+        }
+        next={
+          next
+            ? {
+                href: `/owasp/docker/${next.slug}`,
+                kicker: "Next Control",
+                title: `${next.code}: ${next.title}`,
+              }
+            : null
+        }
+      />
     </div>
   );
 }

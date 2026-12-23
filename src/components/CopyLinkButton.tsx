@@ -52,7 +52,7 @@ export default function CopyLinkButton({
       type="button"
       onClick={handleCopy}
       aria-live="polite"
-      className={`ray-btn-dark inline-flex items-center gap-1.5 transition ${className}`}
+      className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.04] px-3.5 py-2 font-sans text-xs font-medium text-slate-100 transition hover:border-white/25 hover:bg-white/[0.08] ${className}`}
     >
       {copied ? (
         <>

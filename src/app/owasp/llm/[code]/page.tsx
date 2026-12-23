@@ -4,8 +4,6 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import {
   AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
   BookOpen,
   CheckCircle2,
   Cpu,
@@ -16,12 +14,15 @@ import {
   Target,
 } from "lucide-react";
 import { FormattedText } from "@/components/FormattedText";
+import { PrevNextNav } from "@/components/ui/Button";
+import { DetailPageHeader } from "@/components/ui/DetailPageHeader";
 import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import { getTermBySlug } from "@/data/glossary";
 import {
   OWASP_LLM_2025_RISKS,
   getOwaspLlmRiskBySlug,
 } from "@/data/owasp-llm-2025";
+import { CALLOUT_TONES, PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
 
 export const dynamicParams = false;
 
@@ -72,89 +73,68 @@ async function OwaspLlmRiskBody({
 
   return (
     <div className="space-y-10">
-      {/* Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6a6b6c]"
+      <DetailPageHeader
+        breadcrumbs={[
+          { label: "OWASP", href: "/owasp" },
+          { label: "LLM & GenAI Top 10 (2025)", href: "/owasp/llm" },
+          { label: `${risk.code}: ${risk.title}` },
+        ]}
+        copyUrl={`https://cyberwallah.in/owasp/llm/${risk.slug}`}
+        metaLeft={
+          <>
+            <span className="inline-flex items-center rounded-md border border-rose-500/35 bg-rose-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-white">
+              {risk.code} · Rank #{risk.rank} (2025)
+            </span>
+            <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-sans text-xs font-medium text-cyan-300">
+              Prevalence: {risk.prevalence}
+            </span>
+          </>
+        }
+        title={`${risk.code}: ${risk.title}`}
       >
-        <Link
-          href="/owasp"
-          className="text-[#9c9c9d] transition-colors hover:text-white"
-        >
-          OWASP Hub
-        </Link>
-        <span aria-hidden="true">/</span>
-        <Link
-          href="/owasp/llm"
-          className="inline-flex items-center gap-1 text-[#9c9c9d] transition-colors hover:text-white"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>LLM &amp; GenAI Top 10 (2025)</span>
-        </Link>
-        <span aria-hidden="true">/</span>
-        <span className="text-white">
-          {risk.code}: {risk.title}
-        </span>
-      </nav>
-
-      {/* Header + Badges */}
-      <header className="space-y-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-[6px] border border-[#ff3d8b]/45 bg-[#2a1220]/85 px-2.5 py-1 font-mono text-xs font-semibold text-white">
-            {risk.code} · Rank #{risk.rank} (2025)
-          </span>
-          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#22d3ee]">
-            Prevalence: {risk.prevalence}
-          </span>
-        </div>
-
-        <h1 className="text-3xl font-normal tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
-          {risk.code}: {risk.title}
-        </h1>
-
-        <div className="ray-card-edge max-w-4xl p-5 sm:p-6">
-          <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
+        <div className={`${CALLOUT_TONES.cyan} max-w-4xl p-5 sm:p-6`}>
+          <p className="font-sans text-xs font-semibold tracking-[0.06em] text-cyan-300 uppercase">
             In Plain English
           </p>
-          <p className="mt-2 text-base leading-[1.7] text-[#e6e6e6] sm:text-lg">
+          <p className="mt-2 text-base leading-[1.7] text-slate-100 sm:text-lg">
             <FormattedText text={risk.whatIsIt} />
           </p>
         </div>
 
         {risk.courseNote && (
-          <div className="ray-card-edge border-amber-400/35 p-4 text-sm leading-[1.68] text-[#e6e6e6] sm:p-5 sm:text-[15px]">
-            <strong className="font-mono text-amber-300 uppercase">Edition Note: </strong>
+          <div className={`${CALLOUT_TONES.amber} p-4 text-sm leading-[1.68] text-slate-100 sm:p-5 sm:text-[15px]`}>
+            <strong className="font-sans font-semibold text-amber-300 uppercase">Edition Note: </strong>
             {risk.courseNote}
           </div>
         )}
 
         {risk.criticalNote && (
-          <div className="ray-card-edge border-[#ff3d8b]/40 p-4 text-sm leading-[1.68] text-[#e6e6e6] sm:p-5 sm:text-[15px]">
-            <strong className="font-mono text-[#ff3d8b] uppercase">Key Concept: </strong>
+          <div className={`${CALLOUT_TONES.rose} p-4 text-sm leading-[1.68] text-slate-100 sm:p-5 sm:text-[15px]`}>
+            <strong className="font-sans font-semibold text-rose-300 uppercase">Key Concept: </strong>
             {risk.criticalNote}
           </div>
         )}
 
         {/* In One Line | Main Fix */}
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="ray-card p-5 sm:p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
+          <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-cyan-300 uppercase">
               In One Line
             </p>
-            <p className="mt-2 text-[15px] leading-[1.68] text-[#e6e6e6] sm:text-base">
+            <p className="mt-2 text-[15px] leading-[1.68] text-slate-200 sm:text-base">
               {risk.oneLine}
             </p>
           </div>
-          <div className="ray-card p-5 sm:p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#59d499] uppercase">
+          <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-emerald-300 uppercase">
               Main Fix
             </p>
-            <p className="mt-2 text-[15px] leading-[1.68] text-[#e6e6e6] sm:text-base">
+            <p className="mt-2 text-[15px] leading-[1.68] text-slate-200 sm:text-base">
               {risk.mainFix}
             </p>
           </div>
         </div>
-      </header>
+      </DetailPageHeader>
 
       {/* Structured Highlights (Types / Stages / Root Causes / Conditions / Core Concepts) */}
       {risk.highlights && (
@@ -501,47 +481,27 @@ async function OwaspLlmRiskBody({
         </section>
       )}
 
-      {/* Prev / Next Navigation */}
-      <nav
-        aria-label="OWASP LLM Top 10 risk navigation"
-        className="grid gap-4 border-t border-[#1b1c1e] pt-6 sm:grid-cols-2"
-      >
-        {prev ? (
-          <Link
-            href={`/owasp/llm/${prev.slug}`}
-            className="ray-card flex items-center justify-between p-4 transition-colors hover:border-[#22d3ee] sm:p-5"
-          >
-            <div>
-              <p className="font-mono text-xs text-[#9c9c9d] uppercase">
-                Previous Risk
-              </p>
-              <p className="mt-1 text-base font-medium text-white">
-                {prev.code}: {prev.title}
-              </p>
-            </div>
-            <ArrowLeft className="h-4 w-4 text-[#9c9c9d]" aria-hidden="true" />
-          </Link>
-        ) : (
-          <div />
-        )}
-
-        {next && (
-          <Link
-            href={`/owasp/llm/${next.slug}`}
-            className="ray-card flex items-center justify-between p-4 transition-colors hover:border-[#22d3ee] sm:p-5"
-          >
-            <div>
-              <p className="font-mono text-xs text-[#9c9c9d] uppercase">
-                Next Risk
-              </p>
-              <p className="mt-1 text-base font-medium text-white">
-                {next.code}: {next.title}
-              </p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
-          </Link>
-        )}
-      </nav>
+      <PrevNextNav
+        ariaLabel="OWASP LLM Top 10 risk navigation"
+        prev={
+          prev
+            ? {
+                href: `/owasp/llm/${prev.slug}`,
+                kicker: "Previous Risk",
+                title: `${prev.code}: ${prev.title}`,
+              }
+            : null
+        }
+        next={
+          next
+            ? {
+                href: `/owasp/llm/${next.slug}`,
+                kicker: "Next Risk",
+                title: `${next.code}: ${next.title}`,
+              }
+            : null
+        }
+      />
     </div>
   );
 }
@@ -552,7 +512,7 @@ export default function OwaspLlmRiskPage({
   params: Promise<{ code: string }>;
 }) {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pt-8 pb-20 sm:px-6 lg:px-8">
+    <div className={PAGE_CONTAINER.detail}>
       <Suspense
         fallback={
           <div className="ray-card p-6 text-sm text-[#9c9c9d]">

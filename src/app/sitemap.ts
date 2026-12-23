@@ -7,9 +7,11 @@ import { OWASP_MOBILE_2024_RISKS } from "@/data/owasp-mobile-2024";
 import { OWASP_WEB_2025_RISKS } from "@/data/owasp-web-2025";
 import { OWASP_CICD_RISKS } from "@/data/owasp-cicd";
 import { OWASP_DOCKER_CONTROLS } from "@/data/owasp-docker";
+import { ASVS_CHAPTERS } from "@/data/asvs";
 import { SECURITY_STANDARDS } from "@/data/standards";
 import { CYBER_CASES } from "@/data/cases";
 import { ALL_CURRICULUM_LESSONS } from "@/data/curriculum";
+import { DPDPA_MODULES } from "@/data/dpdpa-basics";
 import { NETWORK_BEGINNER_SECTIONS } from "@/data/networks";
 import { SECURITY_BEGINNER_SECTIONS } from "@/data/security-basics";
 
@@ -22,6 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/dictionary`, changeFrequency: "weekly", priority: 0.98 },
     { url: `${baseUrl}/owasp`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/owasp/asvs`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${baseUrl}/owasp/asvs/crypto`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/owasp/web`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/owasp/api`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/owasp/llm`, changeFrequency: "weekly", priority: 0.95 },
@@ -35,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/basics`, changeFrequency: "weekly", priority: 0.95 },
     { url: `${baseUrl}/basics/networks`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/basics/security`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/roadmap`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/basics/dpdpa`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/feedback`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/license`, changeFrequency: "yearly", priority: 0.4 },
@@ -78,6 +82,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const owaspAsvsRoutes: MetadataRoute.Sitemap = ASVS_CHAPTERS.map((chapter) => ({
+    url: `${baseUrl}/owasp/asvs/${chapter.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   const termRoutes: MetadataRoute.Sitemap = GLOSSARY_TERMS.filter(
     (item) => !isRedirectedDictionarySlug(item.slug),
   ).map((item) => ({
@@ -116,6 +126,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const dpdpaBasicsRoutes: MetadataRoute.Sitemap = DPDPA_MODULES.map((mod) => ({
+    url: `${baseUrl}/basics/dpdpa/${mod.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   return [
     ...staticRoutes,
     ...owaspWebRoutes,
@@ -124,11 +140,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...owaspMobileRoutes,
     ...owaspCicdRoutes,
     ...owaspDockerRoutes,
+    ...owaspAsvsRoutes,
     ...standardRoutes,
     ...caseRoutes,
     ...learnRoutes,
     ...networkRoutes,
     ...securityBasicsRoutes,
+    ...dpdpaBasicsRoutes,
     ...termRoutes,
   ];
 }

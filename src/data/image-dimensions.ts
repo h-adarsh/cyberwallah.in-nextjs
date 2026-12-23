@@ -80,6 +80,30 @@ export const IMAGE_DIMENSIONS: Record<string, ImageDimensions> = {
     "width": 2688,
     "height": 1512
   },
+  "/images/dpdpa/ai-and-dpdpa-compliance.webp": {
+    "width": 2688,
+    "height": 1512
+  },
+  "/images/dpdpa/compliance-governance-sdfs.webp": {
+    "width": 2688,
+    "height": 1512
+  },
+  "/images/dpdpa/enforcement-breach-penalties.webp": {
+    "width": 2688,
+    "height": 1512
+  },
+  "/images/dpdpa/foundations-and-characters.webp": {
+    "width": 2688,
+    "height": 1512
+  },
+  "/images/dpdpa/notice-consent-rights-duties.webp": {
+    "width": 2688,
+    "height": 1512
+  },
+  "/images/dpdpa/practical-security-engineering.webp": {
+    "width": 2688,
+    "height": 1512
+  },
   "/images/heroes/cases-hero.webp": {
     "width": 2688,
     "height": 1512
@@ -97,10 +121,6 @@ export const IMAGE_DIMENSIONS: Record<string, ImageDimensions> = {
     "height": 1512
   },
   "/images/heroes/owasp-hero.webp": {
-    "width": 2688,
-    "height": 1512
-  },
-  "/images/heroes/roadmap-hero.webp": {
     "width": 2688,
     "height": 1512
   },

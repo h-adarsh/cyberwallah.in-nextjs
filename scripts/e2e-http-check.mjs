@@ -131,7 +131,7 @@ async function main() {
     "Excessive Agency in Enterprise AI Agents",
   ]);
   await checkRoute("/diagrams", 200, ["Visual Cybersecurity", "CIA Triad", "TCP 3-Way Handshake"]);
-  await checkRoute("/roadmap", 200, ["Phase 0", "Phase 1", "Phase 2", "Phase 3"]);
+  await checkRoute("/basics", 200, ["Networking Basics", "Security Basics", "DPDPA Basics"]);
   await checkRoute("/feedback", 200, [
     "Share Your Feedback for cyberwallah.in",
     "feedback-name",

@@ -3,9 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
   BookOpen,
   Clock,
   Globe2,
@@ -15,15 +12,17 @@ import {
 } from "lucide-react";
 import { CaseArtifactInspector } from "@/components/CaseArtifactInspector";
 import { CaseAttackDiagram } from "@/components/CaseAttackDiagram";
-import CopyLinkButton from "@/components/CopyLinkButton";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { InlineCodeText } from "@/components/InlineCodeText";
+import { PrevNextNav } from "@/components/ui/Button";
+import { DetailPageHeader } from "@/components/ui/DetailPageHeader";
 import { CYBER_CASES, getCaseBySlug } from "@/data/cases";
 import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import { getTermBySlug } from "@/data/glossary";
 import { getImageDimensions, toOgImagePath } from "@/data/image-dimensions";
 import { getStandardBySlug } from "@/data/standards";
+import { CALLOUT_TONES, EYEBROW_PILL, PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
 
 export const dynamicParams = false;
 
@@ -131,7 +130,7 @@ export default async function CaseStoryPage({
   ]);
 
   return (
-    <article className="mx-auto w-full max-w-5xl space-y-10 px-4 pt-8 pb-20 sm:px-6 lg:px-8">
+    <article className={`${PAGE_CONTAINER.detail} space-y-10`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -139,102 +138,83 @@ export default async function CaseStoryPage({
           }}
         />
         <JsonLdScript data={breadcrumbJsonLd} />
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-5 flex flex-wrap items-center gap-2 text-xs text-slate-400"
-        >
-          <Link
-            href="/cases"
-            className="transition-colors hover:text-cyan-300"
-          >
-            Cases
-          </Link>
-          <span aria-hidden="true">/</span>
-          <Link
-            href={`/cases?vector=${encodeURIComponent(item.vector)}`}
-            className="transition-colors hover:text-cyan-300"
-          >
-            {item.vector}
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-white">{item.title}</span>
-        </nav>
 
-        {/* Full-Width Story Header */}
-        <header className="ray-card ray-card-edge p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="ray-badge inline-flex items-center gap-2 border border-[#2f3031] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.07em] text-[#22d3ee]">
+        <DetailPageHeader
+          breadcrumbs={[
+            { label: "Cases", href: "/cases" },
+            {
+              label: item.vector,
+              href: `/cases?vector=${encodeURIComponent(item.vector)}`,
+            },
+            { label: item.title },
+          ]}
+          metaLeft={
+            <>
+              <span className={EYEBROW_PILL.cyan}>
+                <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
                 {item.vector}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-[#c7c7c9]">
-                <Globe2 className="h-3.5 w-3.5 text-[#22d3ee]" />
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-slate-300">
+                <Globe2 className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
                 {item.region}
               </span>
-              <span className="text-[#9c9c9d]">{item.date}</span>
-              <span className="text-[#52525b]">·</span>
-              <span className="inline-flex items-center gap-1 text-[#9c9c9d]">
-                <Clock className="h-3.5 w-3.5" />
+              <span className="text-slate-400">{item.date}</span>
+              <span className="text-slate-600">·</span>
+              <span className="inline-flex items-center gap-1 text-slate-400">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 {item.readTime}
               </span>
-            </div>
-
-            <CopyLinkButton
-              url={`/cases/${item.slug}`}
-              label="Copy Story Link"
-              className="rounded-lg px-3 py-2 text-xs font-medium"
-            />
-          </div>
-
-          <div className="mt-5 max-w-4xl">
-            <h1 className="text-3xl font-normal leading-[1.14] tracking-tight text-white sm:text-4xl lg:text-[42px]">
-              {item.title}
-            </h1>
-
-            <p className="mt-3 text-base leading-[1.7] text-[#d4d4d8]">
-              {item.hook}
-            </p>
-          </div>
-
-          <div className="mt-6 rounded-2xl border border-[#22d3ee]/25 bg-[#22d3ee]/[0.07] p-5">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#22d3ee]">
-              <AlertTriangle className="h-4 w-4 shrink-0" />
+            </>
+          }
+          copyUrl={`/cases/${item.slug}`}
+          copyLabel="Copy Story Link"
+          title={item.title}
+          intro={item.hook}
+        >
+          <div className={`${CALLOUT_TONES.cyan} mt-2 p-5`}>
+            <div className="flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.06em] text-cyan-300">
+              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Why It Mattered (Real-World Impact)</span>
             </div>
             <p className="mt-2 text-base font-semibold text-white sm:text-lg">
               {item.impactExplained.headline}
             </p>
-            <p className="mt-1.5 text-sm leading-[1.7] text-[#d4d4d8]">
+            <p className="mt-1.5 text-sm leading-[1.7] text-slate-200">
               {item.impactExplained.consequence}
             </p>
           </div>
-        </header>
+        </DetailPageHeader>
 
         {/* Beginner Primer: 30-Second Jargon Decoder + Everyday Analogy */}
         <section
           aria-labelledby="jargon-decoder-heading"
           className="space-y-4"
         >
-          <div className="ray-card p-6">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#22d3ee]">
-              <HelpCircle className="h-4 w-4 shrink-0" />
+          <div className={`${SURFACES.primaryCard} p-6`}>
+            <div className="flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.06em] text-cyan-300">
+              <HelpCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span id="jargon-decoder-heading">30-Second Jargon Decoder</span>
             </div>
-            <p className="mt-1 text-sm text-[#9c9c9d]">
+            <p className="mt-1 text-sm text-slate-400">
               New to these terms? Read these quick definitions before stepping through the attack diagram.
             </p>
 
-            <div className="mt-4 grid gap-4 md:grid-cols-3">
+            <div
+              className={`mt-4 grid gap-4 ${
+                item.jargonDecoder.length === 2 || item.jargonDecoder.length === 4
+                  ? "sm:grid-cols-2"
+                  : "md:grid-cols-3"
+              }`}
+            >
               {item.jargonDecoder.map((entry) => (
                 <div
                   key={entry.term}
-                  className="rounded-xl border border-[#1b1c1e] bg-[#0b0c0e] p-4"
+                  className={`${SURFACES.nestedCard} p-4`}
                 >
                   <h2 className="text-sm font-semibold text-white">
                     {entry.term}
                   </h2>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#b4b4b8]">
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
                     {entry.plainEnglish}
                   </p>
                 </div>
@@ -242,12 +222,12 @@ export default async function CaseStoryPage({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#ff3d8b]/25 bg-[#ff3d8b]/[0.06] p-5 sm:p-6">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#ff86b7]">
-              <Lightbulb className="h-4 w-4 shrink-0" />
+          <div className={`${CALLOUT_TONES.rose} p-5 sm:p-6`}>
+            <div className="flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.06em] text-rose-300">
+              <Lightbulb className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Everyday Analogy</span>
             </div>
-            <p className="mt-2 text-[15px] leading-[1.7] text-[#e4e4e7]">
+            <p className="mt-2 text-[15px] leading-[1.7] text-slate-200">
               {item.realWorldAnalogy}
             </p>
           </div>
@@ -345,9 +325,9 @@ export default async function CaseStoryPage({
           <div className="min-w-0 space-y-8 lg:col-span-5">
             <CaseArtifactInspector artifact={item.artifact} />
 
-            <section className="rounded-2xl border border-[#22d3ee]/25 bg-[#22d3ee]/8 p-6">
-              <p className="flex items-center gap-1.5 text-xs font-medium text-[#22d3ee]">
-                <Lightbulb className="h-4 w-4" />
+            <section className={`${CALLOUT_TONES.cyan} p-6`}>
+              <p className="flex items-center gap-1.5 font-sans text-xs font-semibold uppercase tracking-[0.06em] text-cyan-300">
+                <Lightbulb className="h-4 w-4" aria-hidden="true" />
                 Key Takeaway
               </p>
               <p className="mt-2 text-sm font-medium leading-relaxed text-white">
@@ -357,7 +337,7 @@ export default async function CaseStoryPage({
 
             <section
               aria-labelledby="related-heading"
-              className="ray-card p-6"
+              className={`${SURFACES.primaryCard} p-6`}
             >
               <h2
                 id="related-heading"
@@ -372,9 +352,9 @@ export default async function CaseStoryPage({
                     <Link
                       key={termSlug}
                       href={getDictionaryTermHref(termSlug)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#e4e4e7] transition-colors hover:border-[#22d3ee]/40 hover:text-[#22d3ee]"
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-cyan-400/40 hover:text-cyan-300"
                     >
-                      <BookOpen className="h-3.5 w-3.5 text-[#22d3ee]" />
+                      <BookOpen className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
                       {term?.term ?? termSlug}
                     </Link>
                   );
@@ -382,18 +362,16 @@ export default async function CaseStoryPage({
 
                 <Link
                   href={item.owaspHref}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#ff3d8b]/30 bg-[#ff3d8b]/10 px-3 py-1.5 text-xs font-medium text-[#ff86b7] transition-colors hover:border-[#ff3d8b]/50 hover:text-white"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition-colors hover:border-rose-400/50 hover:text-white"
                 >
                   {item.owaspTag}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
 
                 <Link
                   href={`/standards/${item.standardSlug}`}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#59d499]/30 bg-[#59d499]/10 px-3 py-1.5 text-xs font-medium text-[#7be3b0] transition-colors hover:border-[#59d499]/50 hover:text-white"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 transition-colors hover:border-emerald-400/50 hover:text-white"
                 >
                   {standard?.shortName ?? item.standardSlug}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
             </section>
@@ -403,7 +381,7 @@ export default async function CaseStoryPage({
         {/* Full-Width Section 4: How Defenders Stop It */}
         <section
           aria-labelledby="defense-heading"
-          className="ray-card p-6 sm:p-7"
+          className={`${SURFACES.primaryCard} p-6 sm:p-7`}
         >
           <h2
             id="defense-heading"
@@ -416,9 +394,9 @@ export default async function CaseStoryPage({
             {item.preventionChecklist.map((fix) => (
               <li
                 key={fix}
-                className="flex items-start gap-3 rounded-xl border border-[#1b1c1e] bg-[#0b0c0e] p-4 text-sm leading-relaxed text-[#d4d4d8]"
+                className={`${SURFACES.nestedCard} flex items-start gap-3 p-4 text-sm leading-relaxed text-slate-300`}
               >
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#59d499]" />
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                 <span>
                   <InlineCodeText text={fix} />
                 </span>
@@ -427,45 +405,27 @@ export default async function CaseStoryPage({
           </ul>
         </section>
 
-        {/* Full-Width Previous / Next Story Navigation */}
-        <nav
-          aria-label="Case study navigation"
-          className="grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-2"
-        >
-          {prevCase ? (
-            <Link
-              href={`/cases/${prevCase.slug}`}
-              className="ray-card group flex flex-col justify-between p-5 transition-colors hover:border-[#22d3ee]/40"
-            >
-              <span className="inline-flex items-center gap-1 text-xs text-[#9c9c9d]">
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Previous Case Study
-              </span>
-              <span className="mt-1.5 text-sm font-medium text-white group-hover:text-[#22d3ee]">
-                {prevCase.title}
-              </span>
-            </Link>
-          ) : (
-            <div />
-          )}
-
-          {nextCase ? (
-            <Link
-              href={`/cases/${nextCase.slug}`}
-              className="ray-card group flex flex-col justify-between p-5 text-right transition-colors hover:border-[#22d3ee]/40"
-            >
-              <span className="inline-flex items-center justify-end gap-1 text-xs text-[#9c9c9d]">
-                Next Case Study
-                <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-              <span className="mt-1.5 text-sm font-medium text-white group-hover:text-[#22d3ee]">
-                {nextCase.title}
-              </span>
-            </Link>
-          ) : (
-            <div />
-          )}
-        </nav>
+        <PrevNextNav
+          ariaLabel="Case study navigation"
+          prev={
+            prevCase
+              ? {
+                  href: `/cases/${prevCase.slug}`,
+                  kicker: "Previous Case Study",
+                  title: prevCase.title,
+                }
+              : null
+          }
+          next={
+            nextCase
+              ? {
+                  href: `/cases/${nextCase.slug}`,
+                  kicker: "Next Case Study",
+                  title: nextCase.title,
+                }
+              : null
+          }
+        />
       </article>
   );
 }

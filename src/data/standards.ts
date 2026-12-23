@@ -610,18 +610,18 @@ export const SECURITY_STANDARDS: SecurityStandard[] = [
   {
     slug: "dpdp-act",
     code: "DPDP Act",
-    name: "DPDP Act (Digital Personal Data Protection Act, India)",
-    shortName: "DPDP Act (India)",
+    name: "DPDP Act 2023 & DPDP Rules 2025 (Digital Personal Data Protection, India)",
+    shortName: "DPDP Act & Rules 2025",
     group: "Data Privacy Laws",
     regions: ["India", "Global"],
-    industries: ["All Industries", "SaaS / Cloud", "Finance / Payments", "Web & App Engineering"],
+    industries: ["All Industries", "SaaS / Cloud", "Finance / Payments", "Healthcare", "Web & App Engineering"],
     enforcement: "Mandatory Law / Regulation",
-    latestVersion: "Act No. 22 of 2023 (India)",
-    keyControlMetric: "Data Principal Rights · Consent Notice · Fines up to ₹250 Crore",
+    latestVersion: "Act 2023 · DPDP Rules, 2025 (G.S.R. 843(E)–846(E))",
+    keyControlMetric: "Phased Enforcement (Nov 2025 – May 2027) · Up to ₹250 Cr",
     tagline:
-      "India's primary federal data privacy law regulating digital personal data of individuals inside India.",
+      "India's comprehensive data privacy law (DPDP Act 2023) and implementing framework (DPDP Rules 2025) governing digital personal data inside India and overseas.",
     overview:
-      "Passed in August 2023, the Digital Personal Data Protection (DPDP) Act governs how organizations ('Data Fiduciaries') collect, store, and process digital personal data belonging to individuals ('Data Principals') in India—or abroad when offering goods or services to people in India.",
+      "The Digital Personal Data Protection (DPDP) Act, 2023—operationalized by the DPDP Rules, 2025 notified on 13 Nov 2025 (G.S.R. 843(E)–846(E))—governs how organizations ('Data Fiduciaries') process digital personal data of individuals ('Data Principals') in India and abroad when offering goods or services to people in India. Enforcement phases in across three milestones ending 13 May 2027.",
     issuingBody:
       "Parliament of India (Ministry of Electronics and Information Technology — MeitY); enforced by the Data Protection Board of India.",
     whereUsed:

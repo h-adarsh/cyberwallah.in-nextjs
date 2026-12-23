@@ -7,11 +7,14 @@ import {
   buildLearningResourceJsonLd,
 } from "@/components/JsonLd";
 import { SecurityIllustration } from "@/components/SecurityIllustration";
+import { BreadcrumbBar } from "@/components/ui/BreadcrumbBar";
+import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import {
   SECURITY_HERO_META,
   SECURITY_MODULES,
   SECURITY_MODULE_1_SECTIONS,
 } from "@/data/security-basics";
+import { EYEBROW_PILL, PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
 
 export const metadata: Metadata = {
   title: "Security Basics for Beginners — Cybersecurity Foundations | Cyberwallah",
@@ -50,31 +53,21 @@ export default function SecurityBasicsPage() {
   });
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-14 px-4 pt-10 pb-20 sm:px-6 lg:px-8">
+    <div className={`${PAGE_CONTAINER.hub} space-y-14`}>
       <JsonLdScript data={breadcrumbJsonLd} />
       <JsonLdScript data={learningResourceJsonLd} />
       {/* Hero */}
       <header className="max-w-3xl">
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-5 flex flex-wrap items-center gap-2 text-xs text-slate-400"
-        >
-          <Link href="/" className="transition-colors hover:text-cyan-300">
-            Home
-          </Link>
-          <span aria-hidden="true">/</span>
-          <Link href="/basics" className="transition-colors hover:text-cyan-300">
-            Basics
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-white">Security Basics</span>
-        </nav>
+        <BreadcrumbBar
+          accentHover="indigo"
+          items={[
+            { label: "Basics", href: "/basics" },
+            { label: "Security Basics" },
+          ]}
+        />
 
-        <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
-          <span
-            className="h-1.5 w-1.5 rounded-full bg-[#22d3ee]"
-            aria-hidden="true"
-          />
+        <span className={`${EYEBROW_PILL.indigo} mb-4`}>
+          <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
           {SECURITY_HERO_META.badge}
         </span>
 
@@ -88,21 +81,16 @@ export default function SecurityBasicsPage() {
 
         <div className="flex flex-wrap items-center gap-3">
           {firstSection && (
-            <Link
-              href={`/basics/security/${firstSection.slug}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
-            >
-              <span>Start Section 1.1</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <PrimaryCtaLink href={`/basics/security/${firstSection.slug}`} accent="indigo">
+              Start Section 1.1
+            </PrimaryCtaLink>
           )}
-          <Link
+          <SecondaryCtaLink
             href="/basics/networks"
-            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08]"
+            leadingIcon={<Compass className="h-4 w-4 text-cyan-300" aria-hidden="true" />}
           >
-            <Compass className="h-4 w-4 text-[#818cf8]" aria-hidden="true" />
-            <span>Explore Networking Basics</span>
-          </Link>
+            Explore Networking Basics
+          </SecondaryCtaLink>
         </div>
       </header>
 
@@ -115,7 +103,7 @@ export default function SecurityBasicsPage() {
             aria-labelledby={`security-${mod.id}-heading`}
             className="space-y-6"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+            <div className={`flex flex-wrap items-center justify-between gap-3 border-b ${SURFACES.divider} pb-4`}>
               <div>
                 <h2
                   id={`security-${mod.id}-heading`}
@@ -127,7 +115,7 @@ export default function SecurityBasicsPage() {
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-sans text-xs font-medium text-slate-300">
                 <ShieldCheck
-                  className="h-3.5 w-3.5 text-[#22d3ee]"
+                  className="h-3.5 w-3.5 text-indigo-300"
                   aria-hidden="true"
                 />
                 <span>{mod.lessonBadge}</span>
@@ -139,7 +127,7 @@ export default function SecurityBasicsPage() {
                 <Link
                   key={section.slug}
                   href={`/basics/security/${section.slug}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#0b101b]/80 p-4 backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-500/30"
+                  className={`group flex flex-col justify-between ${SURFACES.primaryCard} p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-400/45 hover:shadow-lg hover:shadow-violet-500/15`}
                 >
                   <div className="space-y-4">
                     <div className="overflow-hidden rounded-xl border border-white/10 bg-[#070b14]">
@@ -151,11 +139,11 @@ export default function SecurityBasicsPage() {
                     </div>
 
                     <div className="space-y-2 px-1">
-                      <span className="inline-flex items-center rounded-md border border-[#22d3ee]/30 bg-[#22d3ee]/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-[#67e8f9]">
+                      <span className="inline-flex items-center rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-[0.06em] text-indigo-300">
                         {section.badge}
                       </span>
 
-                      <h3 className="font-sans text-lg font-semibold leading-snug text-white transition-colors group-hover:text-[#67e8f9]">
+                      <h3 className="font-sans text-lg font-semibold leading-snug text-white transition-colors group-hover:text-indigo-300">
                         {section.title}
                       </h3>
 
@@ -165,8 +153,11 @@ export default function SecurityBasicsPage() {
                     </div>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] px-1 pt-3.5 font-sans text-sm font-semibold text-[#22d3ee]">
-                    <span>Start Lesson →</span>
+                  <div className={`mt-5 flex items-center justify-between border-t ${SURFACES.divider} px-1 pt-3.5 font-sans text-sm font-semibold text-indigo-300`}>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>Start Lesson</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                    </span>
                     <span className="text-xs font-medium text-slate-400">
                       {section.steps.length} steps
                     </span>

@@ -325,7 +325,7 @@ export default function StandardsHubExplorer() {
             onClick={() =>
               updateQueryParams({ region: null, industry: null, type: null })
             }
-            className="ray-btn-mist mt-4 rounded-lg px-4 py-2 text-xs font-semibold"
+            className="min-h-[40px] rounded-xl border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-white transition hover:border-cyan-400/50"
           >
             Reset all filters
           </button>
@@ -407,10 +407,10 @@ export default function StandardsHubExplorer() {
                           </div>
                         </div>
 
-                        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#1b1c1e] pt-3.5">
+                        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3.5">
                           <Link
                             href={`/standards/${standard.slug}`}
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#67e8f9] transition hover:text-white"
+                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-1 text-xs font-semibold text-cyan-300 transition hover:text-white"
                           >
                             <span>Full Profile &amp; Checklist</span>
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -420,15 +420,15 @@ export default function StandardsHubExplorer() {
                             {standard.owaspHubHref && (
                               <Link
                                 href={standard.owaspHubHref}
-                                className="rounded-md border border-[#ff3d8b]/35 bg-[#ff3d8b]/10 px-2 py-1 text-[11px] font-medium text-[#ff9ec4] transition hover:bg-[#ff3d8b]/20"
+                                className="inline-flex min-h-[40px] items-center rounded-lg border border-rose-500/35 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20"
                               >
-                                OWASP Hub
+                                OWASP
                               </Link>
                             )}
                             <button
                               type="button"
                               onClick={() => handleSelectForCompare(standard.slug)}
-                              className="rounded-md border border-[#2a2c30] bg-[#121417] px-2 py-1 text-[11px] font-medium text-[#d4d4d8] transition hover:border-[#22d3ee]/50 hover:text-white"
+                              className="inline-flex min-h-[40px] items-center rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400/50 hover:text-white"
                             >
                               Compare
                             </button>
@@ -473,7 +473,7 @@ export default function StandardsHubExplorer() {
                   key={preset.label}
                   type="button"
                   onClick={() => updateQueryParams({ left: preset.left, right: preset.right })}
-                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+                  className={`min-h-[40px] rounded-lg border px-3 py-2 text-xs font-medium transition ${
                     active
                       ? "border-[#22d3ee]/60 bg-[#22d3ee]/15 text-[#67e8f9]"
                       : "border-[#232528] bg-[#0e1013] text-[#a1a1aa] hover:border-[#34373c] hover:text-white"
@@ -588,7 +588,7 @@ export default function StandardsHubExplorer() {
                 <th className="w-1/2 px-4 py-3">
                   <Link
                     href={`/standards/${leftStandard.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#67e8f9] hover:underline"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#67e8f9] hover:underline"
                   >
                     <span>{leftStandard.shortName}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -600,7 +600,7 @@ export default function StandardsHubExplorer() {
                 <th className="w-1/2 pl-4 py-3">
                   <Link
                     href={`/standards/${rightStandard.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#9ae6b4] hover:underline"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-[#9ae6b4] hover:underline"
                   >
                     <span>{rightStandard.shortName}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

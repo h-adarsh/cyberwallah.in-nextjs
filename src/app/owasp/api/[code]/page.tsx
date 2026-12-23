@@ -4,8 +4,6 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import {
   AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
   BookOpen,
   CheckCircle2,
   Code2,
@@ -14,12 +12,15 @@ import {
   Target,
 } from "lucide-react";
 import { FormattedText } from "@/components/FormattedText";
+import { PrevNextNav } from "@/components/ui/Button";
+import { DetailPageHeader } from "@/components/ui/DetailPageHeader";
 import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import { getTermBySlug } from "@/data/glossary";
 import {
   OWASP_API_2023_RISKS,
   getOwaspApiRiskBySlug,
 } from "@/data/owasp-api-2023";
+import { CALLOUT_TONES, PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
 
 export const dynamicParams = false;
 
@@ -70,69 +71,48 @@ async function OwaspApiRiskBody({
 
   return (
     <div className="space-y-10">
-      {/* Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#6a6b6c]"
+      <DetailPageHeader
+        breadcrumbs={[
+          { label: "OWASP", href: "/owasp" },
+          { label: "API Security Top 10 (2023)", href: "/owasp/api" },
+          { label: `${risk.code}: ${risk.title}` },
+        ]}
+        copyUrl={`https://cyberwallah.in/owasp/api/${risk.slug}`}
+        metaLeft={
+          <>
+            <span className="inline-flex items-center rounded-md border border-rose-500/35 bg-rose-500/15 px-2.5 py-1 font-mono text-xs font-semibold text-white">
+              {risk.code} · Rank #{risk.rank} (2023)
+            </span>
+            <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-sans text-xs font-medium text-rose-300">
+              Exploitability: {risk.riskRating.exploitability}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-sans text-xs font-medium text-slate-200">
+              Prevalence: {risk.riskRating.prevalence}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-sans text-xs font-medium text-slate-300">
+              Detectability: {risk.riskRating.detectability}
+            </span>
+            <span className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-sans text-xs font-medium text-cyan-300">
+              Technical Impact: {risk.riskRating.technicalImpact}
+            </span>
+          </>
+        }
+        title={`${risk.code}: ${risk.title}`}
       >
-        <Link
-          href="/owasp"
-          className="text-[#9c9c9d] transition-colors hover:text-white"
-        >
-          OWASP Hub
-        </Link>
-        <span aria-hidden="true">/</span>
-        <Link
-          href="/owasp/api"
-          className="inline-flex items-center gap-1 text-[#9c9c9d] transition-colors hover:text-white"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>API Security Top 10 (2023)</span>
-        </Link>
-        <span aria-hidden="true">/</span>
-        <span className="text-white">
-          {risk.code}: {risk.title}
-        </span>
-      </nav>
-
-      {/* Header + OWASP Risk Rating Strip */}
-      <header className="space-y-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-[6px] border border-[#ff3d8b]/45 bg-[#2a1220]/85 px-2.5 py-1 font-mono text-xs font-semibold text-white">
-            {risk.code} · Rank #{risk.rank} (2023)
-          </span>
-          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#ff3d8b]">
-            Exploitability: {risk.riskRating.exploitability}
-          </span>
-          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#e6e6e6]">
-            Prevalence: {risk.riskRating.prevalence}
-          </span>
-          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#d4d4d8]">
-            Detectability: {risk.riskRating.detectability}
-          </span>
-          <span className="ray-badge border border-[#2f3031] px-3 py-1 font-mono text-xs font-medium text-[#22d3ee]">
-            Technical Impact: {risk.riskRating.technicalImpact}
-          </span>
-        </div>
-
-        <h1 className="text-3xl font-normal tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
-          {risk.code}: {risk.title}
-        </h1>
-
-        <div className="grid gap-4 lg:grid-cols-2">
-          <div className="ray-card-edge p-5 sm:p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
+        <div className="grid gap-4 pt-2 lg:grid-cols-2">
+          <div className={`${CALLOUT_TONES.cyan} p-5 sm:p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-cyan-300 uppercase">
               In Plain English
             </p>
-            <p className="mt-2 text-base leading-[1.7] text-[#e6e6e6] sm:text-lg">
+            <p className="mt-2 text-base leading-[1.7] text-slate-100 sm:text-lg">
               <FormattedText text={risk.oneLine} />
             </p>
           </div>
-          <div className="ray-card-edge p-5 sm:p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#59d499] uppercase">
+          <div className={`${CALLOUT_TONES.emerald} p-5 sm:p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-emerald-300 uppercase">
               Main Fix
             </p>
-            <p className="mt-2 text-base leading-[1.7] text-[#e6e6e6] sm:text-lg">
+            <p className="mt-2 text-base leading-[1.7] text-slate-100 sm:text-lg">
               <FormattedText text={risk.mainFix} />
             </p>
           </div>
@@ -140,32 +120,32 @@ async function OwaspApiRiskBody({
 
         {/* OWASP Risk Rating Narrative Trio */}
         <div className="grid gap-4 lg:grid-cols-3">
-          <div className="ray-card p-5 sm:p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#ff3d8b] uppercase">
+          <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-rose-400 uppercase">
               Threat Agents &amp; Vectors
             </p>
-            <p className="mt-2 text-[15px] leading-[1.68] text-[#e6e6e6]">
+            <p className="mt-2 text-[15px] leading-[1.68] text-slate-200">
               <FormattedText text={risk.threatAgentsNote} />
             </p>
           </div>
-          <div className="ray-card p-5 sm:p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-[#22d3ee] uppercase">
+          <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-cyan-300 uppercase">
               Security Weakness
             </p>
-            <p className="mt-2 text-[15px] leading-[1.68] text-[#e6e6e6]">
+            <p className="mt-2 text-[15px] leading-[1.68] text-slate-200">
               <FormattedText text={risk.weaknessNote} />
             </p>
           </div>
-          <div className="ray-card p-5 sm:p-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.06em] text-amber-300 uppercase">
+          <div className={`${SURFACES.primaryCard} p-5 sm:p-6`}>
+            <p className="font-sans text-xs font-semibold tracking-[0.06em] text-amber-300 uppercase">
               Technical &amp; Business Impact
             </p>
-            <p className="mt-2 text-[15px] leading-[1.68] text-[#e6e6e6]">
+            <p className="mt-2 text-[15px] leading-[1.68] text-slate-200">
               <FormattedText text={risk.technicalImpactNote} />
             </p>
           </div>
         </div>
-      </header>
+      </DetailPageHeader>
 
       {/* Main Study Breakdown: Is API Vulnerable | How to Prevent */}
       <section aria-labelledby="api-vuln-prevent-heading" className="grid gap-4 lg:grid-cols-2">
@@ -299,47 +279,27 @@ async function OwaspApiRiskBody({
         </section>
       )}
 
-      {/* Prev / Next Navigation */}
-      <nav
-        aria-label="OWASP API Top 10 risk navigation"
-        className="grid gap-4 border-t border-[#1b1c1e] pt-6 sm:grid-cols-2"
-      >
-        {prev ? (
-          <Link
-            href={`/owasp/api/${prev.slug}`}
-            className="ray-card flex items-center justify-between p-4 transition-colors hover:border-[#22d3ee] sm:p-5"
-          >
-            <div>
-              <p className="font-mono text-xs text-[#9c9c9d] uppercase">
-                Previous Risk
-              </p>
-              <p className="mt-1 text-base font-medium text-white">
-                {prev.code}: {prev.title}
-              </p>
-            </div>
-            <ArrowLeft className="h-4 w-4 text-[#9c9c9d]" aria-hidden="true" />
-          </Link>
-        ) : (
-          <div />
-        )}
-
-        {next && (
-          <Link
-            href={`/owasp/api/${next.slug}`}
-            className="ray-card flex items-center justify-between p-4 transition-colors hover:border-[#22d3ee] sm:p-5"
-          >
-            <div>
-              <p className="font-mono text-xs text-[#9c9c9d] uppercase">
-                Next Risk
-              </p>
-              <p className="mt-1 text-base font-medium text-white">
-                {next.code}: {next.title}
-              </p>
-            </div>
-            <ArrowRight className="h-4 w-4 text-[#22d3ee]" aria-hidden="true" />
-          </Link>
-        )}
-      </nav>
+      <PrevNextNav
+        ariaLabel="OWASP API Top 10 risk navigation"
+        prev={
+          prev
+            ? {
+                href: `/owasp/api/${prev.slug}`,
+                kicker: "Previous Risk",
+                title: `${prev.code}: ${prev.title}`,
+              }
+            : null
+        }
+        next={
+          next
+            ? {
+                href: `/owasp/api/${next.slug}`,
+                kicker: "Next Risk",
+                title: `${next.code}: ${next.title}`,
+              }
+            : null
+        }
+      />
     </div>
   );
 }
@@ -350,7 +310,7 @@ export default function OwaspApiRiskPage({
   params: Promise<{ code: string }>;
 }) {
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 pt-8 pb-20 sm:px-6 lg:px-8">
+    <div className={PAGE_CONTAINER.detail}>
       <Suspense
         fallback={
           <div className="ray-card p-6 text-sm text-[#9c9c9d]">
