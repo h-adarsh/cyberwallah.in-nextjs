@@ -6,6 +6,7 @@ import {
   Database,
 } from "lucide-react";
 import { BreadcrumbBar } from "@/components/ui/BreadcrumbBar";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import {
   OWASP_2025_STATS,
   OWASP_TIMELINE_FACTS,
@@ -20,8 +21,18 @@ export const metadata: Metadata = {
 };
 
 export default function OwaspWebTop10Page() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "OWASP", url: "https://cyberwallah.in/owasp" },
+    {
+      name: "Web Application Top 10 (2025)",
+      url: "https://cyberwallah.in/owasp/web",
+    },
+  ]);
+
   return (
     <div className={`${PAGE_CONTAINER.hub} space-y-12`}>
+      <JsonLdScript data={breadcrumbJsonLd} />
       <div>
         <BreadcrumbBar
           items={[

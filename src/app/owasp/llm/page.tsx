@@ -7,6 +7,7 @@ import {
   Brain,
 } from "lucide-react";
 import { BreadcrumbBar } from "@/components/ui/BreadcrumbBar";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import {
   LLM_BACKGROUND,
   OWASP_LLM_2025_RISKS,
@@ -21,8 +22,18 @@ export const metadata: Metadata = {
 };
 
 export default function OwaspLlmTop10Page() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "OWASP", url: "https://cyberwallah.in/owasp" },
+    {
+      name: "LLM & GenAI Top 10 (2025)",
+      url: "https://cyberwallah.in/owasp/llm",
+    },
+  ]);
+
   return (
     <div className={`${PAGE_CONTAINER.hub} space-y-12`}>
+      <JsonLdScript data={breadcrumbJsonLd} />
       <div>
         <BreadcrumbBar
           items={[

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import {
   TermDetailContent,
   type MatchingCaseSummary,
@@ -167,8 +168,19 @@ async function DictionaryTermBody({
     },
   };
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Dictionary", url: "https://cyberwallah.in/dictionary" },
+    {
+      name: term.category,
+      url: `https://cyberwallah.in/dictionary?letter=${term.letter}`,
+    },
+    { name: term.term, url: `https://cyberwallah.in/dictionary/${term.slug}` },
+  ]);
+
   return (
     <>
+      <JsonLdScript data={breadcrumbJsonLd} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

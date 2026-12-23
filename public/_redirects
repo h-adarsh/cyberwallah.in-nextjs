@@ -32,10 +32,10 @@
 /glossary/iso-27001 /standards/iso-27001 301
 /glossary/iso-27001/ /standards/iso-27001 301
 
-/dictionary/owasp-asvs /standards/owasp-web-asvs 301
-/dictionary/owasp-asvs/ /standards/owasp-web-asvs 301
-/glossary/owasp-asvs /standards/owasp-web-asvs 301
-/glossary/owasp-asvs/ /standards/owasp-web-asvs 301
+/dictionary/owasp-asvs /owasp/asvs 301
+/dictionary/owasp-asvs/ /owasp/asvs 301
+/glossary/owasp-asvs /owasp/asvs 301
+/glossary/owasp-asvs/ /owasp/asvs 301
 
 /glossary /dictionary 301
 /glossary/* /dictionary/:splat 301

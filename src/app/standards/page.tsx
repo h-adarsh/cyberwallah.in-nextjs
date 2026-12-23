@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowDown, ShieldCheck } from "lucide-react";
 import { HubHero } from "@/components/ui/HubHero";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import StandardsHubExplorer from "@/components/StandardsHubExplorer";
 import { SECURITY_STANDARDS, STANDARD_GROUPS } from "@/data/standards";
@@ -51,8 +52,14 @@ const SUMMARY_STATS = [
 ];
 
 export default function StandardsPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Standards", url: "https://cyberwallah.in/standards" },
+  ]);
+
   return (
     <div className={PAGE_CONTAINER.hub}>
+      <JsonLdScript data={breadcrumbJsonLd} />
       <HubHero
         breadcrumbs={[{ label: "Standards" }]}
         eyebrow="Compliance Laws & Security Frameworks"

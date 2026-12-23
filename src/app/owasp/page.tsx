@@ -13,6 +13,7 @@ import {
   Webhook,
 } from "lucide-react";
 import { TermDiagram } from "@/components/TermDiagram";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import { HubHero } from "@/components/ui/HubHero";
 import { PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
@@ -54,8 +55,14 @@ export const metadata: Metadata = {
 };
 
 export default function OwaspHubPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "OWASP", url: "https://cyberwallah.in/owasp" },
+  ]);
+
   return (
     <div className={PAGE_CONTAINER.hub}>
+      <JsonLdScript data={breadcrumbJsonLd} />
       {/* Header / What is OWASP */}
       <HubHero
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "OWASP" }]}

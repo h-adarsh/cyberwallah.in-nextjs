@@ -12,6 +12,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { FormattedText } from "@/components/FormattedText";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { PrevNextNav } from "@/components/ui/Button";
 import { DetailPageHeader } from "@/components/ui/DetailPageHeader";
 import { getDictionaryTermHref } from "@/data/dictionary-redirects";
@@ -69,8 +70,22 @@ async function OwaspMobileRiskBody({
     .map((slug) => getTermBySlug(slug))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "OWASP", url: "https://cyberwallah.in/owasp" },
+    {
+      name: "Mobile Top 10 (2024)",
+      url: "https://cyberwallah.in/owasp/mobile",
+    },
+    {
+      name: `${risk.code}: ${risk.title}`,
+      url: `https://cyberwallah.in/owasp/mobile/${risk.slug}`,
+    },
+  ]);
+
   return (
     <div className="space-y-10">
+      <JsonLdScript data={breadcrumbJsonLd} />
       <DetailPageHeader
         breadcrumbs={[
           { label: "OWASP", href: "/owasp" },

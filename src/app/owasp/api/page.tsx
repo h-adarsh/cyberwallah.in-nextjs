@@ -6,6 +6,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { FormattedText } from "@/components/FormattedText";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { BreadcrumbBar } from "@/components/ui/BreadcrumbBar";
 import {
   OWASP_API_2023_RISKS,
@@ -20,8 +21,18 @@ export const metadata: Metadata = {
 };
 
 export default function OwaspApiTop10Page() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "OWASP", url: "https://cyberwallah.in/owasp" },
+    {
+      name: "API Security Top 10 (2023)",
+      url: "https://cyberwallah.in/owasp/api",
+    },
+  ]);
+
   return (
     <div className={`${PAGE_CONTAINER.hub} space-y-12`}>
+      <JsonLdScript data={breadcrumbJsonLd} />
       <div>
         <BreadcrumbBar
           items={[

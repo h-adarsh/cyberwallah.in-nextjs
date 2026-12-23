@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BookOpen, Layers } from "lucide-react";
 import { DictionaryExplorer } from "@/components/DictionaryExplorer";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import { HubHero } from "@/components/ui/HubHero";
 import { PAGE_CONTAINER } from "@/lib/ui-tokens";
@@ -26,8 +27,14 @@ export const metadata: Metadata = {
 };
 
 export default function DictionaryPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Dictionary", url: "https://cyberwallah.in/dictionary" },
+  ]);
+
   return (
     <div className={PAGE_CONTAINER.hub}>
+      <JsonLdScript data={breadcrumbJsonLd} />
       <HubHero
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Dictionary" }]}
         eyebrow={`A–Z Reference · ${GLOSSARY_TERMS.length} Terms`}

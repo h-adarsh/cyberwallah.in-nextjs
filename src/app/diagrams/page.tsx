@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { TermDiagram } from "@/components/TermDiagram";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import { HubHero } from "@/components/ui/HubHero";
 import { PAGE_CONTAINER } from "@/lib/ui-tokens";
@@ -30,8 +31,14 @@ export const metadata: Metadata = {
 };
 
 export default function DiagramsPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Diagrams", url: "https://cyberwallah.in/diagrams" },
+  ]);
+
   return (
     <div className={PAGE_CONTAINER.hub}>
+      <JsonLdScript data={breadcrumbJsonLd} />
       <HubHero
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Diagrams" }]}
         eyebrow={`${DIAGRAM_LIST.length} Interactive Diagrams`}

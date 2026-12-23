@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import {
   AlertTriangle,
   BookOpen,
@@ -71,8 +72,22 @@ async function OwaspLlmRiskBody({
     .map((slug) => getTermBySlug(slug))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "OWASP", url: "https://cyberwallah.in/owasp" },
+    {
+      name: "LLM & GenAI Top 10 (2025)",
+      url: "https://cyberwallah.in/owasp/llm",
+    },
+    {
+      name: `${risk.code}: ${risk.title}`,
+      url: `https://cyberwallah.in/owasp/llm/${risk.slug}`,
+    },
+  ]);
+
   return (
     <div className="space-y-10">
+      <JsonLdScript data={breadcrumbJsonLd} />
       <DetailPageHeader
         breadcrumbs={[
           { label: "OWASP", href: "/owasp" },

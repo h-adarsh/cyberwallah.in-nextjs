@@ -81,10 +81,10 @@ const CONSOLIDATED_REDIRECTS = new Map([
   ["/dictionary/iso-27001/", "/standards/iso-27001"],
   ["/glossary/iso-27001", "/standards/iso-27001"],
   ["/glossary/iso-27001/", "/standards/iso-27001"],
-  ["/dictionary/owasp-asvs", "/standards/owasp-web-asvs"],
-  ["/dictionary/owasp-asvs/", "/standards/owasp-web-asvs"],
-  ["/glossary/owasp-asvs", "/standards/owasp-web-asvs"],
-  ["/glossary/owasp-asvs/", "/standards/owasp-web-asvs"],
+  ["/dictionary/owasp-asvs", "/owasp/asvs"],
+  ["/dictionary/owasp-asvs/", "/owasp/asvs"],
+  ["/glossary/owasp-asvs", "/owasp/asvs"],
+  ["/glossary/owasp-asvs/", "/owasp/asvs"],
 ]);
 
 const server = http.createServer((req, res) => {

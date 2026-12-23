@@ -13,6 +13,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import StandardChecklist from "@/components/StandardChecklist";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { PrevNextNav, PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import { DetailPageHeader } from "@/components/ui/DetailPageHeader";
 import { getDictionaryTermHref } from "@/data/dictionary-redirects";
@@ -121,8 +122,19 @@ export default async function StandardProfilePage({
     .map((termSlug) => getTermBySlug(termSlug))
     .filter((term): term is NonNullable<typeof term> => Boolean(term));
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Standards", url: "https://cyberwallah.in/standards" },
+    { name: standard.group, url: "https://cyberwallah.in/standards" },
+    {
+      name: standard.shortName,
+      url: `https://cyberwallah.in/standards/${standard.slug}`,
+    },
+  ]);
+
   return (
     <div className={`${PAGE_CONTAINER.detail} space-y-10`}>
+      <JsonLdScript data={breadcrumbJsonLd} />
       <DetailPageHeader
         breadcrumbs={[
           { label: "Standards", href: "/standards" },

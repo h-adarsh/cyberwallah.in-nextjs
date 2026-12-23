@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { FormattedText } from "@/components/FormattedText";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { PrevNextNav } from "@/components/ui/Button";
 import { DetailPageHeader } from "@/components/ui/DetailPageHeader";
 import { getDictionaryTermHref } from "@/data/dictionary-redirects";
@@ -62,8 +63,22 @@ export default async function OwaspCicdRiskDetailPage({
     .map((slug) => getTermBySlug(slug))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "OWASP", url: "https://cyberwallah.in/owasp" },
+    {
+      name: "CI/CD Security Risks Top 10",
+      url: "https://cyberwallah.in/owasp/cicd",
+    },
+    {
+      name: `${risk.code}: ${risk.title}`,
+      url: `https://cyberwallah.in/owasp/cicd/${risk.slug}`,
+    },
+  ]);
+
   return (
     <div className={`${PAGE_CONTAINER.detail} space-y-10`}>
+      <JsonLdScript data={breadcrumbJsonLd} />
       <DetailPageHeader
         breadcrumbs={[
           { label: "OWASP", href: "/owasp" },

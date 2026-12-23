@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowDown, ExternalLink } from "lucide-react";
 import { BreachLabExplorer } from "@/components/BreachLabExplorer";
+import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { HubHero } from "@/components/ui/HubHero";
 import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import { CASE_VECTORS, CYBER_CASES } from "@/data/cases";
@@ -54,8 +55,14 @@ export default function CasesPage() {
     },
   ];
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: "Home", url: "https://cyberwallah.in/" },
+    { name: "Cases", url: "https://cyberwallah.in/cases" },
+  ]);
+
   return (
     <div className={PAGE_CONTAINER.hub}>
+      <JsonLdScript data={breadcrumbJsonLd} />
       <HubHero
         breadcrumbs={[{ label: "Cases" }]}
         eyebrow="Real-World Breach Lab · Post-Mortem Hub"

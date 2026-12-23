@@ -5,7 +5,7 @@ export const CONSOLIDATED_DICTIONARY_REDIRECTS: Record<string, string> = {
   "tcp-3-way-handshake": "/learn/tcp-three-way-handshake",
   "quic-http3": "/learn/quic-protocol-and-http3",
   "iso-27001": "/standards/iso-27001",
-  "owasp-asvs": "/standards/owasp-web-asvs",
+  "owasp-asvs": "/owasp/asvs",
 };
 
 export function isRedirectedDictionarySlug(slug: string): boolean {
