@@ -2,76 +2,105 @@ import Link from "next/link";
 import { CyberwallahLogo } from "@/components/CyberwallahLogo";
 import { SocialLinks } from "@/components/SocialLinks";
 
+const LEARN_LINKS = [
+  { label: "Basics", href: "/basics" },
+  { label: "Learn", href: "/learn" },
+  { label: "Diagrams", href: "/diagrams" },
+  { label: "Dictionary", href: "/dictionary" },
+];
+
+const SECURITY_GRC_LINKS = [
+  { label: "OWASP Top 10", href: "/owasp" },
+  { label: "ASVS v5.0", href: "/owasp/asvs" },
+  { label: "Crypto Table", href: "/owasp/asvs/crypto" },
+  { label: "Breach Lab", href: "/cases" },
+  { label: "Standards", href: "/standards" },
+];
+
+const PLATFORM_LINKS = [
+  { label: "About Cyberwallah", href: "/#about" },
+  { label: "Give Feedback", href: "/feedback" },
+  { label: "Contact", href: "/contact" },
+  { label: "Educational Disclaimer", href: "/license#disclaimer" },
+  { label: "License (CC BY-SA 4.0)", href: "/license#cc-by-sa" },
+];
+
 export function SiteFooter() {
   return (
     <footer className="mt-16 border-t border-white/[0.08] bg-[#060911]">
-      <div className="mx-auto max-w-7xl px-4 pt-6 pb-3 sm:px-6 lg:px-8">
-        {/* Top Tier — Clean 2-Column Layout */}
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
-          {/* Left Column: About Cyberwallah */}
-          <div className="max-w-md space-y-2.5">
+      <div className="mx-auto max-w-7xl px-4 pt-10 pb-6 sm:px-6 lg:px-8">
+        {/* 4-Column Responsive Grid */}
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+          {/* Column 1: Brand */}
+          <div className="space-y-3 lg:col-span-4">
             <CyberwallahLogo compact />
-            <p className="text-sm leading-relaxed text-[#9c9c9d]">
-              Cyberwallah (cyberwallah.in) is a beginner-first cybersecurity and
-              networking knowledge base built for students, college exam prep, and
-              aspiring security engineers.
+            <p className="max-w-sm font-sans text-sm leading-relaxed text-slate-400">
+              Plain-English cybersecurity, visual networking, OWASP Top 10 &amp; ASVS
+              v5.0 guides built for students and future defenders.
             </p>
-            <SocialLinks className="flex items-center gap-2 pt-0.5" />
+            <SocialLinks className="flex items-center gap-2.5 pt-1" />
           </div>
 
-          {/* Right Column: 2 Compact Utility Columns */}
-          <div className="grid grid-cols-2 gap-8 sm:gap-12">
-            <div>
-              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
-                Platform
-              </h2>
-              <ul className="mt-2 space-y-1.5 text-sm text-[#9c9c9d]">
-                <li>
-                  <Link href="/#about" className="transition-colors hover:text-white">
-                    About Cyberwallah
+          {/* Column 2: Learn */}
+          <div className="lg:col-span-2">
+            <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
+              Learn
+            </h2>
+            <ul className="mt-2.5 space-y-0.5 text-sm text-slate-400">
+              {LEARN_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-[40px] items-center transition-colors hover:text-cyan-300"
+                  >
+                    {item.label}
                   </Link>
                 </li>
-                <li>
-                  <Link href="/feedback" className="transition-colors hover:text-white">
-                    Give Feedback
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="transition-colors hover:text-white">
-                    Contact
-                  </Link>
-                </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
+          </div>
 
-            <div>
-              <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
-                License &amp; Notice
-              </h2>
-              <ul className="mt-2 space-y-1.5 text-sm text-[#9c9c9d]">
-                <li>
+          {/* Column 3: Security & GRC */}
+          <div className="lg:col-span-3">
+            <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
+              Security &amp; GRC
+            </h2>
+            <ul className="mt-2.5 space-y-0.5 text-sm text-slate-400">
+              {SECURITY_GRC_LINKS.map((item) => (
+                <li key={item.href}>
                   <Link
-                    href="/license#disclaimer"
-                    className="transition-colors hover:text-white"
+                    href={item.href}
+                    className="inline-flex min-h-[40px] items-center transition-colors hover:text-cyan-300"
                   >
-                    Educational Disclaimer
+                    {item.label}
                   </Link>
                 </li>
-                <li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 4: Platform */}
+          <div className="lg:col-span-3">
+            <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
+              Platform
+            </h2>
+            <ul className="mt-2.5 space-y-0.5 text-sm text-slate-400">
+              {PLATFORM_LINKS.map((item) => (
+                <li key={item.href}>
                   <Link
-                    href="/license#cc-by-sa"
-                    className="transition-colors hover:text-white"
+                    href={item.href}
+                    className="inline-flex min-h-[40px] items-center transition-colors hover:text-cyan-300"
                   >
-                    License (CC BY-SA 4.0)
+                    {item.label}
                   </Link>
                 </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Tier — Copyright Bar */}
-        <div className="mt-4 flex items-center justify-center text-center text-xs text-zinc-500">
+        {/* Bottom Copyright Bar */}
+        <div className="mt-8 border-t border-white/[0.06] pt-6 text-center font-sans text-xs text-slate-500">
           <p>© 2026 Cyberwallah.in. All rights reserved.</p>
         </div>
       </div>
