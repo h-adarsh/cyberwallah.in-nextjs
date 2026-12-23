@@ -28,11 +28,11 @@ const PLATFORM_LINKS = [
 export function SiteFooter() {
   return (
     <footer className="mt-16 border-t border-white/[0.08] bg-[#060911]">
-      <div className="mx-auto max-w-7xl px-4 pt-10 pb-6 sm:px-6 lg:px-8">
-        {/* 4-Column Responsive Grid */}
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+      <div className="mx-auto max-w-7xl px-4 pt-10 pb-20 sm:px-6 sm:pb-8 lg:px-8">
+        {/* 2-Column Compact Mobile Grid -> 4-Column Desktop Grid */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-12 lg:gap-10">
           {/* Column 1: Brand */}
-          <div className="space-y-3 lg:col-span-4">
+          <div className="col-span-2 space-y-3 lg:col-span-4">
             <CyberwallahLogo compact />
             <p className="max-w-sm font-sans text-sm leading-relaxed text-slate-300">
               Plain-English cybersecurity, visual networking, OWASP Top 10 &amp; ASVS
@@ -42,7 +42,7 @@ export function SiteFooter() {
           </div>
 
           {/* Column 2: Learn */}
-          <div className="lg:col-span-2">
+          <div className="col-span-1 lg:col-span-2">
             <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
               Learn
             </h2>
@@ -61,7 +61,7 @@ export function SiteFooter() {
           </div>
 
           {/* Column 3: Security & GRC */}
-          <div className="lg:col-span-3">
+          <div className="col-span-1 lg:col-span-3">
             <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
               Security &amp; GRC
             </h2>
@@ -80,11 +80,11 @@ export function SiteFooter() {
           </div>
 
           {/* Column 4: Platform */}
-          <div className="lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
               Platform
             </h2>
-            <ul className="mt-2.5 space-y-0.5 text-sm text-slate-300">
+            <ul className="mt-2.5 grid grid-cols-2 gap-x-6 gap-y-0.5 text-sm text-slate-300 lg:grid-cols-1">
               {PLATFORM_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link

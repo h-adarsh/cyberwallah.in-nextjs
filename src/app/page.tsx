@@ -149,21 +149,26 @@ export default function HomePage() {
       {/* 1. Hero + Live Product Preview */}
       <section aria-labelledby="home-hero-heading" className="space-y-8 pt-2">
         <div className="mx-auto max-w-3xl text-center">
-          <span className={`${EYEBROW_PILL.cyan} mb-4`}>
+          <span
+            className={`${EYEBROW_PILL.cyan} mb-4 max-w-full whitespace-nowrap px-2.5 text-[10px] sm:px-3 sm:text-[11px]`}
+          >
             <span
-              className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400"
+              className="h-1.5 w-1.5 shrink-0 animate-pulse rounded-full bg-cyan-400"
               aria-hidden="true"
             />
-            <span>PLAIN-ENGLISH CYBERSECURITY · FREE &amp; NO LOGIN</span>
+            <span className="sm:hidden">FREE · NO{"\u00A0"}LOGIN · PLAIN ENGLISH</span>
+            <span className="hidden sm:inline">
+              PLAIN-ENGLISH CYBERSECURITY · FREE &amp; NO{"\u00A0"}LOGIN
+            </span>
           </span>
 
           <h1
             id="home-hero-heading"
-            className="font-sans text-4xl font-bold leading-[1.1] tracking-tight text-white text-balance sm:text-5xl lg:text-[3.25rem]"
+            className="font-sans text-[clamp(1.85rem,7.8vw,2.25rem)] font-bold leading-[1.1] tracking-tight text-white text-balance sm:text-5xl lg:text-[3.25rem]"
           >
             Learn Cybersecurity
             <br />
-            <span className="bg-gradient-to-r from-[#22d3ee] via-[#93c5fd] to-white bg-clip-text text-transparent">
+            <span className="whitespace-nowrap bg-gradient-to-b from-[#67e8f9] via-[#93c5fd] to-white bg-clip-text text-transparent">
               Without the Jargon.
             </span>
           </h1>
@@ -192,27 +197,27 @@ export default function HomePage() {
             </SecondaryCtaLink>
           </div>
 
-          <p className="mt-5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-sans text-xs font-medium text-slate-400 sm:text-sm">
+          <div className="mx-auto mt-5 grid max-w-md grid-cols-2 gap-x-4 gap-y-1.5 text-center font-sans text-xs font-medium text-slate-400 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-2.5 sm:gap-y-1 sm:text-sm">
             <span>
               <strong className="font-semibold text-white">{totalBasics}</strong> Visual Lessons
             </span>
-            <span className="text-slate-600" aria-hidden="true">·</span>
+            <span className="hidden text-slate-500 sm:inline" aria-hidden="true">·</span>
             <span>
               <strong className="font-semibold text-white">{learnLessons}</strong> Guided Lessons
             </span>
-            <span className="text-slate-600" aria-hidden="true">·</span>
+            <span className="hidden text-slate-500 sm:inline" aria-hidden="true">·</span>
             <span>
               <strong className="font-semibold text-white">{caseCount}</strong> Breach Cases
             </span>
-            <span className="text-slate-600" aria-hidden="true">·</span>
+            <span className="hidden text-slate-500 sm:inline" aria-hidden="true">·</span>
             <span>
               <strong className="font-semibold text-white">{asvsCount}</strong> Security Checks
             </span>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <span>
-              <strong className="font-semibold text-white">{termCount}</strong> Glossary Terms
+            <span className="hidden text-slate-500 sm:inline" aria-hidden="true">·</span>
+            <span className="col-span-2 sm:col-span-1">
+              <strong className="font-semibold text-white">{termCount}</strong> Dictionary Terms
             </span>
-          </p>
+          </div>
         </div>
 
         <HomeProductPreview
@@ -323,13 +328,17 @@ export default function HomePage() {
               , and all six OWASP Top 10 tracks.
             </p>
 
-            <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
-              <PrimaryCtaLink href="/dictionary" accent="indigo" className="flex-1">
+            <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap sm:items-center">
+              <PrimaryCtaLink
+                href="/dictionary"
+                accent="indigo"
+                className="w-full whitespace-nowrap sm:w-auto sm:flex-1"
+              >
                 Explore Dictionary
               </PrimaryCtaLink>
               <Link
                 href="/owasp"
-                className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-3.5 font-sans text-xs font-semibold text-slate-200 transition hover:border-indigo-400/40 hover:text-white"
+                className="inline-flex min-h-[42px] w-full items-center justify-center whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.04] px-3.5 font-sans text-xs font-semibold text-slate-200 transition hover:border-indigo-400/40 hover:text-white sm:w-auto"
               >
                 OWASP Top 10
               </Link>
@@ -357,13 +366,17 @@ export default function HomePage() {
               tables, real breach post-mortems, and ISO 27001 / SOC 2 readiness profiles.
             </p>
 
-            <div className="mt-auto flex flex-wrap items-center gap-3 pt-6">
-              <PrimaryCtaLink href="/owasp/asvs" accent="amber" className="flex-1">
+            <div className="mt-auto flex flex-col gap-3 pt-6 sm:flex-row sm:flex-wrap sm:items-center">
+              <PrimaryCtaLink
+                href="/owasp/asvs"
+                accent="amber"
+                className="w-full whitespace-nowrap sm:w-auto sm:flex-1"
+              >
                 Open ASVS v5.0
               </PrimaryCtaLink>
               <Link
                 href="/cases"
-                className="inline-flex min-h-[42px] items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] px-3.5 font-sans text-xs font-semibold text-slate-200 transition hover:border-amber-400/40 hover:text-white"
+                className="inline-flex min-h-[42px] w-full items-center justify-center whitespace-nowrap rounded-xl border border-white/10 bg-white/[0.04] px-3.5 font-sans text-xs font-semibold text-slate-200 transition hover:border-amber-400/40 hover:text-white sm:w-auto"
               >
                 Breach Lab
               </Link>
@@ -509,12 +522,12 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
           {learningSteps.map((step) => (
             <Link
               key={step.step}
               href={step.href}
-              className={`${SURFACES.primaryCardHover} group flex flex-col justify-between p-5`}
+              className={`${SURFACES.primaryCardHover} group flex flex-col justify-between p-4 sm:p-5`}
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -525,14 +538,14 @@ export default function HomePage() {
                     {step.stat}
                   </span>
                 </div>
-                <h3 className="mt-3 font-sans text-base font-semibold text-white group-hover:text-cyan-300">
+                <h3 className="mt-2.5 font-sans text-base font-semibold text-white group-hover:text-cyan-300 sm:mt-3">
                   {step.name}
                 </h3>
-                <p className="mt-1.5 font-sans text-xs leading-relaxed text-slate-400 sm:text-sm">
+                <p className="mt-1 font-sans text-xs leading-relaxed text-slate-400 sm:mt-1.5 sm:text-sm">
                   {step.summary}
                 </p>
               </div>
-              <span className="mt-5 inline-flex min-h-[40px] items-center gap-1.5 font-sans text-xs font-semibold text-cyan-300 group-hover:text-white">
+              <span className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 font-sans text-xs font-semibold text-cyan-300 group-hover:text-white sm:mt-5">
                 <span>{step.cta}</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
@@ -557,12 +570,12 @@ export default function HomePage() {
 
         <div className="space-y-6">
           {/* Spotlight 1: Guided Learning Path */}
-          <div className={`${SURFACES.primaryCard} p-6 sm:p-8`}>
+          <div className={`${SURFACES.primaryCard} p-5 sm:p-8`}>
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
               <div className="space-y-4 lg:col-span-6">
-                <span className={EYEBROW_PILL.cyan}>
-                  <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-                  Interactive Curriculum · 2 Modules
+                <span className={`${EYEBROW_PILL.cyan} max-w-full whitespace-nowrap px-2.5 text-[10px] sm:px-3 sm:text-[11px]`}>
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+                  <span>Interactive Curriculum · 2 Modules</span>
                 </span>
                 <h3 className="font-sans text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   Guided Learning Path: {learnLessons} Networking &amp; Protocol Lessons
@@ -572,11 +585,14 @@ export default function HomePage() {
                   subnets, 3D ARP, NAT routing, TCP flow/congestion control, Wireshark
                   captures, DNS records, HTTP/2 binary frames, and QUIC.
                 </p>
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <PrimaryCtaLink href={`/learn/${MODULE_1_LESSONS[0].slug}`}>
+                <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
+                  <PrimaryCtaLink
+                    href={`/learn/${MODULE_1_LESSONS[0].slug}`}
+                    className="w-full sm:w-auto"
+                  >
                     Start Lesson 1.1
                   </PrimaryCtaLink>
-                  <SecondaryCtaLink href="/learn">
+                  <SecondaryCtaLink href="/learn" className="w-full sm:w-auto">
                     Explore Syllabus
                   </SecondaryCtaLink>
                 </div>
@@ -599,12 +615,12 @@ export default function HomePage() {
           </div>
 
           {/* Spotlight 2: Real-World Breach Lab */}
-          <div className={`${SURFACES.primaryCard} p-6 sm:p-8`}>
+          <div className={`${SURFACES.primaryCard} p-5 sm:p-8`}>
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
               <div className="space-y-4 lg:col-span-6">
-                <span className={EYEBROW_PILL.indigo}>
-                  <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-                  Visual Storyboards &amp; Flaw Labs
+                <span className={`${EYEBROW_PILL.indigo} max-w-full whitespace-nowrap px-2.5 text-[10px] sm:px-3 sm:text-[11px]`}>
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+                  <span>Visual Storyboards &amp; Flaw Labs</span>
                 </span>
                 <h3 className="font-sans text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   Real-World Breach Lab: {caseCount} Incident Breakdowns
@@ -614,11 +630,18 @@ export default function HomePage() {
                   attacks and Indian AI agent leaks to OAuth hijacks—with interactive
                   kill-chain diagrams and spot-the-flaw labs.
                 </p>
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <PrimaryCtaLink href="/cases" accent="indigo">
+                <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
+                  <PrimaryCtaLink
+                    href="/cases"
+                    accent="indigo"
+                    className="w-full sm:w-auto"
+                  >
                     Open Breach Lab
                   </PrimaryCtaLink>
-                  <SecondaryCtaLink href="/cases?region=India">
+                  <SecondaryCtaLink
+                    href="/cases?region=India"
+                    className="w-full sm:w-auto"
+                  >
                     India Focus Cases
                   </SecondaryCtaLink>
                 </div>
@@ -641,12 +664,12 @@ export default function HomePage() {
           </div>
 
           {/* Spotlight 3: OWASP ASVS v5.0.0 & Appendix C Crypto */}
-          <div className={`${SURFACES.primaryCard} p-6 sm:p-8`}>
+          <div className={`${SURFACES.primaryCard} p-5 sm:p-8`}>
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
               <div className="space-y-4 lg:col-span-6">
-                <span className={EYEBROW_PILL.amber}>
-                  <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
-                  Verification Standard · May 2025
+                <span className={`${EYEBROW_PILL.amber} max-w-full whitespace-nowrap px-2.5 text-[10px] sm:px-3 sm:text-[11px]`}>
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+                  <span>Verification Standard · May 2025</span>
                 </span>
                 <h3 className="font-sans text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   OWASP ASVS v5.0.0 ({asvsCount} Controls &amp; Appendix C Crypto Table)
@@ -656,18 +679,25 @@ export default function HomePage() {
                   {ASVS_STATS.totalSections} sections with L1/L2/L3 filters, app-type
                   presets, and Approved vs. Legacy vs. Disallowed cryptography standards.
                 </p>
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <PrimaryCtaLink href="/owasp/asvs" accent="amber">
+                <div className="flex flex-col items-stretch gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
+                  <PrimaryCtaLink
+                    href="/owasp/asvs"
+                    accent="amber"
+                    className="w-full sm:w-auto"
+                  >
                     Open ASVS v5.0
                   </PrimaryCtaLink>
-                  <SecondaryCtaLink href="/owasp/asvs/crypto">
+                  <SecondaryCtaLink
+                    href="/owasp/asvs/crypto"
+                    className="w-full sm:w-auto"
+                  >
                     Crypto Cheat Table
                   </SecondaryCtaLink>
                 </div>
               </div>
 
               <div className="lg:col-span-6">
-                <div className={`${SURFACES.nestedCard} space-y-5 p-5 sm:p-6`}>
+                <div className={`${SURFACES.nestedCard} space-y-5 p-4 sm:p-6`}>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-wider text-cyan-300">
                       <Layers className="h-4 w-4" aria-hidden="true" />
@@ -725,20 +755,20 @@ export default function HomePage() {
                     <p className="font-sans text-xs font-semibold text-slate-300">
                       Appendix C Quick Check
                     </p>
-                    <div className="mt-2.5 flex flex-wrap gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/35 bg-emerald-500/12 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">
+                    <div className="mt-2.5 flex flex-wrap gap-1.5 sm:gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/35 bg-emerald-500/12 px-2 py-1 font-mono text-[10.5px] font-semibold whitespace-nowrap text-emerald-300 sm:gap-1.5 sm:px-2.5 sm:text-xs">
                         <span>AES-256-GCM</span>
                         <span className="font-sans text-[10px]">
                           ({findCryptoStatus("gcm", "A")})
                         </span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/35 bg-emerald-500/12 px-2.5 py-1 font-mono text-xs font-semibold text-emerald-300">
+                      <span className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/35 bg-emerald-500/12 px-2 py-1 font-mono text-[10.5px] font-semibold whitespace-nowrap text-emerald-300 sm:gap-1.5 sm:px-2.5 sm:text-xs">
                         <span>argon2id</span>
                         <span className="font-sans text-[10px]">
                           ({findCryptoStatus("argon2id", "A")})
                         </span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/35 bg-rose-500/12 px-2.5 py-1 font-mono text-xs font-semibold text-rose-300">
+                      <span className="inline-flex items-center gap-1 rounded-lg border border-rose-400/35 bg-rose-500/12 px-2 py-1 font-mono text-[10.5px] font-semibold whitespace-nowrap text-rose-300 sm:gap-1.5 sm:px-2.5 sm:text-xs">
                         <span>MD5</span>
                         <span className="font-sans text-[10px]">
                           ({findCryptoStatus("crc / md4 / md5", "D")})
@@ -760,19 +790,28 @@ export default function HomePage() {
         className="scroll-mt-24 rounded-2xl border border-white/10 bg-[#0b101b]/70 p-5 sm:p-6"
       >
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-sans text-sm font-semibold text-white">
-            <span className="inline-flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+          <div className="flex flex-col items-start gap-2.5 font-sans text-sm font-semibold text-white sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2">
+            <span className="inline-flex items-start gap-2 sm:items-center">
+              <ShieldCheck
+                className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400 sm:mt-0"
+                aria-hidden="true"
+              />
               <span>Free &amp; Open Access</span>
             </span>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-2">
-              <Scale className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+            <span className="hidden text-slate-500 sm:inline" aria-hidden="true">·</span>
+            <span className="inline-flex items-start gap-2 sm:items-center">
+              <Scale
+                className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300 sm:mt-0"
+                aria-hidden="true"
+              />
               <span>Zero Logins or Tracking Cookies</span>
             </span>
-            <span className="text-slate-600" aria-hidden="true">·</span>
-            <span className="inline-flex items-center gap-2">
-              <ShieldAlert className="h-4 w-4 text-amber-300" aria-hidden="true" />
+            <span className="hidden text-slate-500 sm:inline" aria-hidden="true">·</span>
+            <span className="inline-flex items-start gap-2 sm:items-center">
+              <ShieldAlert
+                className="mt-0.5 h-4 w-4 shrink-0 text-amber-300 sm:mt-0"
+                aria-hidden="true"
+              />
               <span>CC BY-SA 4.0 &amp; Official OWASP / ISO / DPDPA References</span>
             </span>
           </div>
