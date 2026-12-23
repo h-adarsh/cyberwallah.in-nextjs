@@ -35,7 +35,7 @@ export function BreadcrumbBar({
     <div className="mb-5 flex min-h-[32px] flex-wrap items-start justify-between gap-3 sm:mb-6">
       <nav
         aria-label="Breadcrumb"
-        className="flex min-h-[32px] flex-wrap items-center gap-x-2 gap-y-1 font-sans text-xs font-medium text-slate-400"
+        className="flex min-h-[32px] flex-wrap items-center gap-x-2 gap-y-1 font-sans text-xs font-medium text-slate-300"
       >
         {normalizedItems.map((item, idx) => {
           const isLast = idx === normalizedItems.length - 1;
@@ -45,7 +45,7 @@ export function BreadcrumbBar({
               className="inline-flex items-center gap-2"
             >
               {idx > 0 && (
-                <span aria-hidden="true" className="text-slate-600">
+                <span aria-hidden="true" className="text-slate-500">
                   /
                 </span>
               )}

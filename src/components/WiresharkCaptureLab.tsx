@@ -259,7 +259,7 @@ export function WiresharkCaptureLab() {
         className="flex items-center gap-2 rounded-lg border border-[#1b1c1e] bg-[#090a0c] px-3 py-2 font-mono text-xs"
       >
         <Filter className="h-3.5 w-3.5 shrink-0 text-[#59d499]" aria-hidden="true" />
-        <span className="text-[#78797b]">Display Filter:</span>
+        <span className="text-slate-400">Display Filter:</span>
         <code className="truncate text-[#e6e6e6]">
           {activeFilterMeta.wiresharkExpr}
         </code>

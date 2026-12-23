@@ -132,7 +132,7 @@ export function IpMacDhcpLab() {
                   className={`rounded-lg border p-2 ${
                     isOne
                       ? "border-[#59d499]/45 bg-[#59d499]/12 text-[#d1fae5]"
-                      : "border-white/10 bg-[#0b0c0e] text-[#6a6b6c]"
+                      : "border-white/10 bg-[#0b0c0e] text-slate-400"
                   }`}
                 >
                   <span className="block text-[10px] opacity-80">{weight}</span>

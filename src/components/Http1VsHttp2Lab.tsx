@@ -260,7 +260,7 @@ export function Http1VsHttp2Lab() {
                     : "border-white/5 bg-transparent opacity-30"
                 }`}
               >
-                <span className="text-[#78797b]">@{wf.atMs}ms · </span>
+                <span className="text-slate-400">@{wf.atMs}ms · </span>
                 <span className={`font-semibold ${wf.color}`}>{wf.stream}</span>
                 <span className="text-[#d4d4d8]"> → {wf.frame}</span>
               </div>

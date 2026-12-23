@@ -383,7 +383,7 @@ export default async function DpdpaModulePage({
         }
       />
 
-      <p className={`border-t ${SURFACES.divider} pt-5 text-center text-xs text-slate-500`}>
+      <p className={`border-t ${SURFACES.divider} pt-5 text-center text-xs text-slate-400`}>
         {DPDPA_DISCLAIMER}
       </p>
     </article>

@@ -209,7 +209,7 @@ export function AsvsHubExplorer() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search ID (v5.0.0-1.2.5), JWT, SSRF, PKCE, TURN..."
-                className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#060911] pr-10 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+                className="min-h-[44px] w-full rounded-xl border border-white/10 bg-[#060911] pr-10 pl-10 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400/60 focus:outline-none"
               />
               {searchQuery && (
                 <button

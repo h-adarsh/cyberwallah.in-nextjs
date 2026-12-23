@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
-import { SiteHeader } from "@/components/SiteHeader";
+import { BackToTopButton } from "@/components/BackToTopButton";
+import { CommandPalette } from "@/components/CommandPalette";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export const viewport: Viewport = {
   colorScheme: "dark",
@@ -105,6 +107,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="relative">{children}</div>
         </main>
         <SiteFooter />
+        <BackToTopButton />
+        <CommandPalette />
       </body>
     </html>
   );

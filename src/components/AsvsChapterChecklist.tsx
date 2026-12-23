@@ -310,7 +310,8 @@ export function AsvsChapterChecklist({ chapter }: { chapter: AsvsChapter }) {
                   return (
                     <article
                       key={req.ref}
-                      className={`rounded-2xl border p-4 backdrop-blur-xl transition-colors sm:p-5 ${
+                      id={req.ref}
+                      className={`scroll-mt-24 rounded-2xl border p-4 backdrop-blur-xl transition-colors sm:p-5 ${
                         checked
                           ? "border-emerald-400/35 bg-emerald-500/[0.05]"
                           : "border-white/[0.08] bg-[#0b101b]/80 hover:border-cyan-500/30"

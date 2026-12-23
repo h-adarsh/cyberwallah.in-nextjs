@@ -101,7 +101,7 @@ export function CaseAttackDiagram({ diagram }: CaseAttackDiagramProps) {
               "border-[#59d499]/70 bg-[#59d499]/12 text-white shadow-[0_0_24px_rgba(89,212,153,0.16)]";
           } else if (isBlockedDownstream) {
             cardClass =
-              "border-white/5 bg-[#090a0c] text-[#6b6b70] opacity-65";
+              "border-white/10 bg-[#090a0c] text-slate-400 opacity-90";
           }
 
           return (

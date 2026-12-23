@@ -1,40 +1,65 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, ShieldAlert } from "lucide-react";
+import { OpenSearchButton } from "@/components/OpenSearchButton";
+import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
+import { getImageDimensions } from "@/data/image-dimensions";
+import { EYEBROW_PILL, PAGE_CONTAINER } from "@/lib/ui-tokens";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "Page Not Found | Cyberwallah.in",
+  },
+  description:
+    "The page you requested could not be found. Explore Cyberwallah visual basics, breach lab case studies, OWASP guides, or search the entire site.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
+
+const LOST_PACKET_SRC = "/images/heroes/not-found-lost-packet.webp";
+const LOST_PACKET_DIMS = getImageDimensions(LOST_PACKET_SRC);
 
 export default function NotFoundPage() {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center px-4 pt-32 pb-20 text-center sm:px-6">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#2f3031] bg-[#111214]">
-        <ShieldAlert className="h-6 w-6 text-[#ff3d8b]" aria-hidden="true" />
+    <div className={`${PAGE_CONTAINER.detail} flex flex-col items-center text-center`}>
+      <span className={EYEBROW_PILL.cyan}>
+        <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" aria-hidden="true" />
+        <span>404 · Page Not Found</span>
       </span>
 
-      <p className="mt-4 font-sans text-xs font-semibold tracking-wider text-cyan-300 uppercase">
-        404 · Page Not Found
-      </p>
+      <div className="mx-auto mt-6 w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] aspect-[16/9] shadow-2xl shadow-black/50">
+        <Image
+          src={LOST_PACKET_SRC}
+          alt="Lost Packet — 404 illustration showing a confused cartoon data envelope holding a map near a friendly router"
+          width={LOST_PACKET_DIMS.width}
+          height={LOST_PACKET_DIMS.height}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
+      </div>
 
-      <h1 className="mt-2 text-3xl font-normal tracking-tight text-white sm:text-4xl">
-        This security route does not exist
+      <h1 className="mt-7 font-sans text-3xl font-bold tracking-tight text-white text-balance sm:text-4xl">
+        This Packet Got Lost Along the Way
       </h1>
 
-      <p className="mt-3 max-w-lg text-[15px] leading-[1.68] text-[#d4d4d8]">
-        The page you requested may have moved or the URL may contain a typo. Jump back into the
-        A–Z dictionary or the OWASP Top 10 guides below.
+      <p className="mt-3 max-w-xl font-sans text-base leading-relaxed text-slate-300">
+        The page may have moved or the URL has a typo. Jump back to a track or search the
+        whole site.
       </p>
 
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-        <Link
-          href="/dictionary"
-          className="ray-btn-mist inline-flex min-h-[40px] items-center gap-2 px-5 text-sm font-medium"
-        >
-          <BookOpen className="h-4 w-4" aria-hidden="true" />
-          <span>Browse Dictionary</span>
-        </Link>
+        <PrimaryCtaLink href="/basics">Explore Visual Basics</PrimaryCtaLink>
+        <SecondaryCtaLink href="/cases">Browse Breach Lab</SecondaryCtaLink>
+        <OpenSearchButton />
         <Link
           href="/"
-          className="ray-btn-dark inline-flex min-h-[40px] items-center gap-2 px-5 text-sm font-medium"
+          className="inline-flex min-h-[42px] items-center px-3 font-sans text-sm font-medium text-slate-300 underline-offset-4 transition-colors hover:text-cyan-300 hover:underline"
         >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Back Home</span>
+          Back to Home
         </Link>
       </div>
     </div>

@@ -34,7 +34,7 @@ export function SiteFooter() {
           {/* Column 1: Brand */}
           <div className="space-y-3 lg:col-span-4">
             <CyberwallahLogo compact />
-            <p className="max-w-sm font-sans text-sm leading-relaxed text-slate-400">
+            <p className="max-w-sm font-sans text-sm leading-relaxed text-slate-300">
               Plain-English cybersecurity, visual networking, OWASP Top 10 &amp; ASVS
               v5.0 guides built for students and future defenders.
             </p>
@@ -46,12 +46,12 @@ export function SiteFooter() {
             <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
               Learn
             </h2>
-            <ul className="mt-2.5 space-y-0.5 text-sm text-slate-400">
+            <ul className="mt-2.5 space-y-0.5 text-sm text-slate-300">
               {LEARN_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-[40px] items-center transition-colors hover:text-cyan-300"
+                    className="inline-flex min-h-[40px] items-center transition-colors hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -65,12 +65,12 @@ export function SiteFooter() {
             <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
               Security &amp; GRC
             </h2>
-            <ul className="mt-2.5 space-y-0.5 text-sm text-slate-400">
+            <ul className="mt-2.5 space-y-0.5 text-sm text-slate-300">
               {SECURITY_GRC_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-[40px] items-center transition-colors hover:text-cyan-300"
+                    className="inline-flex min-h-[40px] items-center transition-colors hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -84,12 +84,12 @@ export function SiteFooter() {
             <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
               Platform
             </h2>
-            <ul className="mt-2.5 space-y-0.5 text-sm text-slate-400">
+            <ul className="mt-2.5 space-y-0.5 text-sm text-slate-300">
               {PLATFORM_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-[40px] items-center transition-colors hover:text-cyan-300"
+                    className="inline-flex min-h-[40px] items-center transition-colors hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -100,7 +100,7 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-8 border-t border-white/[0.06] pt-6 text-center font-sans text-xs text-slate-500">
+        <div className="mt-8 border-t border-white/[0.08] pt-6 text-center font-sans text-xs text-slate-400">
           <p>© 2026 Cyberwallah.in. All rights reserved.</p>
         </div>
       </div>

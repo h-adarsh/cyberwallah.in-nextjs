@@ -60,7 +60,7 @@ export default function DiagramsPage() {
 
       <div className="grid gap-8 xl:grid-cols-2">
         {DIAGRAM_LIST.map((diag) => (
-          <div key={diag.id} className="space-y-2.5">
+          <div key={diag.id} id={diag.id} className="scroll-mt-24 space-y-2.5">
             <TermDiagram diagramId={diag.id} />
             <div className="flex justify-end">
               <Link

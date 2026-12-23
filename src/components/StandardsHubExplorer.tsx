@@ -227,7 +227,7 @@ export default function StandardsHubExplorer() {
         <div className="grid gap-4 lg:grid-cols-3">
           {/* Region chips */}
           <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#808285]">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
               Region
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -256,7 +256,7 @@ export default function StandardsHubExplorer() {
           <div>
             <label
               htmlFor="standards-industry-filter"
-              className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#808285]"
+              className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400"
             >
               Industry
             </label>
@@ -277,7 +277,7 @@ export default function StandardsHubExplorer() {
 
           {/* Enforcement Type chips */}
           <div>
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#808285]">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
               Compliance Type
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -379,7 +379,7 @@ export default function StandardsHubExplorer() {
                               {standard.shortName}
                             </Link>
                           </h3>
-                          <p className="mt-0.5 text-xs font-medium text-[#808285]">
+                          <p className="mt-0.5 text-xs font-medium text-slate-400">
                             {standard.latestVersion} · {standard.keyControlMetric}
                           </p>
 
@@ -548,7 +548,7 @@ export default function StandardsHubExplorer() {
               key={row.label}
               className="rounded-xl border border-[#1f2125] bg-[#0c0e11] p-4"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#808285]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
                 {row.label}
               </p>
 
@@ -582,7 +582,7 @@ export default function StandardsHubExplorer() {
           <table className="w-full min-w-[600px] border-collapse text-left">
             <thead>
               <tr className="border-b border-[#232528]">
-                <th className="w-44 py-3 pr-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#808285]">
+                <th className="w-44 py-3 pr-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">
                   Dimension
                 </th>
                 <th className="w-1/2 px-4 py-3">
@@ -593,7 +593,7 @@ export default function StandardsHubExplorer() {
                     <span>{leftStandard.shortName}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
-                  <p className="mt-0.5 text-xs font-normal text-[#808285]">
+                  <p className="mt-0.5 text-xs font-normal text-slate-400">
                     {leftStandard.latestVersion}
                   </p>
                 </th>
@@ -605,7 +605,7 @@ export default function StandardsHubExplorer() {
                     <span>{rightStandard.shortName}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
-                  <p className="mt-0.5 text-xs font-normal text-[#808285]">
+                  <p className="mt-0.5 text-xs font-normal text-slate-400">
                     {rightStandard.latestVersion}
                   </p>
                 </th>

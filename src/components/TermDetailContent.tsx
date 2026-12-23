@@ -273,7 +273,7 @@ export function TermDetailContent({
       {(related.length > 0 || matchingCases.length > 0) && (
         <section className="space-y-4 border-t border-[#1b1c1e] pt-5">
           <div>
-            <h2 className="text-[12px] font-medium text-[#6a6b6c]">
+            <h2 className="text-[12px] font-medium text-slate-300">
               Related Terms &amp; Real Breaches
             </h2>
             <div className="mt-3 flex flex-wrap gap-2">

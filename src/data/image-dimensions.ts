@@ -120,6 +120,10 @@ export const IMAGE_DIMENSIONS: Record<string, ImageDimensions> = {
     "width": 2688,
     "height": 1512
   },
+  "/images/heroes/not-found-lost-packet.webp": {
+    "width": 2000,
+    "height": 1125
+  },
   "/images/heroes/owasp-hero.webp": {
     "width": 2688,
     "height": 1512

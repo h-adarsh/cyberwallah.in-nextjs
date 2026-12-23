@@ -135,7 +135,7 @@ export function FlashcardDeck({
         >
           {!flipped ? (
             <div className="py-6 text-center">
-              <p className="text-[12px] font-medium text-[#6a6b6c]">
+              <p className="text-[12px] font-medium text-slate-400">
                 Tap card to reveal explanation
               </p>
               <h3 className="mt-3 text-2xl font-medium tracking-tight text-white sm:text-3xl">

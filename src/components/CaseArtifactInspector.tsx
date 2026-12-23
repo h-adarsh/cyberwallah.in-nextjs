@@ -113,7 +113,7 @@ export function CaseArtifactInspector({
                       onClick={() => handleLineClick(idx)}
                       className={`flex min-h-[40px] w-full items-start gap-3 px-4 py-2.5 text-left transition-colors ${rowStyle}`}
                     >
-                      <span className="w-5 shrink-0 select-none text-right text-[#6b6b70]">
+                      <span className="w-5 shrink-0 select-none text-right text-slate-400">
                         {idx + 1}
                       </span>
                       <code className="flex-1 whitespace-pre">

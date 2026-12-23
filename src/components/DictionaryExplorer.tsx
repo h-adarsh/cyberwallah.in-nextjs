@@ -541,16 +541,16 @@ export function DictionaryExplorer() {
         </div>
 
         {/* Quiet Mastery Metadata Pill */}
-        <div className="ray-card-edge inline-flex items-center gap-3 px-3.5 py-2 text-[13px] text-[#9c9c9d]">
+        <div className="ray-card-edge inline-flex items-center gap-3 px-3.5 py-2 text-[13px] text-slate-300">
           <span className="inline-flex items-center gap-1.5 text-white">
             <CheckCircle2
               className="h-3.5 w-3.5 text-[#59d499]"
               aria-hidden="true"
             />
             <span className="font-medium">{masteredSlugs.size}</span>
-            <span className="text-[#6a6b6c]">/ {GLOSSARY_TERMS.length} Mastered</span>
+            <span className="text-slate-300">/ {GLOSSARY_TERMS.length} Mastered</span>
           </span>
-          <span className="text-[#2f3031]">|</span>
+          <span aria-hidden="true" className="text-slate-500">|</span>
           <span>
             Showing <strong className="font-medium text-white">{filteredTerms.length}</strong>
           </span>
@@ -583,7 +583,7 @@ export function DictionaryExplorer() {
                   Search cybersecurity and networking terms
                 </label>
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6a6b6c]"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
                   aria-hidden="true"
                 />
                 <input

@@ -92,7 +92,7 @@ export function CompareTraps({ onOpenTermSlug }: CompareTrapsProps) {
           </p>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="text-xs text-[#6a6b6c]">Jump to full entry:</span>
+            <span className="text-xs text-slate-400">Jump to full entry:</span>
             {active.relatedSlugs.map((slug) => (
               <button
                 key={slug}

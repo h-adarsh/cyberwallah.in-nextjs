@@ -126,7 +126,7 @@
 }
 
 .ray-input::placeholder {
-  color: var(--color-smoke);
+  color: var(--color-ash);
 }
 
 .ray-input:focus,

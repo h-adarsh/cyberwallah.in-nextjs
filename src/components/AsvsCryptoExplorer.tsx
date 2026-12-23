@@ -166,7 +166,7 @@ export function AsvsCryptoExplorer() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search argon2id, AES-GCM, MD5, ChaCha20, Ed25519..."
-              className="min-h-[42px] w-full rounded-xl border border-white/10 bg-[#0b101b] pr-10 pl-10 text-sm text-white placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none"
+              className="min-h-[42px] w-full rounded-xl border border-white/10 bg-[#0b101b] pr-10 pl-10 text-sm text-white placeholder:text-slate-400 focus:border-cyan-400/60 focus:outline-none"
             />
             {searchQuery && (
               <button
