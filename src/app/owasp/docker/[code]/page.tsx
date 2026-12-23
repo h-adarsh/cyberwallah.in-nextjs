@@ -11,6 +11,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { FormattedText } from "@/components/FormattedText";
+import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import { getTermBySlug } from "@/data/glossary";
 import {
   OWASP_DOCKER_CONTROLS,
@@ -200,7 +201,7 @@ export default async function OwaspDockerControlDetailPage({
             {relatedGlossaryTerms.map((term) => (
               <Link
                 key={term.slug}
-                href={`/dictionary/${term.slug}`}
+                href={getDictionaryTermHref(term.slug)}
                 className="group rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] p-3.5 transition hover:border-[#22d3ee]/50"
               >
                 <div className="flex items-center justify-between gap-2">

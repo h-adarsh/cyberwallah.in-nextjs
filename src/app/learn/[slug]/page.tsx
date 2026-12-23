@@ -25,6 +25,7 @@ import { SubnetBitwiseLab } from "@/components/SubnetBitwiseLab";
 import { UdpPlaygroundLab } from "@/components/UdpPlaygroundLab";
 import { WiresharkCaptureLab } from "@/components/WiresharkCaptureLab";
 import { getCaseBySlug } from "@/data/cases";
+import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import {
   ALL_CURRICULUM_LESSONS,
   getLessonBySlug,
@@ -33,6 +34,27 @@ import {
 import { getTermBySlug } from "@/data/glossary";
 
 export const dynamicParams = false;
+
+const LEARN_SEO_OVERRIDES: Record<
+  string,
+  { title: string; description: string }
+> = {
+  "tcp-four-way-termination": {
+    title: "TCP Four-Way Termination (FIN-ACK) Explained | Cyberwallah",
+    description:
+      "See every step in TCP four-way termination (FIN, ACK, FIN, ACK): why teardown takes 4 packets instead of 3, full-duplex shutdown, and a quick quiz.",
+  },
+  "tcp-sequence-and-ack-numbers": {
+    title: "TCP Sequence & ACK Numbers Step-by-Step | Cyberwallah",
+    description:
+      "Stop confusing TCP SEQ and ACK numbers. Walk through byte-counting math, ISN, packet reordering, retransmission, and a quick quiz step by step.",
+  },
+  "tcp-flow-and-congestion-control": {
+    title: "TCP Flow Control (rwnd) & Congestion Guide | Cyberwallah",
+    description:
+      "Master rwnd vs cwnd in TCP: sliding window & scaling math, slow start, congestion avoidance, and Window Size = 0 pauses with a quick check quiz.",
+  },
+};
 
 export function generateStaticParams() {
   return ALL_CURRICULUM_LESSONS.map((lesson) => ({ slug: lesson.slug }));
@@ -48,11 +70,34 @@ export async function generateMetadata({
   if (!lesson) {
     return { title: "Lesson Not Found" };
   }
+  const override = LEARN_SEO_OVERRIDES[lesson.slug];
+  const canonicalUrl = `https://cyberwallah.in/learn/${lesson.slug}`;
+  if (override) {
+    return {
+      title: {
+        absolute: override.title,
+      },
+      description: override.description,
+      alternates: {
+        canonical: canonicalUrl,
+      },
+      openGraph: {
+        title: override.title,
+        description: override.description,
+        url: canonicalUrl,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: override.title,
+        description: override.description,
+      },
+    };
+  }
   return {
     title: `Lesson ${lesson.number}: ${lesson.title}`,
     description: lesson.subtitle,
     alternates: {
-      canonical: `https://cyberwallah.in/learn/${lesson.slug}`,
+      canonical: canonicalUrl,
     },
   };
 }
@@ -241,7 +286,7 @@ export default async function LearnLessonPage({
               return (
                 <Link
                   key={termSlug}
-                  href={`/dictionary/${termSlug}`}
+                  href={getDictionaryTermHref(termSlug)}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#e4e4e7] transition-colors hover:border-[#22d3ee]/40 hover:text-[#22d3ee]"
                 >
                   <BookOpen className="h-3.5 w-3.5 text-[#22d3ee]" />

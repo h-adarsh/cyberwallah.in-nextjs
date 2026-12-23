@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { GLOSSARY_TERMS } from "@/data/glossary";
+import { isRedirectedDictionarySlug } from "@/data/dictionary-redirects";
 import { OWASP_API_2023_RISKS } from "@/data/owasp-api-2023";
 import { OWASP_LLM_2025_RISKS } from "@/data/owasp-llm-2025";
 import { OWASP_MOBILE_2024_RISKS } from "@/data/owasp-mobile-2024";
@@ -77,7 +78,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  const termRoutes: MetadataRoute.Sitemap = GLOSSARY_TERMS.map((item) => ({
+  const termRoutes: MetadataRoute.Sitemap = GLOSSARY_TERMS.filter(
+    (item) => !isRedirectedDictionarySlug(item.slug),
+  ).map((item) => ({
     url: `${baseUrl}/dictionary/${item.slug}`,
     changeFrequency: "monthly",
     priority: 0.8,

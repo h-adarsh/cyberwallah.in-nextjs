@@ -9,6 +9,10 @@ import {
 } from "@/components/TermDetailContent";
 import { CYBER_CASES } from "@/data/cases";
 import {
+  getDictionaryTermHref,
+  isRedirectedDictionarySlug,
+} from "@/data/dictionary-redirects";
+import {
   GLOSSARY_TERMS,
   getNeighborTerms,
   getTermBySlug,
@@ -60,8 +64,36 @@ function getMatchingCasesForTerm(term: GlossaryTerm): MatchingCaseSummary[] {
   }));
 }
 
+const DICTIONARY_SEO_OVERRIDES: Record<
+  string,
+  { title: string; description: string }
+> = {
+  jwt: {
+    title: "What Is JWT? Structure, Flow & Auth Traps | Cyberwallah",
+    description:
+      "JSON Web Tokens explained simply: Header, Payload, Signature, Base64URL vs encryption, alg:none traps, and interactive flow diagrams for web security.",
+  },
+  spoofing: {
+    title: "Spoofing Attacks: Types, Examples & Defense | Cyberwallah",
+    description:
+      "Understand IP, DNS, ARP, email, and caller ID spoofing in plain English—real attack examples, cryptographic defenses, and STRIDE exam tips.",
+  },
+  pam: {
+    title: "What Is PAM? Privileged Access Explained | Cyberwallah",
+    description:
+      "Privileged Access Management (PAM) made simple: credential vaulting, just-in-time access, session recording, rotation, and root-key risks.",
+  },
+  "iv-nonce": {
+    title: "IV vs Nonce in Cryptography Explained | Cyberwallah",
+    description:
+      "Initialization Vector (IV) vs nonce without the jargon: why reusing a nonce breaks AES-GCM, cipher randomness rules, and cryptography exam tips.",
+  },
+};
+
 export function generateStaticParams() {
-  return GLOSSARY_TERMS.map((item) => ({ slug: item.slug }));
+  return GLOSSARY_TERMS.filter(
+    (item) => !isRedirectedDictionarySlug(item.slug),
+  ).map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
@@ -75,18 +107,33 @@ export async function generateMetadata({
     return { title: "Term Not Found" };
   }
 
+  const override = DICTIONARY_SEO_OVERRIDES[term.slug];
   const fullForm = getTermFullForm(term);
-  const title = fullForm
-    ? `${term.term} (${fullForm}) — Meaning, Examples & Exam Traps | Cyberwallah`
-    : `${term.term} Explained — Definition, Real Examples & Plain English Guide | Cyberwallah`;
+  const title =
+    override?.title ??
+    (fullForm
+      ? `${term.term} (${fullForm}) — Meaning, Examples & Exam Traps | Cyberwallah`
+      : `${term.term} Explained — Definition, Real Examples & Plain English Guide | Cyberwallah`);
+  const description = override?.description ?? buildTermDescription(term);
+  const canonicalUrl = `https://cyberwallah.in/dictionary/${term.slug}`;
 
   return {
     title: {
       absolute: title,
     },
-    description: buildTermDescription(term),
+    description,
     alternates: {
-      canonical: `https://cyberwallah.in/dictionary/${term.slug}`,
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
     },
   };
 }
@@ -162,7 +209,7 @@ async function DictionaryTermBody({
       >
         {prev ? (
           <Link
-            href={`/dictionary/${prev.slug}`}
+            href={getDictionaryTermHref(prev.slug)}
             className="ray-card-edge flex items-center gap-3 p-4 transition-colors hover:border-[#565759]"
           >
             <ArrowLeft className="h-4 w-4 shrink-0 text-[#22d3ee]" aria-hidden="true" />
@@ -177,7 +224,7 @@ async function DictionaryTermBody({
 
         {next ? (
           <Link
-            href={`/dictionary/${next.slug}`}
+            href={getDictionaryTermHref(next.slug)}
             className="ray-card-edge flex items-center justify-end gap-3 p-4 text-right transition-colors hover:border-[#565759]"
           >
             <div className="min-w-0">

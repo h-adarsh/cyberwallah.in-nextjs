@@ -17,6 +17,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { FormattedText } from "@/components/FormattedText";
+import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import { OWASP_TRACKS, type OwaspTrackId } from "@/data/owasp";
 
 const TRACK_ICONS: Record<OwaspTrackId, typeof Globe> = {
@@ -127,7 +128,7 @@ export function OwaspHubExplorer() {
       {/* Underneath: #1 through #10 Ranked Vulnerabilities */}
       <div className="grid gap-4 lg:grid-cols-2">
         {activeTrack.items.map((item) => {
-          const primaryHref = item.detailHref ?? `/dictionary/${item.termSlug}`;
+          const primaryHref = item.detailHref ?? getDictionaryTermHref(item.termSlug);
           return (
             <article
               key={`${activeTrack.id}-${item.number}`}
@@ -188,7 +189,7 @@ export function OwaspHubExplorer() {
               <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#1b1c1e] pt-4">
                 {item.detailHref ? (
                   <Link
-                    href={`/dictionary/${item.termSlug}`}
+                    href={getDictionaryTermHref(item.termSlug)}
                     className="inline-flex items-center gap-1.5 text-xs text-[#9c9c9d] transition-colors hover:text-[#22d3ee]"
                   >
                     <CheckCircle2 className="h-4 w-4 text-[#59d499]" aria-hidden="true" />

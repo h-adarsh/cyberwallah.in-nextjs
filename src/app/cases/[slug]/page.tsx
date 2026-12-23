@@ -20,6 +20,7 @@ import { ImageLightbox } from "@/components/ImageLightbox";
 import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { InlineCodeText } from "@/components/InlineCodeText";
 import { CYBER_CASES, getCaseBySlug } from "@/data/cases";
+import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import { getTermBySlug } from "@/data/glossary";
 import { getImageDimensions, toOgImagePath } from "@/data/image-dimensions";
 import { getStandardBySlug } from "@/data/standards";
@@ -370,7 +371,7 @@ export default async function CaseStoryPage({
                   return (
                     <Link
                       key={termSlug}
-                      href={`/dictionary/${termSlug}`}
+                      href={getDictionaryTermHref(termSlug)}
                       className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#e4e4e7] transition-colors hover:border-[#22d3ee]/40 hover:text-[#22d3ee]"
                     >
                       <BookOpen className="h-3.5 w-3.5 text-[#22d3ee]" />

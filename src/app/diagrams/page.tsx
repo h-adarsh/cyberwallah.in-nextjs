@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Network } from "lucide-react";
 import { TermDiagram } from "@/components/TermDiagram";
 import { DIAGRAM_LIST } from "@/data/diagrams";
+import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 
 export const metadata: Metadata = {
   title: "Visual Architecture & Protocol Diagrams",
@@ -96,7 +97,7 @@ export default function DiagramsPage() {
             <TermDiagram diagramId={diag.id} />
             <div className="flex justify-end">
               <Link
-                href={`/dictionary/${diag.primaryTermSlug}`}
+                href={getDictionaryTermHref(diag.primaryTermSlug)}
                 className="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-400 transition-colors hover:text-cyan-300"
               >
                 <span>Open full entry for {diag.title}</span>

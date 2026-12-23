@@ -1,3 +1,42 @@
+# Avoid 307 double hop on highest-traffic trailing-slash legacy URL
+/glossary/spoofing/ /dictionary/spoofing 301
+
+# Consolidate overlapping /dictionary and /glossary stubs straight to /learn & /standards guides
+/dictionary/mtu /learn/mtu-mss-and-pmtud 301
+/dictionary/mtu/ /learn/mtu-mss-and-pmtud 301
+/glossary/mtu /learn/mtu-mss-and-pmtud 301
+/glossary/mtu/ /learn/mtu-mss-and-pmtud 301
+
+/dictionary/dpdp-act /standards/dpdp-act 301
+/dictionary/dpdp-act/ /standards/dpdp-act 301
+/glossary/dpdp-act /standards/dpdp-act 301
+/glossary/dpdp-act/ /standards/dpdp-act 301
+
+/dictionary/soc-2 /standards/soc-2 301
+/dictionary/soc-2/ /standards/soc-2 301
+/glossary/soc-2 /standards/soc-2 301
+/glossary/soc-2/ /standards/soc-2 301
+
+/dictionary/tcp-3-way-handshake /learn/tcp-three-way-handshake 301
+/dictionary/tcp-3-way-handshake/ /learn/tcp-three-way-handshake 301
+/glossary/tcp-3-way-handshake /learn/tcp-three-way-handshake 301
+/glossary/tcp-3-way-handshake/ /learn/tcp-three-way-handshake 301
+
+/dictionary/quic-http3 /learn/quic-protocol-and-http3 301
+/dictionary/quic-http3/ /learn/quic-protocol-and-http3 301
+/glossary/quic-http3 /learn/quic-protocol-and-http3 301
+/glossary/quic-http3/ /learn/quic-protocol-and-http3 301
+
+/dictionary/iso-27001 /standards/iso-27001 301
+/dictionary/iso-27001/ /standards/iso-27001 301
+/glossary/iso-27001 /standards/iso-27001 301
+/glossary/iso-27001/ /standards/iso-27001 301
+
+/dictionary/owasp-asvs /standards/owasp-web-asvs 301
+/dictionary/owasp-asvs/ /standards/owasp-web-asvs 301
+/glossary/owasp-asvs /standards/owasp-web-asvs 301
+/glossary/owasp-asvs/ /standards/owasp-web-asvs 301
+
 /glossary /dictionary 301
 /glossary/* /dictionary/:splat 301
 /blog /cases 301

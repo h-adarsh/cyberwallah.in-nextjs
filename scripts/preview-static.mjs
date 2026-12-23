@@ -55,8 +55,46 @@ function resolveStaticFile(urlPathname) {
   return { filePath: null, status: 404 };
 }
 
+const CONSOLIDATED_REDIRECTS = new Map([
+  ["/glossary/spoofing/", "/dictionary/spoofing"],
+  ["/dictionary/mtu", "/learn/mtu-mss-and-pmtud"],
+  ["/dictionary/mtu/", "/learn/mtu-mss-and-pmtud"],
+  ["/glossary/mtu", "/learn/mtu-mss-and-pmtud"],
+  ["/glossary/mtu/", "/learn/mtu-mss-and-pmtud"],
+  ["/dictionary/dpdp-act", "/standards/dpdp-act"],
+  ["/dictionary/dpdp-act/", "/standards/dpdp-act"],
+  ["/glossary/dpdp-act", "/standards/dpdp-act"],
+  ["/glossary/dpdp-act/", "/standards/dpdp-act"],
+  ["/dictionary/soc-2", "/standards/soc-2"],
+  ["/dictionary/soc-2/", "/standards/soc-2"],
+  ["/glossary/soc-2", "/standards/soc-2"],
+  ["/glossary/soc-2/", "/standards/soc-2"],
+  ["/dictionary/tcp-3-way-handshake", "/learn/tcp-three-way-handshake"],
+  ["/dictionary/tcp-3-way-handshake/", "/learn/tcp-three-way-handshake"],
+  ["/glossary/tcp-3-way-handshake", "/learn/tcp-three-way-handshake"],
+  ["/glossary/tcp-3-way-handshake/", "/learn/tcp-three-way-handshake"],
+  ["/dictionary/quic-http3", "/learn/quic-protocol-and-http3"],
+  ["/dictionary/quic-http3/", "/learn/quic-protocol-and-http3"],
+  ["/glossary/quic-http3", "/learn/quic-protocol-and-http3"],
+  ["/glossary/quic-http3/", "/learn/quic-protocol-and-http3"],
+  ["/dictionary/iso-27001", "/standards/iso-27001"],
+  ["/dictionary/iso-27001/", "/standards/iso-27001"],
+  ["/glossary/iso-27001", "/standards/iso-27001"],
+  ["/glossary/iso-27001/", "/standards/iso-27001"],
+  ["/dictionary/owasp-asvs", "/standards/owasp-web-asvs"],
+  ["/dictionary/owasp-asvs/", "/standards/owasp-web-asvs"],
+  ["/glossary/owasp-asvs", "/standards/owasp-web-asvs"],
+  ["/glossary/owasp-asvs/", "/standards/owasp-web-asvs"],
+]);
+
 const server = http.createServer((req, res) => {
   const rawPathname = decodeURIComponent((req.url ?? "/").split("?")[0] ?? "/");
+  const consolidatedTarget = CONSOLIDATED_REDIRECTS.get(rawPathname);
+  if (consolidatedTarget) {
+    res.writeHead(301, { Location: consolidatedTarget, ...SECURITY_HEADERS });
+    res.end();
+    return;
+  }
   if (rawPathname === "/glossary" || rawPathname === "/glossary/") {
     res.writeHead(301, { Location: "/dictionary", ...SECURITY_HEADERS });
     res.end();

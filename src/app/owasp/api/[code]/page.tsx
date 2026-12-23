@@ -14,6 +14,7 @@ import {
   Target,
 } from "lucide-react";
 import { FormattedText } from "@/components/FormattedText";
+import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import { getTermBySlug } from "@/data/glossary";
 import {
   OWASP_API_2023_RISKS,
@@ -282,7 +283,7 @@ async function OwaspApiRiskBody({
             {relatedGlossaryTerms.map((term) => (
               <Link
                 key={term.slug}
-                href={`/dictionary/${term.slug}`}
+                href={getDictionaryTermHref(term.slug)}
                 className="ray-card-edge block p-4 transition-colors hover:border-[#22d3ee]/50 sm:p-5"
               >
                 <p className="font-mono text-xs text-[#ff3d8b]">

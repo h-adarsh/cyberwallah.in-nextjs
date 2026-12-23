@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { FormattedText } from "@/components/FormattedText";
 import { TermDiagram } from "@/components/TermDiagram";
+import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import { getRelatedTerms } from "@/data/glossary";
 import type { GlossaryTerm } from "@/types/glossary";
 
@@ -122,7 +123,7 @@ export function TermDetailContent({
 
             {showPermalink && (
               <Link
-                href={`/dictionary/${term.slug}`}
+                href={getDictionaryTermHref(term.slug)}
                 className="ray-btn-dark inline-flex min-h-[34px] items-center gap-1.5 px-3 text-[12px]"
                 title="Open standalone SEO page"
               >
@@ -289,7 +290,7 @@ export function TermDetailContent({
                 ) : (
                   <Link
                     key={rel.slug}
-                    href={`/dictionary/${rel.slug}`}
+                    href={getDictionaryTermHref(rel.slug)}
                     className="ray-btn-dark inline-flex min-h-[34px] items-center px-3 py-1.5 text-[13px]"
                   >
                     {rel.term}

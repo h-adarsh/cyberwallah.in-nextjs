@@ -111,7 +111,7 @@ export default function OwaspHubPage() {
                 <span>What is VAPT?</span>
               </Link>
               <Link
-                href="/dictionary/owasp-asvs"
+                href="/standards/owasp-web-asvs"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/[0.08]"
               >
                 <span>OWASP ASVS vs Top 10</span>

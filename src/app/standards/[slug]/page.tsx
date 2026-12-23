@@ -13,10 +13,32 @@ import {
 } from "lucide-react";
 import StandardChecklist from "@/components/StandardChecklist";
 import CopyLinkButton from "@/components/CopyLinkButton";
+import { getDictionaryTermHref } from "@/data/dictionary-redirects";
 import { getTermBySlug } from "@/data/glossary";
 import { SECURITY_STANDARDS, getStandardBySlug } from "@/data/standards";
 
 export const dynamicParams = false;
+
+const STANDARDS_SEO_OVERRIDES: Record<
+  string,
+  { title: string; description: string }
+> = {
+  "pci-dss": {
+    title: "PCI DSS Requirements & Controls Explained | Cyberwallah",
+    description:
+      "Learn the 12 PCI DSS requirements, scoping basics, cardholder data protection, penalties, and an interactive readiness checklist in plain English.",
+  },
+  "dpdp-act": {
+    title: "DPDP Act (DPDPA) 2023 Compliance Guide | Cyberwallah",
+    description:
+      "Plain-English guide to India's DPDP Act 2023: Data Fiduciary duties, consent notices, breach reporting, ₹250 Cr penalties, and a readiness checklist.",
+  },
+  "soc-2": {
+    title: "SOC 2 Certification & Trust Criteria Guide | Cyberwallah",
+    description:
+      "SOC 2 Type I vs Type II explained plainly: the 5 Trust Services Criteria, audit evidence checklist, costs, timelines, and who actually needs SOC 2.",
+  },
+};
 
 export function generateStaticParams() {
   return SECURITY_STANDARDS.map((standard) => ({
@@ -35,11 +57,35 @@ export async function generateMetadata({
     return { title: "Standard Not Found" };
   }
 
+  const override = STANDARDS_SEO_OVERRIDES[standard.slug];
+  const canonicalUrl = `https://cyberwallah.in/standards/${standard.slug}`;
+  if (override) {
+    return {
+      title: {
+        absolute: override.title,
+      },
+      description: override.description,
+      alternates: {
+        canonical: canonicalUrl,
+      },
+      openGraph: {
+        title: override.title,
+        description: override.description,
+        url: canonicalUrl,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: override.title,
+        description: override.description,
+      },
+    };
+  }
+
   return {
     title: `${standard.shortName} — Security Standard Profile & Checklist`,
     description: `${standard.name} (${standard.latestVersion}): overview, issuing body, where and how it is used, interactive readiness checklist, certification costs, and penalties.`,
     alternates: {
-      canonical: `https://cyberwallah.in/standards/${standard.slug}`,
+      canonical: canonicalUrl,
     },
   };
 }
@@ -326,7 +372,7 @@ export default async function StandardProfilePage({
             {relatedTerms.map((term) => (
               <Link
                 key={term.slug}
-                href={`/dictionary/${term.slug}`}
+                href={getDictionaryTermHref(term.slug)}
                 className="group rounded-[8px] border border-[#1b1c1e] bg-[#0b0c0e] p-3.5 transition hover:border-[#22d3ee]/50"
               >
                 <div className="flex items-center justify-between gap-2">
