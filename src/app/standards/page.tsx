@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { ArrowDown, ShieldCheck } from "lucide-react";
+import { ArrowDown, Scale } from "lucide-react";
 import { HubHero } from "@/components/ui/HubHero";
 import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import StandardsHubExplorer from "@/components/StandardsHubExplorer";
-import { SECURITY_STANDARDS, STANDARD_GROUPS } from "@/data/standards";
+import { SECURITY_STANDARDS } from "@/data/standards";
 import { PAGE_CONTAINER, SURFACES } from "@/lib/ui-tokens";
 
 export const metadata: Metadata = {
@@ -31,13 +31,13 @@ export const metadata: Metadata = {
 const SUMMARY_STATS = [
   {
     value: String(SECURITY_STANDARDS.length),
-    label: "Core Standards",
-    note: "From ISO 27001 & SOC 2 to DPDP & OWASP ASVS v5.0",
+    label: "Core Resources",
+    note: "Standards, frameworks, and privacy laws explained simply",
   },
   {
-    value: String(STANDARD_GROUPS.length),
-    label: "Framework Groups",
-    note: "General, Industry, Privacy Laws & App Security",
+    value: "6",
+    label: "Clear Categories",
+    note: "International, Frameworks, Industry, Privacy, AppSec & EMS",
   },
   {
     value: "Global + Local",
@@ -45,9 +45,9 @@ const SUMMARY_STATS = [
     note: "Global, India (DPDP), United States & European Union",
   },
   {
-    value: "Checklists",
-    label: "Study & Audit Ready",
-    note: "Side-by-side comparator & downloadable .md steps",
+    value: "Interactive",
+    label: "Discovery & Compare",
+    note: "Applicability finder, side-by-side compare & checklists",
   },
 ];
 
@@ -63,30 +63,28 @@ export default function StandardsPage() {
       <HubHero
         breadcrumbs={[{ label: "Standards" }]}
         eyebrow="Compliance Laws & Security Frameworks"
-        title="Information Security Standards & Frameworks"
+        title="Security Standards & Compliance"
         subtitle={
           <>
-            Understand who issues each standard, where it applies, how organizations implement it, how audits work, and what penalties or business wins are at stake—from{" "}
-            <strong className="font-medium text-white">ISO/IEC 27001</strong> and{" "}
-            <strong className="font-medium text-white">SOC 2</strong> to{" "}
-            <strong className="font-medium text-white">India&apos;s DPDP Act</strong>{" "}
-            and <strong className="font-medium text-white">OWASP ASVS v5.0</strong>.
+            Understand the standards, frameworks, and regulations that help organizations protect
+            information, manage security risks, and meet compliance requirements—explained in plain
+            English first, with practical audit and implementation depth when you need it.
           </>
         }
         actions={
           <>
             <PrimaryCtaLink
-              href="#compare"
+              href="#explore"
               showArrow={false}
               leadingIcon={<ArrowDown className="h-4 w-4" aria-hidden="true" />}
             >
-              Compare Standards Side-by-Side
+              Explore Standards
             </PrimaryCtaLink>
             <SecondaryCtaLink
-              href="/owasp"
-              leadingIcon={<ShieldCheck className="h-4 w-4 text-[#ff3d8b]" aria-hidden="true" />}
+              href="#compare"
+              leadingIcon={<Scale className="h-4 w-4 text-cyan-300" aria-hidden="true" />}
             >
-              Open OWASP
+              Compare Standards
             </SecondaryCtaLink>
           </>
         }

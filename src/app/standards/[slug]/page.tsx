@@ -13,6 +13,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import StandardChecklist from "@/components/StandardChecklist";
+import Iso27001ReferenceProfile from "@/components/Iso27001ReferenceProfile";
 import { JsonLdScript, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 import { PrevNextNav, PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import { DetailPageHeader } from "@/components/ui/DetailPageHeader";
@@ -197,6 +198,12 @@ export default async function StandardProfilePage({
             {standard.overview}
           </p>
         </div>
+      </DetailPageHeader>
+
+      {standard.slug === "iso-27001" ? (
+        <Iso27001ReferenceProfile standard={standard} />
+      ) : (
+        <>
 
         {standard.slug === "dpdp-act" && (
           <section
@@ -268,7 +275,6 @@ export default async function StandardProfilePage({
             </p>
           </div>
         </div>
-      </DetailPageHeader>
 
       {/* OWASP Hub Bridge Callout when applicable */}
       {standard.owaspHubHref && (
@@ -447,6 +453,8 @@ export default async function StandardProfilePage({
             ))}
           </div>
         </section>
+      )}
+        </>
       )}
 
       {/* Related Glossary Concepts */}
