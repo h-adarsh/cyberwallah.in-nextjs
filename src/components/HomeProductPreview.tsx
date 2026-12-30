@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import {
@@ -11,6 +10,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
+import { CyberwallahImage } from "@/components/CyberwallahImage";
 
 type PreviewTabId = "basics" | "storyboard" | "flashcard";
 
@@ -138,7 +138,7 @@ export function HomeProductPreview({
         hidden={activeTab !== "basics"}
       >
         <div className="aspect-[16/9] w-full overflow-hidden bg-[#070b14]">
-          <Image
+          <CyberwallahImage
             src={basicsTab.image}
             alt={basicsTab.alt}
             width={basicsTab.width}
@@ -146,6 +146,7 @@ export function HomeProductPreview({
             loading="eager"
             fetchPriority="high"
             decoding="async"
+            fallbackIcon="network"
             className="h-full w-full object-cover"
           />
         </div>
@@ -176,13 +177,14 @@ export function HomeProductPreview({
         hidden={activeTab !== "storyboard"}
       >
         <div className="aspect-[16/9] w-full overflow-hidden bg-[#070b14]">
-          <Image
+          <CyberwallahImage
             src={storyboardTab.image}
             alt={storyboardTab.alt}
             width={storyboardTab.width}
             height={storyboardTab.height}
             loading="lazy"
             decoding="async"
+            fallbackIcon="alert"
             className="h-full w-full object-cover"
           />
         </div>

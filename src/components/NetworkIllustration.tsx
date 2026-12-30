@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import Image from "next/image";
+import { CyberwallahImage } from "@/components/CyberwallahImage";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { getImageDimensions } from "@/data/image-dimensions";
 import type { NetworkBeginnerSection } from "@/data/networks";
@@ -114,7 +114,7 @@ export function NetworkIllustration({
     }
 
     return (
-      <Image
+      <CyberwallahImage
         src={section.image}
         alt={section.imageAlt}
         width={width}
@@ -123,6 +123,8 @@ export function NetworkIllustration({
         fetchPriority={fetchPriority}
         decoding="async"
         sizes={sizes}
+        fallbackIcon="network"
+        wrapperClassName="w-full"
         className={`h-auto w-full ${className}`}
       />
     );

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { CyberwallahImage } from "@/components/CyberwallahImage";
 import { OpenSearchButton } from "@/components/OpenSearchButton";
 import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import { getImageDimensions } from "@/data/image-dimensions";
@@ -30,7 +30,7 @@ export default function NotFoundPage() {
       </span>
 
       <div className="mx-auto mt-6 w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#0b101b] aspect-[16/9] shadow-2xl shadow-black/50">
-        <Image
+        <CyberwallahImage
           src={LOST_PACKET_SRC}
           alt="Lost Packet — 404 illustration showing a confused cartoon data envelope holding a map near a friendly router"
           width={LOST_PACKET_DIMS.width}
@@ -38,6 +38,7 @@ export default function NotFoundPage() {
           loading="eager"
           fetchPriority="high"
           decoding="async"
+          fallbackIcon="network"
           className="h-full w-full object-cover"
         />
       </div>

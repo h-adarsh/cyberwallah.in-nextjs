@@ -1,5 +1,5 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
+import { CyberwallahImage } from "@/components/CyberwallahImage";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import {
   BreadcrumbBar,
@@ -79,7 +79,7 @@ export function HubHero({
                 buttonAriaLabel={image.buttonAriaLabel ?? "Zoom hero illustration"}
               />
             ) : (
-              <Image
+              <CyberwallahImage
                 src={image.src}
                 alt={image.alt}
                 width={image.width}
@@ -87,6 +87,7 @@ export function HubHero({
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
+                fallbackIcon="shield"
                 className="h-full w-full object-cover"
               />
             )}

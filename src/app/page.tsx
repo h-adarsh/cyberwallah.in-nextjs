@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -12,6 +11,7 @@ import {
   ShieldCheck,
   Workflow,
 } from "lucide-react";
+import { CyberwallahImage } from "@/components/CyberwallahImage";
 import { HomeProductPreview } from "@/components/HomeProductPreview";
 import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
 import { ASVS_STATS } from "@/data/asvs";
@@ -416,13 +416,15 @@ export default function HomePage() {
             className={`${SURFACES.primaryCardHover} group flex flex-col p-4`}
           >
             <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0b101b]">
-              <Image
+              <CyberwallahImage
                 src={securityLesson1.image}
                 alt={securityLesson1.imageAlt}
                 width={securityLesson1Dims.width}
                 height={securityLesson1Dims.height}
                 loading="lazy"
                 decoding="async"
+                fallbackIcon="shield"
+                compact
                 className="h-full w-full object-contain"
               />
             </div>
@@ -447,13 +449,15 @@ export default function HomePage() {
             className={`${SURFACES.primaryCardHover} group flex flex-col p-4`}
           >
             <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0b101b]">
-              <Image
+              <CyberwallahImage
                 src="/images/dpdpa/foundations-and-characters.webp"
                 alt={dpdpaModule1.imageAlt}
                 width={dpdpaModule1Dims.width}
                 height={dpdpaModule1Dims.height}
                 loading="lazy"
                 decoding="async"
+                fallbackIcon="file"
+                compact
                 className="h-full w-full object-contain"
               />
             </div>
@@ -478,13 +482,15 @@ export default function HomePage() {
             className={`${SURFACES.primaryCardHover} group flex flex-col p-4`}
           >
             <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0b101b]">
-              <Image
+              <CyberwallahImage
                 src={litellmStoryboardSrc}
                 alt={`Visual breach storyboard for ${featuredCase.title}`}
                 width={litellmStoryboardDims.width}
                 height={litellmStoryboardDims.height}
                 loading="lazy"
                 decoding="async"
+                fallbackIcon="alert"
+                compact
                 className="h-full w-full object-contain"
               />
             </div>
@@ -601,13 +607,14 @@ export default function HomePage() {
 
               <div className="lg:col-span-6">
                 <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070b14] shadow-xl shadow-black/40">
-                  <Image
+                  <CyberwallahImage
                     src="/images/heroes/learn-hero.webp"
                     alt="Isometric students tracing network layers, DNS, and HTTP/2 packet paths"
                     width={learnHeroDims.width}
                     height={learnHeroDims.height}
                     loading="lazy"
                     decoding="async"
+                    fallbackIcon="network"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -650,13 +657,14 @@ export default function HomePage() {
 
               <div className="lg:col-span-6">
                 <div className="aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/10 bg-[#070b14] shadow-xl shadow-black/40">
-                  <Image
+                  <CyberwallahImage
                     src="/images/heroes/cases-hero.webp"
                     alt="Detective investigation board showing cyber incident clues, servers, and attack timelines"
                     width={casesHeroDims.width}
                     height={casesHeroDims.height}
                     loading="lazy"
                     decoding="async"
+                    fallbackIcon="alert"
                     className="h-full w-full object-cover"
                   />
                 </div>

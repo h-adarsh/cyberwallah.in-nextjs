@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import Image from "next/image";
+import { CyberwallahImage } from "@/components/CyberwallahImage";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { getImageDimensions } from "@/data/image-dimensions";
 import type { SecurityBeginnerSection } from "@/data/security-basics";
@@ -210,7 +210,7 @@ export function SecurityIllustration({
     }
 
     return (
-      <Image
+      <CyberwallahImage
         src={section.image}
         alt={section.imageAlt}
         width={width}
@@ -219,6 +219,8 @@ export function SecurityIllustration({
         fetchPriority={fetchPriority}
         decoding="async"
         sizes={sizes}
+        fallbackIcon="shield"
+        wrapperClassName="w-full"
         className={`h-auto w-full ${className}`}
       />
     );

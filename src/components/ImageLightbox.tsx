@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { Expand, RotateCcw, X, ZoomIn } from "lucide-react";
+import { CyberwallahImage } from "@/components/CyberwallahImage";
 
 type ZoomLevel = 1 | 1.75 | 2.5;
 
@@ -91,7 +91,7 @@ export function ImageLightbox({
         aria-label={buttonAriaLabel || `Zoom image: ${alt}`}
         className={`group relative block w-full cursor-zoom-in text-left focus-visible:outline-2 focus-visible:outline-cyan-400 ${className}`}
       >
-        <Image
+        <CyberwallahImage
           src={src}
           alt={alt}
           width={width}
@@ -100,6 +100,8 @@ export function ImageLightbox({
           fetchPriority={fetchPriority}
           decoding={decoding}
           sizes={sizes}
+          fallbackIcon="image"
+          wrapperClassName="w-full"
           className={imageClassName}
         />
 
@@ -207,12 +209,15 @@ export function ImageLightbox({
                 }
                 className={zoom === 1 ? "max-w-6xl" : "shrink-0"}
               >
-                <Image
+                <CyberwallahImage
                   src={src}
                   alt={alt}
                   width={width}
                   height={height}
+                  loading="eager"
                   decoding="async"
+                  fallbackIcon="image"
+                  wrapperClassName="w-full"
                   className={
                     zoom === 1
                       ? "mx-auto h-auto max-h-[calc(100vh-8.5rem)] w-auto max-w-full rounded-xl border border-white/15 bg-[#0b101b] object-contain shadow-2xl"

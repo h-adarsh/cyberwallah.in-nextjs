@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import Image from "next/image";
+import { CyberwallahImage } from "@/components/CyberwallahImage";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import type { DpdpaModule } from "@/data/dpdpa-basics";
 import { getImageDimensions } from "@/data/image-dimensions";
@@ -53,7 +53,7 @@ export function DpdpaIllustration({
     }
 
     return (
-      <Image
+      <CyberwallahImage
         src={mod.image}
         alt={mod.imageAlt}
         width={width}
@@ -62,6 +62,8 @@ export function DpdpaIllustration({
         fetchPriority={fetchPriority}
         decoding="async"
         sizes={sizes}
+        fallbackIcon="file"
+        wrapperClassName="w-full"
         className={`h-auto w-full ${className}`}
       />
     );

@@ -9,7 +9,7 @@ export const UNCOVERED_CATEGORIES: UncoveredCategory[] = [
     examples: "UPI, OTP, HTTPS, Password Managers, Banking Apps",
     image: {
       src: "/images/security-uncovered/everyday-technology.webp",
-      alt: "Isometric smartphone with checkmark shield connected to a QR standee, padlock, and bank vault",
+      alt: "Illustration of everyday digital payment and app security",
     },
   },
   {
@@ -20,7 +20,7 @@ export const UNCOVERED_CATEGORIES: UncoveredCategory[] = [
     examples: "AI Agents, MCP, LLMs, RAG, Kubernetes",
     image: {
       src: "/images/security-uncovered/modern-technologies.webp",
-      alt: "Isometric AI cube connected through a hexagonal permission shield gate to sandboxed tool blocks",
+      alt: "Illustration of AI agent and sandboxed tool security",
     },
   },
   {
@@ -31,7 +31,7 @@ export const UNCOVERED_CATEGORIES: UncoveredCategory[] = [
     examples: "WAF, PAM, SIEM, EDR/XDR, IDS/IPS, DLP",
     image: {
       src: "/images/security-uncovered/security-tools.webp",
-      alt: "Isometric translucent firewall shield inspecting floating packets in front of a server rack",
+      alt: "Illustration of firewall, radar, and vault security tools",
     },
   },
   {
@@ -42,7 +42,7 @@ export const UNCOVERED_CATEGORIES: UncoveredCategory[] = [
     examples: "APIs, OAuth 2.0, SSO, Active Directory, DNS, TLS",
     image: {
       src: "/images/security-uncovered/app-infrastructure.webp",
-      alt: "Isometric web architecture connecting a browser, API gateway ring, padlock bridge, and database stack",
+      alt: "Illustration of web, API, encryption, and database architecture",
     },
   },
   {
@@ -53,7 +53,7 @@ export const UNCOVERED_CATEGORIES: UncoveredCategory[] = [
     examples: "Phishing, Ransomware, SQLi, Session Hijacking, Supply Chain",
     image: {
       src: "/images/security-uncovered/cyberattacks.webp",
-      alt: "Isometric threat diorama showing a fishing hook, cracked chain crate, and cyan shield deflecting warning cubes",
+      alt: "Illustration of phishing, threat defense, and cyberattack mechanics",
     },
   },
   {
@@ -64,7 +64,7 @@ export const UNCOVERED_CATEGORIES: UncoveredCategory[] = [
     examples: "SOC Investigation, Incident Response, VAPT, Zero Trust",
     image: {
       src: "/images/security-uncovered/security-operations.webp",
-      alt: "Isometric security operations desk with radar monitors, headset, magnifying glass, and checkmark clipboard",
+      alt: "Illustration of a security operations monitoring desk",
     },
   },
 ];

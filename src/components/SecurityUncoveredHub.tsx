@@ -13,6 +13,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import { CyberwallahImage, type FallbackIconName } from "@/components/CyberwallahImage";
 import { getImageDimensions } from "@/data/image-dimensions";
 import {
   PLANNED_TOPICS,
@@ -30,6 +31,15 @@ const DIFFICULTIES: Array<"All" | UncoveredDifficulty> = [
   "Intermediate",
   "Advanced",
 ];
+
+const CATEGORY_FALLBACK_ICONS: Record<UncoveredCategoryId, FallbackIconName> = {
+  "everyday-technology": "smartphone",
+  "modern-technologies": "cpu",
+  "security-tools": "shield",
+  "app-infrastructure": "network",
+  cyberattacks: "alert",
+  "security-operations": "activity",
+};
 
 export function SecurityUncoveredHub() {
   const [query, setQuery] = useState("");
@@ -177,14 +187,15 @@ export function SecurityUncoveredHub() {
                 }`}
               >
                 <div className="aspect-[16/9] w-full overflow-hidden bg-[#060911]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <CyberwallahImage
                     src={cat.image.src}
                     alt={cat.image.alt}
                     width={dims.width}
                     height={dims.height}
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
+                    fallbackIcon={CATEGORY_FALLBACK_ICONS[cat.id]}
+                    compact
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 </div>
