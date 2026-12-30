@@ -14,16 +14,17 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cyberwallah.in"),
+  manifest: "/site.webmanifest",
   icons: {
     icon: [
-      { url: "/icon.svg?v=3", type: "image/svg+xml", sizes: "any" },
-      { url: "/icon-48.png?v=3", sizes: "48x48", type: "image/png" },
-      { url: "/icon-96.png?v=3", sizes: "96x96", type: "image/png" },
-      { url: "/icon-144.png?v=3", sizes: "144x144", type: "image/png" },
-      { url: "/favicon.ico?v=3", sizes: "48x48" },
+      { url: "/favicon-32x32.png?v=4", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png?v=4", sizes: "16x16", type: "image/png" },
+      { url: "/icon-192.png?v=4", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png?v=4", sizes: "512x512", type: "image/png" },
+      { url: "/favicon.ico?v=4", sizes: "48x48" },
     ],
-    shortcut: ["/icon.svg?v=3"],
-    apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/favicon.ico?v=4"],
+    apple: [{ url: "/apple-touch-icon.png?v=4", sizes: "180x180", type: "image/png" }],
   },
   title: {
     default: "Cyberwallah (cyberwallah.in) — Cybersecurity & Networking in Plain English",
@@ -49,9 +50,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og/basics-hero.jpg",
-        width: 1024,
-        height: 576,
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
         alt: "Cyberwallah — Cybersecurity & Networking in Plain English",
       },
     ],
@@ -61,7 +62,7 @@ export const metadata: Metadata = {
     title: "Cyberwallah (cyberwallah.in) — Cybersecurity & Networking in Plain English",
     description:
       "Searchable A–Z cybersecurity & OWASP Top 10 learning hub built for students, exam prep, and aspiring security engineers.",
-    images: ["/og/basics-hero.jpg"],
+    images: ["/og-image.png"],
   },
 };
 

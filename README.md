@@ -1,3 +1,5 @@
+![Cyberwallah.in](public/logo-horizontal.png)
+
 # Cyberwallah (`cyberwallah.in`)
 
 Defensive cybersecurity learning hub built with Next.js (`output: "export"`) for **Cloudflare Pages**.

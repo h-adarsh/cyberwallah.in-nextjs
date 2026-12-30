@@ -6,7 +6,8 @@ export type SearchCategory =
   | "ASVS"
   | "Cases"
   | "Standards"
-  | "Diagrams";
+  | "Diagrams"
+  | "Uncovered";
 
 export interface SearchIndexItem {
   id: string;

@@ -115,7 +115,7 @@ export default async function CaseStoryPage({
       url: "https://cyberwallah.in",
       logo: {
         "@type": "ImageObject",
-        url: "https://cyberwallah.in/icon-96.png",
+        url: "https://cyberwallah.in/logo-icon.png",
       },
     },
     mainEntityOfPage: {

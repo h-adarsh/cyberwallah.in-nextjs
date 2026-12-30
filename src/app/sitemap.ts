@@ -14,6 +14,7 @@ import { ALL_CURRICULUM_LESSONS } from "@/data/curriculum";
 import { DPDPA_MODULES } from "@/data/dpdpa-basics";
 import { NETWORK_BEGINNER_SECTIONS } from "@/data/networks";
 import { SECURITY_BEGINNER_SECTIONS } from "@/data/security-basics";
+import { UNCOVERED_GUIDES } from "@/data/security-uncovered";
 
 export const dynamic = "force-static";
 
@@ -40,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/basics/networks`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/basics/security`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/basics/dpdpa`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/security-uncovered`, changeFrequency: "weekly", priority: 0.92 },
     { url: `${baseUrl}/feedback`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/license`, changeFrequency: "yearly", priority: 0.4 },
@@ -132,6 +134,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const uncoveredRoutes: MetadataRoute.Sitemap = UNCOVERED_GUIDES.map((guide) => ({
+    url: `${baseUrl}/security-uncovered/${guide.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.88,
+  }));
+
   return [
     ...staticRoutes,
     ...owaspWebRoutes,
@@ -147,6 +155,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...networkRoutes,
     ...securityBasicsRoutes,
     ...dpdpaBasicsRoutes,
+    ...uncoveredRoutes,
     ...termRoutes,
   ];
 }

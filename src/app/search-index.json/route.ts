@@ -15,6 +15,7 @@ import { OWASP_MOBILE_2024_RISKS } from "@/data/owasp-mobile-2024";
 import { OWASP_WEB_2025_RISKS } from "@/data/owasp-web-2025";
 import { SECURITY_BEGINNER_SECTIONS } from "@/data/security-basics";
 import { SECURITY_STANDARDS } from "@/data/standards";
+import { UNCOVERED_GUIDES, getUncoveredCategoryName } from "@/data/security-uncovered";
 import type { SearchIndexItem } from "@/lib/search-types";
 
 export const dynamic = "force-static";
@@ -464,6 +465,35 @@ export function GET() {
       href: `/diagrams#${diag.id}`,
       badge: diag.category,
       keywords: `${diag.id.replace(/-/g, " ")} diagram ${diag.primaryTermSlug}`,
+    });
+  }
+
+  // 9. Security Uncovered
+  items.push({
+    id: "hub-uncovered",
+    title: "Security Uncovered — How Security Works Behind the Scenes",
+    subtitle:
+      "Interactive step-by-step walkthroughs for UPI payments, WAF, and AI Agents with MCP.",
+    category: "Uncovered",
+    href: "/security-uncovered",
+    badge: "Hub",
+    keywords: "security uncovered how it works upi waf ai agent mcp flow",
+  });
+
+  for (const guide of UNCOVERED_GUIDES) {
+    items.push({
+      id: `uncovered-${guide.slug}`,
+      title: guide.title,
+      subtitle: clip(guide.directAnswer),
+      category: "Uncovered",
+      href: `/security-uncovered/${guide.slug}`,
+      badge: getUncoveredCategoryName(guide.category),
+      keywords: [
+        guide.shortTitle,
+        guide.difficulty,
+        guide.slug.replace(/-/g, " "),
+        ...guide.keywords,
+      ].join(" "),
     });
   }
 

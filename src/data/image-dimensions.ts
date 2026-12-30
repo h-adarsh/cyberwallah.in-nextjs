@@ -275,6 +275,30 @@ export const IMAGE_DIMENSIONS: Record<string, ImageDimensions> = {
   "/images/security-basics/zero-trust-basics.webp": {
     "width": 1344,
     "height": 756
+  },
+  "/images/security-uncovered/app-infrastructure.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/security-uncovered/cyberattacks.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/security-uncovered/everyday-technology.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/security-uncovered/modern-technologies.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/security-uncovered/security-operations.webp": {
+    "width": 1344,
+    "height": 756
+  },
+  "/images/security-uncovered/security-tools.webp": {
+    "width": 1344,
+    "height": 756
   }
 };
 

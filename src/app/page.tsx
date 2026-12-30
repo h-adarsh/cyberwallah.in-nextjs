@@ -10,6 +10,7 @@ import {
   Scale,
   ShieldAlert,
   ShieldCheck,
+  Workflow,
 } from "lucide-react";
 import { HomeProductPreview } from "@/components/HomeProductPreview";
 import { PrimaryCtaLink, SecondaryCtaLink } from "@/components/ui/Button";
@@ -46,7 +47,7 @@ const ORGANIZATION_JSON_LD = {
   "@type": "Organization",
   name: "Cyberwallah",
   url: "https://cyberwallah.in",
-  logo: "https://cyberwallah.in/icon-96.png",
+  logo: "https://cyberwallah.in/logo-icon.png",
 };
 
 function findCryptoStatus(matchName: string, fallback: "A" | "L" | "D"): "A" | "L" | "D" {
@@ -780,6 +781,74 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 5b. Security Uncovered Spotlight */}
+      <section
+        aria-labelledby="home-uncovered-heading"
+        className={`${SURFACES.primaryCard} p-5 sm:p-6`}
+      >
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="max-w-2xl space-y-2.5">
+            <span className={EYEBROW_PILL.cyan}>
+              <Workflow className="h-3.5 w-3.5" aria-hidden="true" />
+              New · Security Uncovered
+            </span>
+            <h2
+              id="home-uncovered-heading"
+              className="font-sans text-2xl font-bold tracking-tight text-white"
+            >
+              How Security Works Behind the Scenes
+            </h2>
+            <p className="font-sans text-sm leading-relaxed text-slate-300">
+              Step interactively through real-world architectures—from scanning a UPI QR code and
+              blocking attacks at a WAF to gating AI agent tool calls with MCP.
+            </p>
+          </div>
+
+          <PrimaryCtaLink href="/security-uncovered" className="shrink-0">
+            Explore Security Uncovered
+          </PrimaryCtaLink>
+        </div>
+
+        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          {[
+            {
+              badge: "Everyday Tech",
+              title: "How UPI Securely Processes a Payment",
+              href: "/security-uncovered/how-upi-works",
+            },
+            {
+              badge: "Security Tools",
+              title: "How a WAF Protects a Web App",
+              href: "/security-uncovered/how-waf-works",
+            },
+            {
+              badge: "Modern Tech",
+              title: "How AI Agents & MCP Access Tools Safely",
+              href: "/security-uncovered/how-ai-agents-work",
+            },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`${SURFACES.nestedCard} group flex min-h-[44px] flex-col justify-between p-4 transition hover:border-cyan-400/50`}
+            >
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-wider text-cyan-300">
+                {item.badge}
+              </span>
+              <div className="mt-1.5 flex items-center justify-between gap-2">
+                <span className="font-sans text-sm font-semibold text-white transition group-hover:text-cyan-300">
+                  {item.title}
+                </span>
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-cyan-300"
+                  aria-hidden="true"
+                />
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 

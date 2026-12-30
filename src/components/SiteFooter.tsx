@@ -5,6 +5,7 @@ import { SocialLinks } from "@/components/SocialLinks";
 const LEARN_LINKS = [
   { label: "Basics", href: "/basics" },
   { label: "Lessons", href: "/learn" },
+  { label: "Security Uncovered", href: "/security-uncovered" },
   { label: "Diagrams", href: "/diagrams" },
   { label: "Dictionary", href: "/dictionary" },
 ];

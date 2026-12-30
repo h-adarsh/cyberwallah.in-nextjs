@@ -18,6 +18,7 @@ const DETAIL_ROUTE_PREFIXES = [
   "/owasp/asvs/",
   "/standards/",
   "/dictionary/",
+  "/security-uncovered/",
 ];
 
 function getProgressBarGradient(pathname: string): string {
