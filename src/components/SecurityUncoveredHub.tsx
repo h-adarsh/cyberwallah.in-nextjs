@@ -454,7 +454,7 @@ export function SecurityUncoveredHub() {
             </h2>
             <p className="mt-1 font-sans text-sm text-slate-400">
               Upcoming interactive walkthroughs across Security Tools, Infrastructure,
-              Cyberattacks, and SOC Operations.
+              Cyberattacks, and Zero Trust.
             </p>
           </div>
           <span className="font-sans text-xs font-semibold text-slate-400">

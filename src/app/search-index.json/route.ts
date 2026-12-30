@@ -473,11 +473,12 @@ export function GET() {
     id: "hub-uncovered",
     title: "Security Uncovered — How Security Works Behind the Scenes",
     subtitle:
-      "Interactive step-by-step walkthroughs for UPI payments, WAF, and AI Agents with MCP.",
+      "Interactive step-by-step walkthroughs for UPI, WAF, AI Agents/MCP, OAuth 2.0, Phishing, and SOC response.",
     category: "Uncovered",
     href: "/security-uncovered",
     badge: "Hub",
-    keywords: "security uncovered how it works upi waf ai agent mcp flow",
+    keywords:
+      "security uncovered how it works upi waf ai agent mcp oauth pkce phishing aitm soc siem triage flow",
   });
 
   for (const guide of UNCOVERED_GUIDES) {

@@ -71,13 +71,6 @@ export const UNCOVERED_CATEGORIES: UncoveredCategory[] = [
 
 export const PLANNED_TOPICS: PlannedTopic[] = [
   {
-    title: "How Phishing & Credential Theft Work",
-    category: "cyberattacks",
-    difficulty: "Beginner",
-    teaser:
-      "Lookalike domains, token-stealing proxy kits, and how MFA bypasses actually happen.",
-  },
-  {
     title: "How Ransomware Spreads & Encrypts Systems",
     category: "cyberattacks",
     difficulty: "Intermediate",
@@ -92,13 +85,6 @@ export const PLANNED_TOPICS: PlannedTopic[] = [
       "Just-in-time elevation, credential vaulting, and session recording for admin accounts.",
   },
   {
-    title: "How a SOC Detects & Responds to an Alert",
-    category: "security-operations",
-    difficulty: "Beginner",
-    teaser:
-      "From raw endpoint/cloud telemetry to triage, containment, and post-incident lessons.",
-  },
-  {
     title: "How SIEM Works Behind the Scenes",
     category: "security-tools",
     difficulty: "Intermediate",
@@ -111,13 +97,6 @@ export const PLANNED_TOPICS: PlannedTopic[] = [
     difficulty: "Intermediate",
     teaser:
       "Kernel telemetry, behavioral detection, process isolation, and cross-layer correlation.",
-  },
-  {
-    title: "How OAuth 2.0 & Access Tokens Work",
-    category: "app-infrastructure",
-    difficulty: "Intermediate",
-    teaser:
-      "Authorization codes, PKCE, scopes, refresh tokens, and common token-hijack traps.",
   },
   {
     title: "How HTTPS & TLS Keep Your Browser Safe",

@@ -810,8 +810,8 @@ export default function HomePage() {
               How Security Works Behind the Scenes
             </h2>
             <p className="font-sans text-sm leading-relaxed text-slate-300">
-              Step interactively through real-world architectures—from scanning a UPI QR code and
-              blocking attacks at a WAF to gating AI agent tool calls with MCP.
+              Step interactively through 6 real-world architectures—from UPI payments, WAFs, and AI
+              agents to OAuth 2.0 tokens, phishing defense, and SOC alert response.
             </p>
           </div>
 
