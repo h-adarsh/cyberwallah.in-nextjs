@@ -498,5 +498,18 @@ export function GET() {
     });
   }
 
+  // 10. Guided Roadmaps
+  items.push({
+    id: "hub-roadmaps",
+    title: "Roadmaps Based on What You Know — Guided Learning Paths",
+    subtitle:
+      "4 structured learning playlists for Complete Beginners, Web Developers, IT & Networking, and AI & LLM Builders.",
+    category: "Roadmaps",
+    href: "/roadmaps",
+    badge: "4 Tracks",
+    keywords:
+      "roadmap roadmaps learning path beginner web dev networking it ai llm career where to start guide playlist",
+  });
+
   return Response.json(items);
 }

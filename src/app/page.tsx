@@ -860,6 +860,36 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 5c. Compact Guided Roadmaps Callout */}
+      <section
+        aria-labelledby="home-roadmaps-heading"
+        className={`${SURFACES.primaryCard} flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6`}
+      >
+        <div className="min-w-0 space-y-1">
+          <p className="font-sans text-xs font-semibold uppercase tracking-wider text-cyan-300">
+            Guided Playlists · 4 Tracks
+          </p>
+          <h2
+            id="home-roadmaps-heading"
+            className="font-sans text-lg font-bold tracking-tight text-white sm:text-xl"
+          >
+            Not sure where to start? Pick a roadmap based on what you know.
+          </h2>
+          <p className="font-sans text-xs leading-relaxed text-slate-300 sm:text-sm">
+            Complete Beginner, Web Developer, IT &amp; Networking, or AI &amp; LLM
+            Builders—with progress tracking and phase quizzes.
+          </p>
+        </div>
+
+        <Link
+          href="/roadmaps"
+          className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/12 px-4 py-2 font-sans text-sm font-semibold text-cyan-200 transition hover:bg-cyan-500/20"
+        >
+          <span>Explore Roadmaps</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </section>
+
       {/* 6. Slim Trust & Credibility Bar */}
       <section
         id="about"

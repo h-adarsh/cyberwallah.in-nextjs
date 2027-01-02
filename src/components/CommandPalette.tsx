@@ -24,6 +24,7 @@ const CATEGORIES: ("All" | SearchCategory)[] = [
   "Standards",
   "Diagrams",
   "Uncovered",
+  "Roadmaps",
 ];
 
 const POPULAR_STARTERS: SearchIndexItem[] = [
@@ -92,6 +93,7 @@ const CATEGORY_PRIORITY: Record<SearchCategory, number> = {
   Lessons: 3,
   Diagrams: 2,
   Uncovered: 6,
+  Roadmaps: 6,
   ASVS: 1,
 };
 

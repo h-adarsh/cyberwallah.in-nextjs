@@ -42,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/basics/security`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/basics/dpdpa`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${baseUrl}/security-uncovered`, changeFrequency: "weekly", priority: 0.92 },
+    { url: `${baseUrl}/roadmaps`, changeFrequency: "weekly", priority: 0.92 },
     { url: `${baseUrl}/feedback`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/license`, changeFrequency: "yearly", priority: 0.4 },
